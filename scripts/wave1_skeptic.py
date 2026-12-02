@@ -215,6 +215,7 @@ def evaluate_companion_novelty(
     exo_live_res: dict[str, Any],
     day1_blocklisted: bool,
     dr3_source_id: int | None = None,
+    dr4_official_ok: bool = True,
 ) -> dict[str, Any]:
     """Fail-closed, companion-level novelty decision combining local caches + live archives.
 
@@ -226,7 +227,7 @@ def evaluate_companion_novelty(
           - `KNOWN_DR4_OFFICIAL_CANDIDATE` (credit ESA/DPAC)
           - `KNOWN_TOI_CANDIDATE` (credit TESS)
           - `DAY1_PAPER_BLOCKLISTED` (already announced in Day-1 arXiv/A&A)
-          - `PENDING_VERIFICATION` (required live lookup failed or ambiguous unperioded prior planet)
+          - `PENDING_VERIFICATION` (required live lookup failed or ambiguous prior match)
       - `eligible_for_new_planet_discovery`: bool (True ONLY for the first two statuses!)
       - `live_checks_complete`: bool
       - `matched_prior`: list[dict]
@@ -235,7 +236,7 @@ def evaluate_companion_novelty(
     local = lookup_local_cached_companions(source_id, ra_deg, dec_deg, dr3_source_id=dr3_source_id)
     live_exo_ok = exo_live_res.get("status") == "ok"
     live_simbad_ok = simbad_res.get("status") == "ok"
-    live_complete = bool(live_exo_ok and live_simbad_ok)
+    live_complete = bool(live_exo_ok and live_simbad_ok and dr4_official_ok)
 
     # Merge live + cached NASA confirmed planets (deduplicate by pl_name)
     merged_nasa: list[dict[str, Any]] = []
@@ -305,6 +306,7 @@ def evaluate_companion_novelty(
     # 4. Check TESS TOIs for matching period (if same period -> credit TESS candidate!)
     matched_toi = []
     other_toi = []
+    unperioded_toi = []
     for t in local["toi_cached"]:
         pk = t.get("pl_orbper")
         if pk is not None and np.isfinite(float(pk)):
@@ -314,7 +316,7 @@ def evaluate_companion_novelty(
             else:
                 other_toi.append(t)
         else:
-            other_toi.append(t)
+            unperioded_toi.append(t)
     if matched_toi:
         return {
             "status": "KNOWN_TOI_CANDIDATE",
@@ -325,13 +327,15 @@ def evaluate_companion_novelty(
             "reason": f"Matches published TESS TOI-{matched_toi[0].get('toi')} ({matched_toi[0]['match_reason']})",
         }
 
-    # 5. FAIL-CLOSED: If live NASA or SIMBAD failed, NEVER declare novel!
+    # 5. FAIL-CLOSED: If live NASA, SIMBAD, or DR4 official table ingestion failed, NEVER declare novel!
     if not live_complete:
         missing = []
         if not live_exo_ok:
             missing.append(f"nasa_exoplanet_archive={exo_live_res.get('status', 'error')}")
         if not live_simbad_ok:
             missing.append(f"simbad={simbad_res.get('status', 'error')}")
+        if not dr4_official_ok:
+            missing.append("dr4_official_exoplanet_candidates=unavailable")
         return {
             "status": "PENDING_VERIFICATION",
             "eligible_for_new_planet_discovery": False,
@@ -341,18 +345,36 @@ def evaluate_companion_novelty(
             "reason": f"Fail-closed: live archive lookup incomplete ({', '.join(missing)})",
         }
 
-    # 6. If host has an unperioded confirmed planet (e.g. direct-imaged), hold for manual check
-    if unperioded_nasa:
+    # 6. Check SIMBAD for known planet / substellar companion object types not matched in NASA table
+    simbad_planet_hits = []
+    for m in simbad_res.get("matches", []) or []:
+        otype = str(m.get("otype", "") or "").strip()
+        sep = m.get("sep_arcsec")
+        sep_ok = (sep is None) or (float(sep) <= 6.0)
+        if sep_ok and otype in ("Pl", "Pl?", "BD*", "BD?"):
+            simbad_planet_hits.append(m)
+    if simbad_planet_hits:
         return {
             "status": "PENDING_VERIFICATION",
             "eligible_for_new_planet_discovery": False,
             "live_checks_complete": True,
-            "matched_prior": unperioded_nasa,
+            "matched_prior": simbad_planet_hits,
             "host_other_companions": other_nasa + other_toi,
-            "reason": "Host has known planet(s) without catalog orbital period; verify distinctness manually",
+            "reason": f"SIMBAD lists known planet/substellar object ({simbad_planet_hits[0].get('main_id')}, otype={simbad_planet_hits[0].get('otype')}); verify distinctness manually",
         }
 
-    # 7. Distinct outer companion around known host vs completely novel host!
+    # 7. If host has an unperioded confirmed planet or unperioded TESS TOI, hold for manual check
+    if unperioded_nasa or unperioded_toi:
+        return {
+            "status": "PENDING_VERIFICATION",
+            "eligible_for_new_planet_discovery": False,
+            "live_checks_complete": True,
+            "matched_prior": unperioded_nasa + unperioded_toi,
+            "host_other_companions": other_nasa + other_toi,
+            "reason": "Host has known planet/TOI without catalog orbital period; verify distinctness manually",
+        }
+
+    # 8. Distinct outer companion around known host vs completely novel host!
     if other_nasa or other_toi:
         return {
             "status": "DISTINCT_OUTER_COMPANION_ON_KNOWN_HOST",
@@ -484,7 +506,12 @@ def check_day1_blocklist(source_id: int, dr3_source_id: int | None = None) -> bo
     return int(source_id) in blocked or (dr3_source_id is not None and int(dr3_source_id) in blocked)
 
 
-def check_crowding_and_blends(ra_deg: float, dec_deg: float, radius_arcsec: float = 6.0) -> dict[str, Any]:
+def check_crowding_and_blends(
+    ra_deg: float,
+    dec_deg: float,
+    radius_arcsec: float = 6.0,
+    dr3_source_id: int | None = None,
+) -> dict[str, Any]:
     """Check Gaia neighbors via partner TAP mirrors + Pan-STARRS DR2 neighbors within radius."""
     r_deg = radius_arcsec / 3600.0
     res: dict[str, Any] = {}
@@ -499,17 +526,40 @@ def check_crowding_and_blends(ra_deg: float, dec_deg: float, radius_arcsec: floa
         mirror, df, _ = am.query_gaia_sync_df_with_failover(
             adql, preferred_mirrors=["gaia_aip", "ari_heidelberg"], timeout=25
         )
-        close_neighbors = df[df["sep_arcsec"] > 0.3] if len(df) else df
+        target_idx = None
+        if len(df) > 0:
+            sids_dr3 = gid.extract_gaia_id_series(df["source_id"])
+            if dr3_source_id is not None:
+                m_id = (sids_dr3 == int(dr3_source_id)).fillna(False)
+                if bool(m_id.any()):
+                    target_idx = df.index[m_id][0]
+            if target_idx is None:
+                sep0 = float(df["sep_arcsec"].iloc[0])
+                if np.isfinite(sep0) and sep0 <= 2.0:
+                    target_idx = df.index[0]
+
+        if target_idx is not None:
+            target_row = df.loc[target_idx]
+            neighbors_df = df.drop(index=[target_idx])
+            ipd_raw = target_row["ipd_frac_multi_peak"]
+            ipd_val = float(ipd_raw) if (ipd_raw is not None and not pd.isna(ipd_raw)) else None
+            target_identified = True
+        else:
+            neighbors_df = df
+            ipd_val = None
+            target_identified = False
+
         res["gaia"] = {
             "status": "ok",
             "mirror": mirror,
+            "target_identified": target_identified,
             "n_total_within_6as": int(len(df)),
-            "n_neighbors_0p3_to_6as": int(len(close_neighbors)),
-            "closest_neighbor_arcsec": float(close_neighbors["sep_arcsec"].min()) if len(close_neighbors) else None,
-            "target_ipd_frac_multi_peak": float(df.iloc[0]["ipd_frac_multi_peak"]) if len(df) and pd.notna(df.iloc[0]["ipd_frac_multi_peak"]) else None,
+            "n_neighbors_0p3_to_6as": int(len(neighbors_df)),
+            "closest_neighbor_arcsec": float(neighbors_df["sep_arcsec"].min()) if len(neighbors_df) else None,
+            "target_ipd_frac_multi_peak": ipd_val,
         }
     except Exception as exc:
-        res["gaia"] = {"status": "error", "error": str(exc)}
+        res["gaia"] = {"status": "error", "target_identified": False, "error": str(exc)}
 
     if dec_deg > -30.0:
         url = f"https://catalogs.mast.stsci.edu/api/v0.1/panstarrs/dr2/mean.csv?ra={ra_deg:.6f}&dec={dec_deg:.6f}&radius={r_deg:.6f}&pagesize=15"
@@ -557,6 +607,7 @@ def audit_candidate(
     raw_df: pd.DataFrame | None = None,
     bp_rp: float | None = None,
     dr3_source_id: int | None = None,
+    dr4_official_ok: bool = True,
 ) -> dict[str, Any]:
     """Run full 4-pillar Skeptic audit on a Wave 1 candidate (fail-closed, companion-level novelty)."""
     m2_msun = float(kep_fit["dark_mass"]["m2_msun"])
@@ -575,6 +626,7 @@ def audit_candidate(
         exo_live_res=exo_res,
         day1_blocklisted=day1_hit,
         dr3_source_id=dr3_source_id,
+        dr4_official_ok=dr4_official_ok,
     )
 
     return {
@@ -588,7 +640,7 @@ def audit_candidate(
         "exoplanet_archive": exo_res,
         "companion_novelty": comp_nov,
         "sed_companion_test": evaluate_luminous_companion_sed(m1_msun, m2_msun, g_mag, plx_mas, bp_rp=bp_rp),
-        "crowding_blends": check_crowding_and_blends(ra_deg, dec_deg),
+        "crowding_blends": check_crowding_and_blends(ra_deg, dec_deg, dr3_source_id=dr3_source_id),
         "scan_geometry": check_scan_angle_geometry(ed, raw_df=raw_df),
         "jackknife_5fold": eng.transit_jackknife_check(ed, kep_fit, m1_msun=m1_msun),
     }

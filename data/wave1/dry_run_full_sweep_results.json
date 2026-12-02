@@ -1,20 +1,30 @@
 [
   {
+    "task_key": null,
+    "pass_id": null,
+    "source_branch": null,
     "source_id": 1457486023639239296,
     "dr3_source_id": 1457486023639239296,
     "prong": "1A_PLANET",
     "is_sniper_vip": false,
+    "is_control": false,
     "tier": "KNOWN_PLANET_RECOVERY",
     "tier_reasons": [
       "Matches known confirmed planet Gaia-4 b (direct_period_match (rel_diff=0.016))"
     ],
     "label": "PRERELEASE_GAIA4_TEST",
+    "catalog_period_day": 580.0,
+    "fit_bounds": {
+      "p_min_day": 145.0,
+      "p_max_day": 2320.0
+    },
     "ra_deg": 209.5063268875399,
     "dec_deg": 31.695499700479004,
     "g_mag": 11.908777236938477,
     "bp_rp": null,
     "m1_msun": 0.644,
     "delta_chi2": 1733.9,
+    "delta_chi2_jitter_calibrated": 1202.4,
     "delta_chi2_vs_acc": 1639.2,
     "substellar_boundary_13_20mj": false,
     "single_star_red_chi2": 3.5,
@@ -23,6 +33,7 @@
       "dof": 812,
       "chi2": 1133.2955637747878,
       "red_chi2": 1.3956841918408716,
+      "jitter_al_mas": 0.0511,
       "rms_mas": 0.10090713777586567,
       "period_day": 578.9575664015771,
       "period_yr": 1.5850994288886435,
@@ -52,6 +63,19 @@
         "mass_function_msun": 2.612685962671262e-06,
         "m2_msun": 0.010381249649825569,
         "m2_mjup": 10.875038980044346
+      },
+      "uncertainties": {
+        "m1_assumed_err_msun": 0.05152,
+        "period_day_err": 3.205,
+        "ecc_err": 0.0733,
+        "plx_mas_err": 0.0075,
+        "a0_mas_err": 0.0112,
+        "inc_deg_err": 2.67,
+        "m2_mjup_p16": 10.239,
+        "m2_mjup_p50": 10.99,
+        "m2_mjup_p84": 11.74,
+        "m2_mjup_err": 0.75,
+        "m2_msun_err": 0.00072
       }
     },
     "acceleration": {
@@ -108,6 +132,7 @@
       "crowding_blends": {
         "gaia": {
           "status": "error",
+          "target_identified": false,
           "error": "All Gaia sync-df mirrors failed: gaia_aip: ConnectionError: HTTPSConnectionPool(host='gaia.aip.de', port=443): Max retries exceeded with url: /tap/sync (Caused by NameResolutionError(\"HTTPSConnection(host='gaia.aip.de', port=443): Failed to resolve 'gaia.aip.de' ([Errno -3] Temporary failure in name resolution)\")) | ari_heidelberg: ConnectionError: HTTPSConnectionPool(host='gaia.ari.uni-heidelberg.de', port=443): Max retries exceeded with url: /tap/sync (Caused by NameResolutionError(\"HTTPSConnection(host='gaia.ari.uni-heidelberg.de', port=443): Failed to resolve 'gaia.ari.uni-heidelberg.de' ([Errno -3] Temporary failure in name resolution)\"))"
         },
         "panstarrs_dr2": {
@@ -136,13 +161,31 @@
     },
     "archival_rvs": {
       "source_id": 1457486023639239296,
+      "dr3_source_id": 1457486023639239296,
       "ra_deg": 209.5063268875399,
       "dec_deg": 31.695499700479004,
       "sources": {
         "gaia_dr3_rv": {
+          "status": "error",
           "error": "All Gaia sync-df mirrors failed: gaia_aip: ConnectionError: HTTPSConnectionPool(host='gaia.aip.de', port=443): Max retries exceeded with url: /tap/sync (Caused by NameResolutionErr"
         },
         "simbad_rv": {
+          "status": "error",
+          "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+        },
+        "dr3_nss_rv_trend": {
+          "status": "empty"
+        },
+        "apogee_dr16": {
+          "status": "error",
+          "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+        },
+        "harps_rvbank": {
+          "status": "error",
+          "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+        },
+        "sb9_main": {
+          "status": "error",
           "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
         }
       }
@@ -150,21 +193,31 @@
     "xml_path": "/home/seth/Astronomy/gaia-dr4-blitz/data/prerelease/gaia-dr4-prerelease-epoch-astrometry_2026-06-26/GAIA_DR4_PRERELEASE_EPOCH_ASTROMETRY_RAW.xml"
   },
   {
+    "task_key": null,
+    "pass_id": null,
+    "source_branch": null,
     "source_id": 4318465066420528000,
     "dr3_source_id": 4318465066420528000,
     "prong": "1B_BH",
     "is_sniper_vip": false,
+    "is_control": false,
     "tier": "PENDING_VERIFICATION",
     "tier_reasons": [
       "Fail-closed: SIMBAD lookup failed"
     ],
     "label": "PRERELEASE_BH3_TEST",
+    "catalog_period_day": 4200.0,
+    "fit_bounds": {
+      "p_min_day": 1050.0,
+      "p_max_day": 8000.0
+    },
     "ra_deg": 294.8278492445009,
     "dec_deg": 14.930918387643473,
     "g_mag": 11.231087684631348,
     "bp_rp": null,
     "m1_msun": 0.76,
     "delta_chi2": 3677291.5,
+    "delta_chi2_jitter_calibrated": 1141917.4,
     "delta_chi2_vs_acc": 983687.4,
     "substellar_boundary_13_20mj": false,
     "single_star_red_chi2": 6652.72,
@@ -173,6 +226,7 @@
       "dof": 546,
       "chi2": 1663.5108504263899,
       "red_chi2": 3.0467231692791024,
+      "jitter_al_mas": 0.1173,
       "rms_mas": 0.14616083144092148,
       "period_day": 4183.652187075025,
       "period_yr": 11.454215433470294,
@@ -202,6 +256,19 @@
         "mass_function_msun": 33.21144150868346,
         "m2_msun": 34.682901053282215,
         "m2_mjup": 36332.610583332105
+      },
+      "uncertainties": {
+        "m1_assumed_err_msun": 0.0608,
+        "period_day_err": 124.738,
+        "ecc_err": 0.0062,
+        "plx_mas_err": 0.0117,
+        "a0_mas_err": 0.6348,
+        "inc_deg_err": 0.13,
+        "m2_mjup_p16": 35362.827,
+        "m2_mjup_p50": 36259.944,
+        "m2_mjup_p84": 37245.604,
+        "m2_mjup_err": 941.389,
+        "m2_msun_err": 0.89864
       }
     },
     "acceleration": {
@@ -248,6 +315,7 @@
       "crowding_blends": {
         "gaia": {
           "status": "error",
+          "target_identified": false,
           "error": "All Gaia sync-df mirrors failed: gaia_aip: ConnectionError: HTTPSConnectionPool(host='gaia.aip.de', port=443): Max retries exceeded with url: /tap/sync (Caused by NameResolutionError(\"HTTPSConnection(host='gaia.aip.de', port=443): Failed to resolve 'gaia.aip.de' ([Errno -3] Temporary failure in name resolution)\")) | ari_heidelberg: ConnectionError: HTTPSConnectionPool(host='gaia.ari.uni-heidelberg.de', port=443): Max retries exceeded with url: /tap/sync (Caused by NameResolutionError(\"HTTPSConnection(host='gaia.ari.uni-heidelberg.de', port=443): Failed to resolve 'gaia.ari.uni-heidelberg.de' ([Errno -3] Temporary failure in name resolution)\"))"
         },
         "panstarrs_dr2": {
@@ -276,13 +344,31 @@
     },
     "archival_rvs": {
       "source_id": 4318465066420528000,
+      "dr3_source_id": 4318465066420528000,
       "ra_deg": 294.8278492445009,
       "dec_deg": 14.930918387643473,
       "sources": {
         "gaia_dr3_rv": {
+          "status": "error",
           "error": "All Gaia sync-df mirrors failed: gaia_aip: ConnectionError: HTTPSConnectionPool(host='gaia.aip.de', port=443): Max retries exceeded with url: /tap/sync (Caused by NameResolutionErr"
         },
         "simbad_rv": {
+          "status": "error",
+          "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+        },
+        "dr3_nss_rv_trend": {
+          "status": "empty"
+        },
+        "apogee_dr16": {
+          "status": "error",
+          "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+        },
+        "harps_rvbank": {
+          "status": "error",
+          "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+        },
+        "sb9_main": {
+          "status": "error",
           "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
         }
       }

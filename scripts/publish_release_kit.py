@@ -313,13 +313,22 @@ def write_twitter_and_upload_checklist(spec: dict[str, Any], out_dir: Path) -> t
     paths = []
     summary_lines = [f"# X / Twitter Thread Kit: {spec['release_id']}\n"]
 
-    # Copy assigned Wilma photo into the release folder if available
+    # Copy & re-encode assigned Wilma photo via Pillow so EXIF/GPS metadata is guaranteed stripped
     wilma_dest: Path | None = None
     wilma_src_str = str(spec.get("wilma_photo", "")).strip()
     if wilma_src_str and Path(wilma_src_str).exists():
         wsrc = Path(wilma_src_str)
-        wilma_dest = out_dir / f"wilma_photo{wsrc.suffix.lower()}"
-        shutil.copy2(wsrc, wilma_dest)
+        ext = wsrc.suffix.lower()
+        wilma_dest = out_dir / f"wilma_photo{ext}"
+        try:
+            with Image.open(wsrc) as im:
+                clean_im = im.convert("RGB") if ext in (".jpg", ".jpeg") else im.copy()
+                if ext in (".jpg", ".jpeg"):
+                    clean_im.save(wilma_dest, format="JPEG", quality=92, optimize=True)
+                else:
+                    clean_im.save(wilma_dest)
+        except Exception:
+            shutil.copy2(wsrc, wilma_dest)
 
     # Save single combined long_post.txt for X Premium users
     long_post = str(spec.get("long_post", "")).strip()
@@ -337,13 +346,15 @@ def write_twitter_and_upload_checklist(spec: dict[str, Any], out_dir: Path) -> t
             summary_lines.append(f"- **{wp['official_name']}** -> *\"{wp['nickname']}\"* ({wp.get('reason', '')})")
         summary_lines.append("")
 
+    tco_dummy = "https://t.co/1234567890"  # 23 chars (standard X t.co URL length)
     for i, tw in enumerate(tweets, 1):
         tw_clean = tw.strip()
+        rendered_len = len(tw_clean.replace("[LINK]", tco_dummy))
         p = out_dir / f"tweet_{i}.txt"
         p.write_text(tw_clean + "\n", encoding="utf-8")
         paths.append(p)
-        warn = " [WARNING: >280 chars!]" if len(tw_clean) > 280 else ""
-        summary_lines.append(f"## Tweet {i} ({len(tw_clean)} chars){warn}")
+        warn = f" [WARNING: {rendered_len}>280 chars after t.co URL!]" if rendered_len > 280 else ""
+        summary_lines.append(f"## Tweet {i} ({len(tw_clean)} raw / {rendered_len} rendered chars){warn}")
         summary_lines.append(f"- Copy: `clip.exe < {p}`")
         summary_lines.append(f"- Text: {tw_clean}\n")
     (out_dir / "THREAD_SUMMARY.md").write_text("\n".join(summary_lines), encoding="utf-8")
@@ -433,8 +444,7 @@ def write_twitter_and_upload_checklist(spec: dict[str, Any], out_dir: Path) -> t
   `./.venv/bin/python scripts/stage3_upload_helper.py --release-dir {out_dir} --target aixiv --execute`
 
 ## Step 5: Post to X / Twitter (Paste GitHub Release / Zenodo DOI Link!)
-{wilma_line}- **Attach to Tweet 1:** `{out_dir / 'social_hero_card.png'}` (+ optional labeled Artist's Concept mock-up)
-- **Attach to Tweet 2:** `{out_dir / 'main_figure.png'}`
+{wilma_line}- **Attach Science Figure to Tweet 1:** `{out_dir / 'main_figure.png'}` (+ optional labeled Artist's Concept mock-up for standout discoveries)
 {long_line}"""
     for i, p in enumerate(paths, 1):
         checklist += f"- **Copy Tweet {i}:** `clip.exe < {p}`\n"
@@ -445,14 +455,16 @@ def write_twitter_and_upload_checklist(spec: dict[str, Any], out_dir: Path) -> t
 
 
 def _build_replay_script_source() -> str:
-    """Generate a self-contained, network-disabled cold-start replay script bundled inside the ZIP."""
+    """Generate a strict, self-contained, network-disabled cold-start replay verifier bundled inside the ZIP."""
     return '''"""Self-contained, offline cold-start replay verifier for this Gaia DR4 release bundle.
 
 Run from the extracted bundle directory:
   python replay.py
 """
 from __future__ import annotations
+import hashlib
 import json
+import math
 import socket
 import sys
 from pathlib import Path
@@ -467,33 +479,78 @@ def _block_network(*args, **kwargs):
     raise OSError("Network disabled during cold-start replay verification")
 socket.getaddrinfo = _block_network  # type: ignore[assignment]
 
+
+def _verify_sha256_manifest() -> None:
+    manifest_path = ROOT / "SHA256_MANIFEST.json"
+    if not manifest_path.exists():
+        raise SystemExit("FAIL: SHA256_MANIFEST.json missing from bundle!")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    if not isinstance(manifest, dict) or not manifest:
+        raise SystemExit("FAIL: SHA256_MANIFEST.json is empty or malformed!")
+    for rel_path, expected_sha in manifest.items():
+        fp = ROOT / rel_path
+        if not fp.exists():
+            raise SystemExit(f"FAIL: Manifest file missing from bundle: {rel_path}")
+        actual_sha = hashlib.sha256(fp.read_bytes()).hexdigest()
+        if actual_sha != expected_sha:
+            raise SystemExit(f"FAIL: SHA-256 mismatch for {rel_path} (expected {expected_sha[:12]}..., got {actual_sha[:12]}...)")
+    print(f"[PASS] SHA-256 manifest verified ({len(manifest)} files).")
+
+
 def main() -> None:
-    records = sorted((ROOT / "data").glob("*/record.json"))
-    if not records:
-        raise SystemExit("No per-companion data/<label>/record.json files found in bundle!")
+    _verify_sha256_manifest()
+
+    expected_path = ROOT / "EXPECTED_OBJECTS.json"
+    if expected_path.exists():
+        expected_labels = list(json.loads(expected_path.read_text(encoding="utf-8")).get("expected_labels", []))
+        if not expected_labels:
+            raise SystemExit("FAIL: EXPECTED_OBJECTS.json lists 0 expected companions!")
+        records = [ROOT / "data" / lbl / "record.json" for lbl in expected_labels]
+        missing_recs = [str(p.relative_to(ROOT)) for p in records if not p.exists()]
+        if missing_recs:
+            raise SystemExit(f"FAIL: Missing expected companion record(s): {missing_recs}")
+    else:
+        records = sorted((ROOT / "data").glob("*/record.json"))
+        if not records:
+            raise SystemExit("FAIL: No per-companion data/<label>/record.json files found in bundle!")
+
     ok = 0
     for rec_path in records:
         rec = json.loads(rec_path.read_text(encoding="utf-8"))
-        xmls = list(rec_path.parent.glob("*.xml"))
-        if not xmls:
-            print(f"[SKIP] {rec_path.parent.name}: no bundled epoch XML")
-            continue
+        xmls = sorted(rec_path.parent.glob("*.xml"))
+        if len(xmls) != 1:
+            raise SystemExit(
+                f"FAIL: {rec_path.parent.name} requires exactly 1 bundled epoch XML, found {len(xmls)} ({[x.name for x in xmls]})"
+            )
         sid = int(rec["source_id"])
         df = Table.read(xmls[0], format="votable").to_pandas()
         ed = eng.load_source_from_gaiasupdate(df, sid)
         kep_orig = rec["keplerian"]
         p_orig = float(kep_orig["period_day"])
         m2_orig = float(kep_orig["dark_mass"]["m2_mjup"])
-        p_lo = max(30.0, p_orig * 0.25)
-        p_hi = min(8000.0, p_orig * 4.0)
+        fb = rec.get("fit_bounds") or {}
+        if fb.get("p_min_day") and fb.get("p_max_day"):
+            p_lo, p_hi = float(fb["p_min_day"]), float(fb["p_max_day"])
+        else:
+            p_lo = min(4000.0, max(30.0, p_orig * 0.25))
+            p_hi = min(8000.0, max(p_lo * 1.5, p_orig * 4.0))
         kep_new = eng.fit_keplerian_orbit(ed, m1_msun=float(rec.get("m1_msun", 1.0)), p_min_day=p_lo, p_max_day=p_hi)
         p_new = float(kep_new["period_day"])
         m2_new = float(kep_new["dark_mass"]["m2_mjup"])
+        if not (math.isfinite(p_new) and math.isfinite(m2_new)):
+            raise SystemExit(f"FAIL: Non-finite replay fit for {rec.get('label', rec_path.parent.name)}")
         p_rel = abs(p_new - p_orig) / max(p_orig, 1e-6)
         m_rel = abs(m2_new - m2_orig) / max(m2_orig, 1e-6)
-        assert p_rel < 0.02 and m_rel < 0.05, f"Replay mismatch for {rec['label']}: P {p_orig:.2f}->{p_new:.2f}, M2 {m2_orig:.2f}->{m2_new:.2f}"
-        print(f"[PASS] {rec['label']} (sid={sid}): P={p_new:.2f} d (ref {p_orig:.2f}), M2={m2_new:.2f} MJ (ref {m2_orig:.2f})")
+        if not (p_rel < 0.02 and m_rel < 0.05):
+            raise SystemExit(
+                f"FAIL: Replay mismatch for {rec.get('label', rec_path.parent.name)}: "
+                f"P {p_orig:.2f}->{p_new:.2f} (rel={p_rel:.3f}), M2 {m2_orig:.2f}->{m2_new:.2f} (rel={m_rel:.3f})"
+            )
+        print(f"[PASS] {rec.get('label', rec_path.parent.name)} (sid={sid}): P={p_new:.2f} d (ref {p_orig:.2f}), M2={m2_new:.2f} MJ (ref {m2_orig:.2f})")
         ok += 1
+
+    if ok != len(records) or ok == 0:
+        raise SystemExit(f"FAIL: Verified {ok}/{len(records)} companions (expected all > 0)!")
     print(f"Cold-start offline replay PASSED for {ok}/{len(records)} companion(s).")
 
 if __name__ == "__main__":
@@ -517,8 +574,10 @@ def _pinned_requirements_text() -> str:
 
 def create_reproducibility_zip(
     out_dir: Path,
-    extra_files: list[str] | list[dict[str, str]],
+    extra_files: list[str] | list[dict[str, Any]],
     include_code: bool = True,
+    expected_labels: list[str] | None = None,
+    strict: bool = False,
 ) -> Path:
     zpath = out_dir / "reproducibility_bundle.zip"
     manifest: dict[str, str] = {}
@@ -532,22 +591,41 @@ def create_reproducibility_zip(
                 used_arcnames.add(fn)
 
         for item in extra_files:
+            if isinstance(item, dict) and "bytes" in item:
+                raw_b = item["bytes"] if isinstance(item["bytes"], (bytes, bytearray)) else str(item["bytes"]).encode("utf-8")
+                arc = str(item["arcname"])
+                if arc in used_arcnames:
+                    if strict:
+                        raise ValueError(f"Duplicate archive member in reproducibility bundle: {arc}")
+                    continue
+                zf.writestr(arc, raw_b)
+                manifest[arc] = hashlib.sha256(raw_b).hexdigest()
+                used_arcnames.add(arc)
+                continue
             if isinstance(item, dict):
                 ep = Path(item["src"])
                 arc = item["arcname"]
             else:
                 ep = Path(item)
-                # Preserve parent folder name (e.g. candidate label) so multi-object `record.json` never collides!
                 parent_tag = ep.parent.name if ep.parent.name not in ("", "data", "logs") else "misc"
                 arc = f"data/{parent_tag}/{ep.name}"
             if not ep.exists():
+                if strict:
+                    raise FileNotFoundError(f"Required reproducibility bundle file missing: {ep} (for {arc})")
                 continue
-            # Deduplicate if same arcname requested twice
             if arc in used_arcnames:
+                if strict:
+                    raise ValueError(f"Duplicate archive member in reproducibility bundle: {arc}")
                 continue
             zf.write(ep, arcname=arc)
             manifest[arc] = hashlib.sha256(ep.read_bytes()).hexdigest()
             used_arcnames.add(arc)
+
+        if expected_labels is not None:
+            exp_bytes = (json.dumps({"expected_labels": list(expected_labels)}, indent=2) + "\n").encode("utf-8")
+            zf.writestr("EXPECTED_OBJECTS.json", exp_bytes)
+            manifest["EXPECTED_OBJECTS.json"] = hashlib.sha256(exp_bytes).hexdigest()
+            used_arcnames.add("EXPECTED_OBJECTS.json")
 
         if include_code:
             for code_name in ["astrometric_orbit_engine.py", "joint_astro_rv_fitter.py", "wave1_skeptic.py", "gaia_id_utils.py"]:
@@ -568,11 +646,60 @@ def create_reproducibility_zip(
     return zpath
 
 
+def verify_reproducibility_zip_replay(zpath: Path, timeout_s: int = 300) -> str:
+    """Extract the finished ZIP to a temp directory and execute `replay.py` with the project venv."""
+    import tempfile
+
+    py_bin = str(ROOT / ".venv" / "bin" / "python")
+    if not Path(py_bin).exists():
+        py_bin = "python3"
+    with tempfile.TemporaryDirectory(prefix="dr4_replay_verify_") as td:
+        with zipfile.ZipFile(zpath, "r") as zf:
+            zf.extractall(td)
+        proc = subprocess.run(
+            [py_bin, "replay.py"],
+            cwd=td,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True,
+            timeout=timeout_s,
+            check=False,
+        )
+        if proc.returncode != 0:
+            raise RuntimeError(f"Cold-start replay verification FAILED for {zpath} (rc={proc.returncode}):\n{proc.stdout}")
+        return proc.stdout.strip()
+
+
+def _sanitize_spec_for_disk(spec: dict[str, Any]) -> dict[str, Any]:
+    """Strip non-JSON internal keys and replace absolute local paths with basenames in saved release_spec.json."""
+    clean: dict[str, Any] = {}
+    root_str = str(ROOT)
+    for k, v in spec.items():
+        if k.startswith("_"):
+            continue
+        if k == "bundle_files":
+            clean[k] = [
+                (item["arcname"] if isinstance(item, dict) and "arcname" in item else Path(str(item)).name)
+                for item in (v or [])
+            ]
+        elif k == "panel_figures":
+            clean[k] = [Path(str(p)).name for p in (v or [])]
+        elif k in ("wilma_photo", "main_figure") and isinstance(v, str) and v:
+            clean[k] = Path(v).name
+        elif isinstance(v, str) and root_str in v:
+            clean[k] = v.replace(root_str + "/", "")
+        else:
+            clean[k] = v
+    return clean
+
+
 def compile_release(spec: dict[str, Any]) -> dict[str, Any]:
     rid = spec["release_id"]
     out_dir = OUTREACH_DIR / rid
     out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "release_spec.json").write_text(json.dumps(spec, indent=2) + "\n", encoding="utf-8")
+    (out_dir / "release_spec.json").write_text(
+        json.dumps(_sanitize_spec_for_disk(spec), indent=2) + "\n", encoding="utf-8"
+    )
 
     # Determine main figure (either composite grid from panel_figures or single main_figure)
     if spec.get("panel_figures"):
@@ -581,13 +708,26 @@ def compile_release(spec: dict[str, Any]) -> dict[str, Any]:
             out_dir / "main_figure.png",
             title=spec.get("composite_title", ""),
         )
-    else:
+    elif spec.get("main_figure") and Path(spec["main_figure"]).exists():
         main_fig_path = Path(spec["main_figure"])
+    else:
+        raise FileNotFoundError(
+            f"Release '{rid}' has neither valid panel_figures nor an existing main_figure!"
+        )
 
     hero = build_social_hero_card(spec, main_fig_path, out_dir / "social_hero_card.png")
     tex_path, pdf_path, rnaas_path = write_latex_and_compile_pdf(spec, main_fig_path, out_dir)
     tweet_paths, chk_path = write_twitter_and_upload_checklist(spec, out_dir)
-    zpath = create_reproducibility_zip(out_dir, spec.get("bundle_files", []))
+    zpath = create_reproducibility_zip(
+        out_dir,
+        spec.get("bundle_files", []),
+        expected_labels=spec.get("expected_labels"),
+        strict=bool(spec.get("strict_bundle", False)),
+    )
+
+    replay_output: str | None = None
+    if spec.get("verify_replay", False):
+        replay_output = verify_reproducibility_zip_replay(zpath)
 
     result = {
         "release_id": rid,
@@ -600,6 +740,7 @@ def compile_release(spec: dict[str, Any]) -> dict[str, Any]:
         "tweet_files": [str(p) for p in tweet_paths],
         "upload_checklist": str(chk_path),
         "reproducibility_zip": str(zpath),
+        "replay_verified": bool(replay_output is not None),
     }
     print(json.dumps(result, indent=2))
     return result

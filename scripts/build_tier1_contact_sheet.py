@@ -69,8 +69,34 @@ def fetch_or_load_sky_cutout(cdir: Path, label: str, ra_deg: float, dec_deg: flo
     return None, "unavailable"
 
 
-def load_candidates(include_demo: bool = False, include_tier2: bool = False) -> list[dict[str, Any]]:
+def load_candidates(
+    include_demo: bool = False,
+    include_tier2: bool = False,
+    manifest_path: Path | None = None,
+) -> list[dict[str, Any]]:
     records: list[dict[str, Any]] = []
+    allowed_prefixes = ("TIER_1_", "IMPOSTOR_", "TOI_MASS_CONFIRMATION")
+    if manifest_path is not None:
+        if not manifest_path.exists():
+            raise FileNotFoundError(f"Contact-sheet manifest does not exist: {manifest_path}")
+        payload = json.loads(manifest_path.read_text(encoding="utf-8"))
+        arr = payload.get("results", []) if isinstance(payload, dict) else payload
+        for rec in arr:
+            label = str(rec.get("label", ""))
+            if not include_demo and label.startswith(("PRERELEASE_", "DEMO_", "CONTROL_")):
+                continue
+            tier = str(rec.get("tier", ""))
+            ok = tier.startswith(allowed_prefixes) or (include_tier2 and tier.startswith("TIER_2_"))
+            if not ok:
+                continue
+            cdir = CAND_DIR / label
+            figs = list(cdir.glob("*_orbit_diagnostic.png")) if cdir.exists() else []
+            rec_copy = dict(rec)
+            rec_copy["_cdir"] = str(cdir)
+            rec_copy["_fig_path"] = str(figs[0]) if figs else ""
+            records.append(rec_copy)
+        return records
+
     if not CAND_DIR.exists():
         return records
     for rec_path in sorted(CAND_DIR.glob("*/record.json")):
@@ -82,7 +108,7 @@ def load_candidates(include_demo: bool = False, include_tier2: bool = False) -> 
         except Exception:
             continue
         tier = str(rec.get("tier", ""))
-        ok = tier.startswith("TIER_1_") or (include_tier2 and tier.startswith("TIER_2_"))
+        ok = tier.startswith(allowed_prefixes) or (include_tier2 and tier.startswith("TIER_2_"))
         if not ok:
             continue
         figs = list(rec_path.parent.glob("*_orbit_diagnostic.png"))
@@ -227,23 +253,36 @@ def build_sheets(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Build Tier-1 Visual Audit Contact Sheets")
+    parser.add_argument("--manifest", type=str, default="", help="Read finalists strictly from a pass wave1_live_results_*.json manifest")
+    parser.add_argument("--prefix", type=str, default="tier1_contact_sheet", help="Filename prefix (pass-scoped prefixes prevent clobbering prior passes)")
     parser.add_argument("--include-demo", action="store_true", help="Include PRERELEASE_/DEMO_ test candidates")
     parser.add_argument("--include-tier2", action="store_true", help="Also include TIER_2_ runners-up")
     parser.add_argument("--per-sheet", type=int, default=4, help="Candidates per contact sheet PNG")
     parser.add_argument("--no-fetch", action="store_true", help="Skip downloading remote sky cutouts (use cached/placeholder)")
     args = parser.parse_args()
 
-    records = load_candidates(include_demo=args.include_demo, include_tier2=args.include_tier2)
-    sheets = build_sheets(records, per_sheet=args.per_sheet, allow_fetch=not args.no_fetch)
+    manifest_path = Path(args.manifest) if args.manifest else None
+    records = load_candidates(include_demo=args.include_demo, include_tier2=args.include_tier2, manifest_path=manifest_path)
+    sheets = build_sheets(records, per_sheet=args.per_sheet, allow_fetch=not args.no_fetch, prefix=args.prefix)
     manifest = {
         "utc": datetime.now(timezone.utc).isoformat(),
+        "prefix": args.prefix,
+        "source_manifest": str(manifest_path) if manifest_path else None,
         "n_candidates": len(records),
         "n_sheets": len(sheets),
         "sheets": sheets,
     }
+    LOGS_DIR.mkdir(parents=True, exist_ok=True)
+    # Write pass-scoped manifest when custom prefix is used, plus atomic latest pointer
+    if args.prefix != "tier1_contact_sheet":
+        scoped_manifest = LOGS_DIR / f"{args.prefix}.json"
+        tmp_sc = scoped_manifest.with_name(f".{scoped_manifest.name}.tmp.{os.getpid()}")
+        tmp_sc.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+        os.replace(tmp_sc, scoped_manifest)
     out_manifest = LOGS_DIR / "tier1_contact_sheets.json"
-    out_manifest.parent.mkdir(parents=True, exist_ok=True)
-    out_manifest.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    tmp_out = out_manifest.with_name(f".{out_manifest.name}.tmp.{os.getpid()}")
+    tmp_out.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    os.replace(tmp_out, out_manifest)
     print(f"Contact sheets built: {len(records)} candidates -> {len(sheets)} sheet(s) ({out_manifest})")
     for s in sheets:
         print(f"  {s['sheet']}: {', '.join(s['candidates'])}")

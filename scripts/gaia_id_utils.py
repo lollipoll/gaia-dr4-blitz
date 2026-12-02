@@ -117,31 +117,44 @@ def resolve_dr3_to_dr4_neighbourhood(
 
     frames: list[pd.DataFrame] = []
     query_errors: list[str] = []
+    errored_dr3_ids: set[int] = set()
+    col_pairs: list[tuple[str, str]] = list(
+        dict.fromkeys(
+            [
+                (old_id_col, new_id_col),
+                (old_id_col, "source_id"),
+                ("original_ext_source_id", "source_id"),
+                ("original_ext_source_id", new_id_col),
+            ]
+        )
+    )
+    active_pair_idx = 0
     for i in range(0, len(unique_dr3), chunk_size):
         chunk = unique_dr3[i : i + chunk_size]
         id_str = format_adql_id_list(chunk)
-        adql = (
-            f"SELECT {old_id_col} AS old_id, {new_id_col} AS new_id, angular_distance, magnitude_difference "
-            f"FROM {neighbourhood_table} "
-            f"WHERE {old_id_col} IN ({id_str})"
-        )
-        try:
-            _, df_chunk, _ = query_fn(adql, preferred_mirrors=live_mirrors, timeout=75)
-            if len(df_chunk) > 0:
-                frames.append(df_chunk)
-        except Exception as exc:
-            # Handle alternate column naming if DR4 uses `source_id` instead of `dr4_source_id`
+        chunk_ok = False
+        last_errs: list[str] = []
+        # Try current active pair first, then fall back to remaining naming variants
+        ordered_indices = [active_pair_idx] + [idx for idx in range(len(col_pairs)) if idx != active_pair_idx]
+        for idx in ordered_indices:
+            c_old, c_new = col_pairs[idx]
+            adql = (
+                f"SELECT {c_old} AS old_id, {c_new} AS new_id, angular_distance, magnitude_difference "
+                f"FROM {neighbourhood_table} "
+                f"WHERE {c_old} IN ({id_str})"
+            )
             try:
-                adql_alt = (
-                    f"SELECT {old_id_col} AS old_id, source_id AS new_id, angular_distance, magnitude_difference "
-                    f"FROM {neighbourhood_table} "
-                    f"WHERE {old_id_col} IN ({id_str})"
-                )
-                _, df_chunk, _ = query_fn(adql_alt, preferred_mirrors=live_mirrors, timeout=75)
+                _, df_chunk, _ = query_fn(adql, preferred_mirrors=live_mirrors, timeout=75)
                 if len(df_chunk) > 0:
                     frames.append(df_chunk)
-            except Exception as exc2:
-                query_errors.append(f"chunk {i}-{i+len(chunk)}: {exc} | alt: {exc2}")
+                active_pair_idx = idx
+                chunk_ok = True
+                break
+            except Exception as exc:
+                last_errs.append(f"({c_old},{c_new}): {exc}")
+        if not chunk_ok:
+            errored_dr3_ids.update(chunk)
+            query_errors.append(f"chunk {i}-{i+len(chunk)}: {' | '.join(last_errs[:3])}")
 
     nb = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame(
         columns=["old_id", "new_id", "angular_distance", "magnitude_difference"]
@@ -149,10 +162,17 @@ def resolve_dr3_to_dr4_neighbourhood(
     if len(nb) > 0:
         # Normalize column names from either aliased or raw mock DataFrames
         rename_map = {}
-        if "old_id" not in nb.columns and old_id_col in nb.columns:
-            rename_map[old_id_col] = "old_id"
-        if "new_id" not in nb.columns and new_id_col in nb.columns:
-            rename_map[new_id_col] = "new_id"
+        cols_low = {c.lower(): c for c in nb.columns}
+        if "old_id" not in nb.columns:
+            for cand in (old_id_col, "original_ext_source_id", "dr3_source_id", "dr2_source_id"):
+                if cand.lower() in cols_low:
+                    rename_map[cols_low[cand.lower()]] = "old_id"
+                    break
+        if "new_id" not in nb.columns:
+            for cand in (new_id_col, "dr4_source_id", "source_id", "dr3_source_id"):
+                if cand.lower() in cols_low and cols_low[cand.lower()] not in rename_map:
+                    rename_map[cols_low[cand.lower()]] = "new_id"
+                    break
         if rename_map:
             nb = nb.rename(columns=rename_map)
         nb["old_id"] = extract_gaia_id_series(nb["old_id"])
@@ -163,11 +183,15 @@ def resolve_dr3_to_dr4_neighbourhood(
         if pd.isna(row.old_id) or pd.isna(row.new_id):
             continue
         k = int(row.old_id)
+        ang_raw = getattr(row, "angular_distance", np.nan)
+        mag_raw = getattr(row, "magnitude_difference", np.nan)
+        ang_val = float(ang_raw) if (ang_raw is not None and not pd.isna(ang_raw)) else float("nan")
+        mag_val = float(mag_raw) if (mag_raw is not None and not pd.isna(mag_raw)) else float("nan")
         by_dr3.setdefault(k, []).append(
             {
                 "dr4_source_id": int(row.new_id),
-                "angular_distance_mas": float(getattr(row, "angular_distance", np.nan)),
-                "magnitude_difference": float(getattr(row, "magnitude_difference", np.nan)),
+                "angular_distance_mas": ang_val,
+                "magnitude_difference": mag_val,
             }
         )
 
@@ -175,9 +199,22 @@ def resolve_dr3_to_dr4_neighbourhood(
     dr4_to_dr3: dict[int, int] = {}
     identity_ledger: list[dict[str, Any]] = []
     ambiguous_queue: list[dict[str, Any]] = []
-    counts = {"EXACT_ID_MATCH": 0, "REASSIGNED_UNIQUE": 0, "AMBIGUOUS_SPLIT": 0, "UNMATCHED": 0}
+    counts = {
+        "EXACT_ID_MATCH": 0,
+        "REASSIGNED_UNIQUE": 0,
+        "AMBIGUOUS_SPLIT": 0,
+        "AMBIGUOUS_MERGE": 0,
+        "UNMATCHED": 0,
+        "QUERY_ERROR": 0,
+    }
 
     for dr3_id in unique_dr3:
+        if dr3_id in errored_dr3_ids:
+            counts["QUERY_ERROR"] += 1
+            entry = {"dr3_source_id": dr3_id, "dr4_source_id": None, "status": "QUERY_ERROR", "candidates": []}
+            identity_ledger.append(entry)
+            ambiguous_queue.append(entry)
+            continue
         cands = by_dr3.get(dr3_id, [])
         if not cands:
             counts["UNMATCHED"] += 1
@@ -186,15 +223,14 @@ def resolve_dr3_to_dr4_neighbourhood(
             ambiguous_queue.append(entry)
             continue
 
-        # Filter plausible counterparts (note: Gaia neighbourhood angular_distance is in mas or arcsec depending on table;
-        # detect units gracefully: if max < 30 assume arcsec unless clearly mas, use conservative check)
-        # In ESA DR2/DR3 neighbourhood tables, `angular_distance` is in mas!
+        # In ESA DR2/DR3/DR4 neighbourhood tables, `angular_distance` is in mas.
+        # Require finite angular_distance and magnitude_difference for automatic resolution!
         plausible = []
         for c in cands:
             ang = c["angular_distance_mas"]
             dmag = c["magnitude_difference"]
-            ang_ok = (not np.isfinite(ang)) or (ang <= max_ang_dist_arcsec * 1000.0)
-            mag_ok = (not np.isfinite(dmag)) or (abs(dmag) <= max_abs_dmag)
+            ang_ok = np.isfinite(ang) and (ang <= max_ang_dist_arcsec * 1000.0)
+            mag_ok = np.isfinite(dmag) and (abs(dmag) <= max_abs_dmag)
             if ang_ok and mag_ok:
                 plausible.append(c)
 
@@ -203,7 +239,6 @@ def resolve_dr3_to_dr4_neighbourhood(
             status = "EXACT_ID_MATCH" if dr4_id == dr3_id else "REASSIGNED_UNIQUE"
             counts[status] += 1
             mapping[dr3_id] = dr4_id
-            dr4_to_dr3[dr4_id] = dr3_id
             identity_ledger.append(
                 {
                     "dr3_source_id": dr3_id,
@@ -231,7 +266,6 @@ def resolve_dr3_to_dr4_neighbourhood(
                 dr4_id = exact_hits[0]["dr4_source_id"]
                 counts["EXACT_ID_MATCH"] += 1
                 mapping[dr3_id] = dr4_id
-                dr4_to_dr3[dr4_id] = dr3_id
                 identity_ledger.append(
                     {
                         "dr3_source_id": dr3_id,
@@ -255,6 +289,31 @@ def resolve_dr3_to_dr4_neighbourhood(
                 }
                 identity_ledger.append(entry)
                 ambiguous_queue.append(entry)
+
+    # Detect many-to-one merges (two distinct DR3 IDs mapping to the same DR4 ID) and quarantine both
+    by_dr4_rev: dict[int, list[int]] = {}
+    for k_dr3, v_dr4 in mapping.items():
+        by_dr4_rev.setdefault(v_dr4, []).append(k_dr3)
+    merged_dr4 = {v_dr4 for v_dr4, ks in by_dr4_rev.items() if len(ks) > 1}
+    if merged_dr4:
+        ledger_by_dr3 = {e["dr3_source_id"]: e for e in identity_ledger}
+        for v_dr4 in sorted(merged_dr4):
+            ks = by_dr4_rev[v_dr4]
+            for k_dr3 in ks:
+                mapping.pop(k_dr3, None)
+                ent = ledger_by_dr3.get(k_dr3)
+                if ent is not None:
+                    old_st = ent["status"]
+                    if old_st in counts and counts[old_st] > 0:
+                        counts[old_st] -= 1
+                    ent["status"] = "AMBIGUOUS_MERGE"
+                    ent["dr4_source_id"] = None
+                    ent["merge_target_dr4_id"] = v_dr4
+                    ent["merge_peer_dr3_ids"] = ks
+                    counts["AMBIGUOUS_MERGE"] += 1
+                    ambiguous_queue.append(ent)
+
+    dr4_to_dr3 = {v_dr4: k_dr3 for k_dr3, v_dr4 in mapping.items()}
 
     return {
         "mapping": mapping,

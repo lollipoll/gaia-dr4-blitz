@@ -33,9 +33,14 @@ ROOT = Path("/home/seth/Astronomy/gaia-dr4-blitz")
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import archive_mirrors as am
+import astrometric_orbit_engine as eng
 import gaia_id_utils as gid
+import joint_astro_rv_fitter as jfit
+import publish_release_kit as pub
+import stage1_to_stage2_packager as pkg
 import wave1_full_sweep as w1
 import wave1_launch_sweep as probe_mod
+import wave1_rank_candidates as ranker
 import wave1_skeptic as skep
 
 
@@ -103,20 +108,38 @@ def test_dr3_neighbourhood_mapper() -> dict:
 
 
 def test_datalink_validation_and_atomic_cache() -> dict:
-    # 1. HTML maintenance page rejected
+    # 1. HTML maintenance page / truncated XML / empty bytes rejected (never swallow AssertionError!)
     for bad_name, bad_bytes in [
         ("html", b"<!doctype html><html><body>Maintenance until Dec 2</body></html>"),
         ("truncated", b"<?xml version='1.0'?><VOTABLE"),
         ("empty", b""),
     ]:
+        rejected = False
         try:
             probe_mod._extract_votable_payloads_from_bytes(bad_bytes)
             if bad_name == "truncated":
-                # XML header passes extractor, must fail VOTable parse
                 Table.read(io.BytesIO(bad_bytes), format="votable")
-            raise AssertionError(f"Expected rejection for {bad_name}")
+        except AssertionError:
+            raise
         except Exception:
-            pass
+            rejected = True
+        assert rejected, f"Expected rejection for malformed payload: {bad_name}"
+
+    # 1b. Table missing obs_time_tcb or containing all-NaN measurements MUST be rejected!
+    bad_no_time = Table(
+        {
+            "source_id": [1457486023639239296] * 6,
+            "transit_id": list(range(6)),
+            "centroid_pos_al": [np.nan] * 6,
+            "centroid_pos_error_al": [0.0] * 6,
+        }
+    )
+    bad_rejected = False
+    try:
+        probe_mod.validate_epoch_astrometry_table(bad_no_time, expected_source_id=1457486023639239296)
+    except ValueError:
+        bad_rejected = True
+    assert bad_rejected, "Table missing obs_time_tcb / all-NaN AL was NOT rejected!"
 
     # 2. DataLink links-manifest VOTable (access_url / service_def) MUST be rejected!
     links_tbl = Table({"ID": ["Gaia DR4 123"], "access_url": ["https://gea.esac.esa.int/data-server/data?ID=123"], "service_def": ["epoch"]})
@@ -192,16 +215,44 @@ def test_companion_level_fail_closed_novelty() -> dict:
     assert nov_inner["status"] == "KNOWN_CONFIRMED_PLANET", f"Got {nov_inner}"
 
     # Case E: Tier evaluator enforces acceleration beat, jackknife, crowding, and CMD twin warning!
-    fake_kep = {"dark_mass": {"m2_mjup": 3.5, "m2_msun": 3.5 / 1047.5655}, "period_day": 900.0}
+    fake_kep = {
+        "dark_mass": {"m2_mjup": 3.5, "m2_msun": 3.5 / 1047.5655},
+        "period_day": 900.0,
+        "astrometry": {"plx_mas": 25.0},
+    }
     good_audit = {
         "companion_novelty": nov_outer,
         "scan_geometry": {"scan_geometry_flag": "GOOD_2D_COVERAGE", "frac_blended_obs": 0.0, "frac_multipeak_obs": 0.0},
-        "crowding_blends": {"gaia": {"status": "ok", "n_total_within_6as": 1, "closest_neighbor_arcsec": None, "target_ipd_frac_multi_peak": 0}},
-        "jackknife_5fold": {"m2_msun_min": 0.0031, "m2_msun_max": 0.0037, "period_day_min": 880.0, "period_day_max": 925.0},
+        "crowding_blends": {"gaia": {"status": "ok", "target_identified": True, "n_total_within_6as": 1, "closest_neighbor_arcsec": None, "target_ipd_frac_multi_peak": 0}},
+        "jackknife_5fold": {"n_folds": 5, "m2_msun_min": 0.0031, "m2_msun_max": 0.0037, "period_day_min": 880.0, "period_day_max": 925.0},
         "sed_companion_test": {"verdict": "SUBTELLAR_REGIME_DARK_EXPECTED"},
     }
     t_pass, _ = w1._evaluate_planet_tier(500.0, 200.0, fake_kep, good_audit)
     assert t_pass == "TIER_1_PLANET_CANDIDATE", f"Expected TIER_1, got {t_pass}"
+
+    # NaN numerical outputs MUST NEVER fall through to TIER_1!
+    nan_kep = {"dark_mass": {"m2_mjup": float("nan"), "m2_msun": float("nan")}, "period_day": 900.0, "astrometry": {"plx_mas": 25.0}}
+    t_nan, _ = w1._evaluate_planet_tier(float("nan"), float("nan"), nan_kep, good_audit)
+    assert t_nan == "REJECTED_NONFINITE", f"Expected REJECTED_NONFINITE for NaN fit, got {t_nan}"
+
+    # SIMBAD explicit Pl match MUST route to PENDING_VERIFICATION (not NOVEL)!
+    sim_pl = {"status": "ok", "n_matches": 1, "matches": [{"main_id": "TestStar b", "otype": "Pl", "sep_arcsec": 0.5}]}
+    nov_sim_pl = skep.evaluate_companion_novelty(
+        2222222222222222222, 10.0, 10.0, 700.0, sim_pl, ok_empty_exo, False
+    )
+    assert nov_sim_pl["status"] == "PENDING_VERIFICATION", f"SIMBAD Pl match was not held: {nov_sim_pl}"
+
+    # Failed DR4 official table ingestion MUST fail closed to PENDING_VERIFICATION!
+    nov_no_dr4_off = skep.evaluate_companion_novelty(
+        2222222222222222223, 10.0, 10.0, 700.0, ok_empty_simbad, ok_empty_exo, False, dr4_official_ok=False
+    )
+    assert nov_no_dr4_off["status"] == "PENDING_VERIFICATION", f"Missing DR4 official table was not fail-closed: {nov_no_dr4_off}"
+
+    # Empty DR3 crowding cone MUST NOT pass as vetted!
+    empty_crowd_audit = json.loads(json.dumps(good_audit))
+    empty_crowd_audit["crowding_blends"]["gaia"] = {"status": "ok", "target_identified": False, "n_total_within_6as": 0}
+    t_ec, _ = w1._evaluate_planet_tier(500.0, 200.0, fake_kep, empty_crowd_audit)
+    assert t_ec == "PENDING_VERIFICATION", f"Empty DR3 crowding cone passed tier gate: {t_ec}"
 
     # CMD overluminous twin warning must sideline!
     twin_audit = json.loads(json.dumps(good_audit))
@@ -213,7 +264,168 @@ def test_companion_level_fail_closed_novelty() -> dict:
     t_acc, _ = w1._evaluate_planet_tier(500.0, 10.0, fake_kep, good_audit)
     assert t_acc == "SIDELINED_NEEDS_FOLLOWUP", f"Expected SIDELINED for weak acc beat, got {t_acc}"
 
-    return {"status": "PASS", "cases_verified": 7}
+    return {"status": "PASS", "cases_verified": 11}
+
+
+def test_audit_hardening_regressions() -> dict:
+    """Verify all Astra Dec-1 pre-launch audit fixes (schema, pd.NA, multi-pass, merge, packager, strict replay)."""
+    import subprocess
+
+    # 1. Schema mapper MUST NOT fuzzy-map A/B/F Thiele-Innes onto G!
+    with tempfile.TemporaryDirectory() as td:
+        tdp = Path(td)
+        orig_map_path = probe_mod.SCHEMA_MAP_PATH
+        orig_diff_path = probe_mod.SCHEMA_DIFF_PATH
+        try:
+            probe_mod.SCHEMA_MAP_PATH = tdp / "map.json"
+            probe_mod.SCHEMA_DIFF_PATH = tdp / "diff.md"
+            fake_status = {
+                "utc": "2026-12-02T11:00:00+00:00",
+                "live_dr4_mirrors": ["mock_m"],
+                "mirrors": {
+                    "mock_m": {
+                        "tables": ["gaiadr4.gaia_source", "gaiadr4.nss_two_body_orbit"],
+                    }
+                },
+                "key_table_columns": {
+                    "gaiadr4.gaia_source": [
+                        "source_id", "ra", "dec", "parallax", "parallax_error",
+                        "parallax_over_error", "phot_g_mean_mag", "bp_rp",
+                    ],
+                    "gaiadr4.nss_two_body_orbit": [
+                        "source_id", "period", "eccentricity", "g_thiele_innes", "significance",
+                    ],
+                },
+            }
+            diff = probe_mod.build_schema_diff_and_update_map(fake_status)
+            assert not diff["schema_ok"], f"Schema mapper falsely approved missing A/B/F Thiele-Innes! {diff}"
+            smap_written = json.loads(probe_mod.SCHEMA_MAP_PATH.read_text(encoding="utf-8"))
+            orb_cols = smap_written["columns"]["nss_two_body_orbit"]
+            assert orb_cols["a_thiele_innes"] != "g_thiele_innes", "Fuzzy write corrupted a_thiele_innes -> g_thiele_innes!"
+        finally:
+            probe_mod.SCHEMA_MAP_PATH = orig_map_path
+            probe_mod.SCHEMA_DIFF_PATH = orig_diff_path
+
+    # 2. Ranker handles nullable pd.NA cleanly AND period bounds never invert!
+    df_na = pd.DataFrame(
+        {
+            "source_id": pd.Series([1457486023639239296], dtype="Int64"),
+            "parallax": pd.Series([20.0], dtype="Float64"),
+            "phot_g_mean_mag": pd.Series([11.0], dtype="Float64"),
+            "bp_rp": pd.Series([pd.NA], dtype="Float64"),
+            "period": pd.Series([500.0], dtype="Float64"),
+            "eccentricity": pd.Series([0.1], dtype="Float64"),
+            "a_thiele_innes": pd.Series([0.2], dtype="Float64"),
+            "b_thiele_innes": pd.Series([0.1], dtype="Float64"),
+            "f_thiele_innes": pd.Series([-0.1], dtype="Float64"),
+            "g_thiele_innes": pd.Series([0.2], dtype="Float64"),
+            "significance": pd.Series([12.0], dtype="Float64"),
+        }
+    )
+    scored_na = ranker.score_dr4_orbital_table(df_na)
+    assert len(scored_na) == 1 and np.isfinite(scored_na["m2_dark_mjup"].iloc[0])
+    for pg in (3.0, 5.0, 500.0, 40000.0, float("nan")):
+        lo, hi = w1._compute_fit_period_bounds(pg)
+        assert np.isfinite(lo) and np.isfinite(hi) and lo < hi, f"Invalid bounds for {pg}: ({lo}, {hi})"
+
+    # 3. Multi-orbit labels on one star are unique & Pass 2 skip uses immutable input task_key!
+    used_lbls: set[str] = set()
+    l1 = w1._make_candidate_label("W1", "1A_PLANET", 123456789012345678, "FULL_2BODY", 100.0, used_lbls)
+    l2 = w1._make_candidate_label("W1", "1A_PLANET", 123456789012345678, "FULL_2BODY", 180.0, used_lbls)
+    assert l1 != l2, f"Two orbits on one star collided on label {l1}"
+    with tempfile.TemporaryDirectory() as td:
+        tdp = Path(td)
+        tk_100 = w1._make_task_key("1A_PLANET", "FULL_2BODY", 123456789012345678, 100.0)
+        tk_180 = w1._make_task_key("1A_PLANET", "FULL_2BODY", 123456789012345678, 180.0)
+        (tdp / "wave1_live_results_20261202_110001_1.json").write_text(
+            json.dumps(
+                {
+                    "funnel": {"datalink_terminal_missing_sids": [999999999999999111]},
+                    "results": [
+                        {"task_key": tk_100, "source_id": 123456789012345678, "tier": "REJECTED", "keplerian": {"period_day": 120.0}},
+                        {"task_key": tk_180, "source_id": 123456789012345678, "tier": "REJECTED", "keplerian": {"period_day": 120.0}},
+                    ],
+                }
+            ),
+            encoding="utf-8",
+        )
+        ck, ms, lp, la = w1._load_previously_audited_keys(tdp)
+        assert w1._is_row_previously_audited(123456789012345678, 100.0, ck, ms, lp, la, "1A_PLANET", "FULL_2BODY")
+        assert w1._is_row_previously_audited(123456789012345678, 180.0, ck, ms, lp, la, "1A_PLANET", "FULL_2BODY")
+        assert not w1._is_row_previously_audited(123456789012345678, 135.0, ck, ms, lp, la, "1A_PLANET", "FULL_2BODY")
+        assert not w1._is_row_previously_audited(123456789012345678, None, ck, ms, lp, la, "1A_PLANET", "ACCEL_DIRECT")
+        assert w1._is_row_previously_audited(999999999999999111, 400.0, ck, ms, lp, la, "1A_PLANET", "FULL_2BODY")
+
+    # 4. DR3->DR4 many-to-one merge quarantine & QUERY_ERROR separation
+    merge_nb = pd.DataFrame(
+        [
+            {"dr3_source_id": 111111111111111111, "dr4_source_id": 555555555555555555, "angular_distance": 10.0, "magnitude_difference": 0.05},
+            {"dr3_source_id": 222222222222222222, "dr4_source_id": 555555555555555555, "angular_distance": 12.0, "magnitude_difference": 0.04},
+        ]
+    )
+    mres = gid.resolve_dr3_to_dr4_neighbourhood(
+        [111111111111111111, 222222222222222222], "gaiadr4.dr3_neighbourhood", ["mock"], lambda *a, **k: ("mock", merge_nb, 0.01)
+    )
+    assert mres["counts"]["AMBIGUOUS_MERGE"] == 2 and len(mres["mapping"]) == 0
+
+    # 5. Packager guards: nonexistent manifest raises FileNotFoundError; live discovery without labels raises ValueError; confirmation keeps Host b
+    nonexist_err = False
+    try:
+        pkg.load_tier1_records(manifest_path=Path("/tmp/does_not_exist_999999.json"), claim_mode="candidate")
+    except FileNotFoundError:
+        nonexist_err = True
+    assert nonexist_err, "Nonexistent --manifest did not raise FileNotFoundError!"
+
+    disc_guard = False
+    try:
+        pkg.load_tier1_records(include_demo=False, manifest_path=None, labels=None, claim_mode="discovery")
+    except ValueError:
+        disc_guard = True
+    assert disc_guard, "Live discovery packaging allowed without explicit manifest & labels!"
+
+    conf_rec = {
+        "source_id": 1457486023639239296,
+        "skeptic_audit": {
+            "exoplanet_archive": {"planets": [{"hostname": "Gaia-4", "pl_name": "Gaia-4 b"}]},
+            "companion_novelty": {"matched_prior": [{"hostname": "Gaia-4", "pl_name": "Gaia-4 b"}], "host_other_companions": []},
+            "simbad": {"matches": []},
+        },
+    }
+    assert pkg.resolve_official_planet_name(conf_rec, claim_mode="confirmation") == "Gaia-4 b"
+
+    # 6. Strict replay.py fails on missing XML and tampered SHA256 (even under python -O!)
+    with tempfile.TemporaryDirectory() as td:
+        tdp = Path(td)
+        fake_rec = {"label": "TEST_ONE", "source_id": 1457486023639239296, "m1_msun": 0.644, "keplerian": {"period_day": 579.0, "dark_mass": {"m2_mjup": 10.9}}}
+        z_no_xml = pub.create_reproducibility_zip(
+            tdp,
+            [{"bytes": json.dumps(fake_rec).encode("utf-8"), "arcname": "data/TEST_ONE/record.json"}],
+            expected_labels=["TEST_ONE"],
+            strict=True,
+        )
+        ex_dir = tdp / "ex_no_xml"
+        with zipfile.ZipFile(z_no_xml, "r") as zf:
+            zf.extractall(ex_dir)
+        proc = subprocess.run([sys.executable, "-O", "replay.py"], cwd=ex_dir, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        assert proc.returncode != 0, f"replay.py falsely passed with 0 XMLs! Output:\n{proc.stdout}"
+
+        # Tamper SHA test: modify record.json after extraction
+        (ex_dir / "data/TEST_ONE/record.json").write_text('{"tampered": true}\n', encoding="utf-8")
+        proc_t = subprocess.run([sys.executable, "-O", "replay.py"], cwd=ex_dir, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        assert proc_t.returncode != 0 and "SHA-256 mismatch" in proc_t.stdout, f"replay.py failed to catch SHA tamper! Output:\n{proc_t.stdout}"
+
+    # 7. RVData.from_bjd_csv rejects invalid unit!
+    with tempfile.TemporaryDirectory() as td:
+        bad_csv = Path(td) / "rv.csv"
+        bad_csv.write_text("bjd,rv,e_rv\n2458000.0,10.0,1.0\n", encoding="utf-8")
+        unit_rejected = False
+        try:
+            jfit.RVData.from_bjd_csv(bad_csv, unit="cm/s")
+        except ValueError:
+            unit_rejected = True
+        assert unit_rejected, "RVData.from_bjd_csv silently accepted unsupported unit 'cm/s'!"
+
+    return {"status": "PASS", "regressions_verified": 7}
 
 
 def test_live_network_rehearsal() -> dict:
@@ -257,6 +469,7 @@ def main() -> None:
         "test_dr3_neighbourhood_mapper": test_dr3_neighbourhood_mapper(),
         "test_datalink_validation_and_atomic_cache": test_datalink_validation_and_atomic_cache(),
         "test_companion_level_fail_closed_novelty": test_companion_level_fail_closed_novelty(),
+        "test_audit_hardening_regressions": test_audit_hardening_regressions(),
     }
     if args.live_network:
         report["test_live_network_rehearsal"] = test_live_network_rehearsal()

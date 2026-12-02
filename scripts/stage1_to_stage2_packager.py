@@ -155,14 +155,23 @@ def _companion_registry_key(rec: dict[str, Any]) -> str:
     return f"{sid}_P{int(round(p_day))}d"
 
 
-def resolve_official_planet_name(rec: dict[str, Any]) -> str:
-    """Derive the cleanest official star-based planet designation (e.g., 'HD 12345 c' or 'Gaia DR4 <id> b')."""
+def resolve_official_planet_name(rec: dict[str, Any], claim_mode: str = "candidate") -> str:
+    """Derive the cleanest official star-based planet designation (preserving prior name in confirmation mode)."""
     sid = str(rec["source_id"])
     audit = rec.get("skeptic_audit", {})
     exo_planets = audit.get("exoplanet_archive", {}).get("planets", []) or []
     comp_nov = audit.get("companion_novelty", {})
+    matched_prior = comp_nov.get("matched_prior", []) or []
     host_others = comp_nov.get("host_other_companions", []) or []
     simbad_matches = audit.get("simbad", {}).get("matches", []) or []
+
+    # In confirmation/reclassification mode, ALWAYS preserve the matched prior designation (never increment b -> c!)
+    if claim_mode == "confirmation" and matched_prior:
+        mp0 = matched_prior[0]
+        if mp0.get("pl_name"):
+            return re.sub(r"\s+", " ", str(mp0["pl_name"]).strip())
+        if mp0.get("toi"):
+            return f"TOI-{mp0['toi']}"
 
     # Inspect actual existing planet letters (b, c, d, ...) instead of blindly counting rows
     used_letters: set[str] = set()
@@ -293,6 +302,34 @@ def pick_next_wilma_photo(reg: dict[str, Any], commit: bool = True) -> Path | No
     return chosen
 
 
+def _classify_planet_category(m2_mj: float, hz: dict[str, Any]) -> str:
+    """Plain-English planet category combining thermal zone and mass regime."""
+    t_eq = float(hz.get("t_eq_k", float("nan")))
+    if hz.get("in_optimistic_hz"):
+        zone = "habitable-zone"
+    elif math.isfinite(t_eq) and t_eq >= 350.0:
+        zone = "warm"
+    elif math.isfinite(t_eq) and t_eq >= 200.0:
+        zone = "temperate"
+    else:
+        zone = "cold"
+
+    if m2_mj >= 13.0:
+        mass_cls = "substellar giant"
+    elif m2_mj >= 4.0:
+        mass_cls = "super-Jupiter"
+    elif m2_mj >= 0.5:
+        mass_cls = "gas giant"
+    else:
+        mass_cls = "giant planet"
+    return f"{zone} {mass_cls}"
+
+
+def _x_effective_len(text: str) -> int:
+    """Character length on X/Twitter where every URL ([LINK]) counts as 23 characters."""
+    return len(text.replace("[LINK]", "https://t.co/1234567890"))
+
+
 def build_planet_tweets_and_long_post(
     planet_entries: list[dict[str, str]],
     models_used: str,
@@ -301,27 +338,110 @@ def build_planet_tweets_and_long_post(
     is_followup_batch: bool = False,
     claim_mode: str = "discovery",
 ) -> tuple[list[str], str]:
-    """Build <=270-char X thread tweets AND a single X Premium long_post with claim-appropriate language."""
+    """Build single-tweet X post (for N=1, <=276 chars w/ 23-ch URL) or compact thread + long_post."""
     n = len(planet_entries)
     noun = "planet" if n == 1 else "planets"
+    hz_note = f" ({n_hz} in the habitable zone!)" if n_hz > 0 else ""
+
+    # Single-planet release: pack everything cleanly into ONE self-contained Tweet 1!
+    if n == 1:
+        e = planet_entries[0]
+        name = e["official_name"]
+        cat = e.get("category", "cold gas giant")
+        mj = e.get("mass_jup", "?")
+        pyr = e.get("period_yr", "?")
+        dly = e.get("dist_ly", f"{closest_ly:.0f}")
+        if claim_mode == "candidate":
+            verb_c = "another" if is_followup_batch else "a new"
+            variants = [
+                (
+                    f"I found {verb_c} planet candidate in Gaia DR4 using {models_used}:\n\n"
+                    f"{name}: {cat} (~{mj}x Jupiter mass), {pyr}-yr orbit, {dly} ly away.\n\n"
+                    f"Cleared Gaia checks; needs 2-3 RV epochs to rule out a faint binary. Data & code: [LINK]"
+                ),
+                (
+                    f"I found {verb_c} planet candidate using {models_used}:\n\n"
+                    f"{name}: {cat} (~{mj}x Jupiter mass), {pyr}-yr orbit, {dly} ly away.\n\n"
+                    f"Cleared Gaia DR4 checks; needs 2-3 RV epochs to rule out a binary. Data & code: [LINK]"
+                ),
+                (
+                    f"I found {verb_c} planet candidate ({models_used}):\n\n"
+                    f"{name}: {cat} (~{mj}x Jupiter), {pyr}-yr orbit, {dly} ly away.\n\n"
+                    f"Needs 2-3 RV epochs to rule out a faint binary. Data & code: [LINK]"
+                ),
+            ]
+            long_post = (
+                f"I found {verb_c} planet candidate in Gaia DR4 using {models_used}:\n\n"
+                f"{name}: {cat} (~{mj}x Jupiter's mass), {pyr}-year orbit, {dly} light-years from Earth.\n\n"
+                f"Cleared independent raw Gaia DR4 refitting, 5-fold jackknife, blend & CMD checks. "
+                f"Why candidate (not confirmed yet): {e.get('caveat', 'needs 2-3 RV epochs to rule out a faint binary')}. "
+                f"Full data, plots & reproducible code on GitHub: [LINK]"
+            )
+        elif claim_mode == "confirmation":
+            variants = [
+                (
+                    f"Gaia DR4 true-mass confirmation ({models_used}):\n\n"
+                    f"{name}: {cat} (~{mj}x Jupiter mass), {pyr}-yr orbit, {dly} ly away.\n\n"
+                    f"Independently refit from raw Gaia DR4 data. Paper & code: [LINK]"
+                ),
+                (
+                    f"Gaia DR4 mass confirmation ({models_used}):\n\n"
+                    f"{name}: {cat} (~{mj}x Jupiter), {pyr}-yr orbit, {dly} ly away.\n\n"
+                    f"Refit from Gaia DR4. Data & code: [LINK]"
+                ),
+            ]
+            long_post = variants[0]
+        else:
+            nick = e["nickname"]
+            verb = "another" if is_followup_batch else "a new"
+            variants = [
+                (
+                    f'I discovered {verb} nearby planet using {models_used} — I\'ve nicknamed it "{nick}" after my dog!\n\n'
+                    f"{name}: {cat} (~{mj}x Jupiter mass), {pyr}-yr orbit, {dly} ly away.\n\n"
+                    f"Refit from Gaia DR4. Paper & code: [LINK]"
+                ),
+                (
+                    f'I discovered {verb} nearby planet ({models_used}) — I\'ve nicknamed it "{nick}" after my dog!\n\n'
+                    f"{name}: {cat} (~{mj}x Jupiter), {pyr}-yr orbit, {dly} ly away.\n\n"
+                    f"Gaia DR4 paper & code: [LINK]"
+                ),
+                (
+                    f'New planet — I\'ve nicknamed it "{nick}" after my dog ({models_used}):\n\n'
+                    f"{name}: {cat} (~{mj}x Jupiter), {pyr}-yr orbit, {dly} ly away.\n\n"
+                    f"Paper & code: [LINK]"
+                ),
+            ]
+            long_post = (
+                f'I discovered {verb} nearby planet using {models_used} — I\'ve nicknamed it "{nick}" after my dog!\n\n'
+                f"{name}: {cat} (~{mj}x Jupiter's mass), {pyr}-year orbit, {dly} light-years from Earth.\n\n"
+                f"Independently refit from raw ESA Gaia DR4 star-wobble data and cleared all Skeptic checks. "
+                f"Paper, orbit plots & reproducible code: [LINK]"
+            )
+        chosen_t1 = next((v for v in variants if _x_effective_len(v) <= 276), variants[-1])
+        return [chosen_t1], long_post
+
+    # Multi-planet batch (N >= 2)
     if claim_mode == "candidate":
-        noun_cand = "planet candidate" if n == 1 else "planet candidates"
-        header = f"New Gaia DR4 {noun_cand} found using {models_used} (pending RV/imaging follow-up):"
+        header = f"I found {n} new planet candidates in Gaia DR4 using {models_used} (pending RV follow-up):"
         bullet_lines = [
-            f"- {e['official_name']}: ~{e.get('mass_jup', '?')}x Jupiter, {e.get('period_yr', '?')}-yr orbit, {e.get('dist_ly', '?')} ly"
+            f"- {e['official_name']}: {e.get('category', 'gas giant')} (~{e.get('mass_jup', '?')}x Jup), {e.get('period_yr', '?')}-yr, {e.get('dist_ly', '?')} ly"
             for e in planet_entries
         ]
     elif claim_mode == "confirmation":
-        header = f"Independent Gaia DR4 true-mass confirmation{'s' if n>1 else ''} of prior candidate{'s' if n>1 else ''} ({models_used}):"
-        bullet_lines = [f"- {e['official_name']} ({e.get('prior_credit', 'prior candidate confirmed')})" for e in planet_entries]
+        header = f"Gaia DR4 true-mass confirmations of prior candidates ({models_used}):"
+        bullet_lines = [
+            f"- {e['official_name']}: {e.get('category', 'gas giant')} (~{e.get('mass_jup', '?')}x Jup), {e.get('period_yr', '?')}-yr, {e.get('dist_ly', '?')} ly"
+            for e in planet_entries
+        ]
     else:
         if is_followup_batch:
-            header = f"I discovered {n} more nearby {noun} using {models_used} (also named after my dog Wilma):"
+            header = f"I discovered {n} more nearby {noun} using {models_used} (nicknamed after my dog Wilma):"
         else:
-            header = f"I discovered {n} new nearby {noun} using {models_used} that I'm naming after my dog Wilma:"
-        bullet_lines = [f"- {e['official_name']} (\"{e['nickname']}\")" for e in planet_entries]
-
-    hz_note = f" ({n_hz} in the habitable zone!)" if n_hz > 0 else ""
+            header = f"I discovered {n} new nearby {noun} using {models_used} — I've nicknamed them after my dog Wilma:"
+        bullet_lines = [
+            f'- {e["official_name"]} ("{e["nickname"]}"): {e.get("category", "gas giant")}, ~{e.get("mass_jup", "?")}x Jup, {e.get("period_yr", "?")}-yr, {e.get("dist_ly", "?")} ly'
+            for e in planet_entries
+        ]
 
     if claim_mode == "candidate":
         caveat_summary = planet_entries[0].get("caveat", "an unresolved faint binary could still mimic the wobble")
@@ -330,7 +450,7 @@ def build_planet_tweets_and_long_post(
             + "\n\n"
             + "\n".join(bullet_lines)
             + f"\n\nEach orbit passed independent Gaia DR4 refitting, 5-fold jackknife, blend & CMD checks{hz_note}. "
-            + f"Why candidate (not confirmed yet): {caveat_summary}. "
+            + f"Why candidates (not confirmed yet): {caveat_summary}. "
             + "Full data, plots & reproducible code on GitHub: [LINK]"
         )
     else:
@@ -346,7 +466,7 @@ def build_planet_tweets_and_long_post(
     cur = header
     for line in bullet_lines:
         candidate = f"{cur}\n{line}"
-        if len(candidate) <= 265:
+        if _x_effective_len(candidate) <= 272:
             cur = candidate
         else:
             tweets.append(cur)
@@ -355,16 +475,15 @@ def build_planet_tweets_and_long_post(
 
     if claim_mode == "candidate":
         receipts = (
-            f"Closest is ~{closest_ly:.0f} ly away{hz_note}. All cleared Gaia DR4 refit, 5-fold jackknife, blend & novelty checks. "
-            f"Astrometry alone can't 100% rule out a faint binary—2-3 RV epochs settle it. Data + code: [LINK]"
+            f"Closest is ~{closest_ly:.0f} ly away{hz_note}. Cleared Gaia DR4 refit, jackknife & blend checks; "
+            f"needs 2-3 RV epochs to rule out faint binaries. Data & code: [LINK]"
         )
     else:
         receipts = (
-            f"Closest is ~{closest_ly:.0f} light-years from Earth{hz_note}. Every orbit was independently refit "
-            f"from raw Gaia DR4 data and cleared Skeptic checks (5-fold jackknife, blend & SED tests, novelty scrub). "
-            f"Paper + code: [LINK]"
+            f"Closest is ~{closest_ly:.0f} light-years away{hz_note}. Every orbit was independently refit "
+            f"from raw Gaia DR4 data & cleared all Skeptic checks. Paper & code: [LINK]"
         )
-    if len(tweets[-1]) + 2 + len(receipts) <= 268 and n == 1:
+    if _x_effective_len(f"{tweets[-1]}\n\n{receipts}") <= 276:
         tweets[-1] = f"{tweets[-1]}\n\n{receipts}"
     else:
         tweets.append(receipts)
@@ -372,15 +491,42 @@ def build_planet_tweets_and_long_post(
     return tweets, long_post
 
 
+def _sanitize_record_for_bundle(rec: dict[str, Any], xml_name: str, fig_name: str) -> bytes:
+    """Return JSON bytes of a candidate record with local absolute paths replaced by bundle-relative names."""
+    clean = {k: v for k, v in rec.items() if not k.startswith("_")}
+    if xml_name:
+        clean["xml_path"] = xml_name
+    if fig_name:
+        clean["diagnostic_figure"] = fig_name
+    return (json.dumps(clean, indent=2, default=str) + "\n").encode("utf-8")
+
+
+def _next_versioned_release_id(base_rid: str) -> str:
+    """Append _v2, _v3, ... if an outreach folder with base_rid already exists so earlier releases are never overwritten."""
+    if not (pub.OUTREACH_DIR / base_rid).exists():
+        return base_rid
+    v = 2
+    while (pub.OUTREACH_DIR / f"{base_rid}_v{v}").exists():
+        v += 1
+    return f"{base_rid}_v{v}"
+
+
 def load_tier1_records(
     include_demo: bool = False,
     manifest_path: Path | None = None,
     labels: list[str] | None = None,
-    claim_mode: str = "discovery",
+    claim_mode: str = "candidate",
 ) -> dict[str, list[dict[str, Any]]]:
     """Load vetted candidate records strictly from an explicit manifest/labels or filtered candidates dir."""
     grouped: dict[str, list[dict[str, Any]]] = {"1A_PLANET": [], "1B_BH": []}
     label_set = set(labels) if labels else None
+
+    # Live 'discovery' packaging MUST supply an explicit, existing manifest AND explicit human-approved --labels!
+    if claim_mode == "discovery" and not include_demo:
+        if manifest_path is None:
+            raise ValueError("Refusing live 'discovery' packaging without an explicit --manifest <wave1_results.json>!")
+        if not label_set:
+            raise ValueError("Refusing live 'discovery' packaging without explicit human-approved --labels <label1,label2>!")
 
     allowed_tiers_by_mode = {
         "discovery": ("TIER_1_",),
@@ -390,13 +536,18 @@ def load_tier1_records(
     allowed_prefixes = allowed_tiers_by_mode.get(claim_mode, ("TIER_1_",))
 
     raw_records: list[tuple[dict[str, Any], Path | None]] = []
-    if manifest_path is not None and manifest_path.exists():
+    if manifest_path is not None:
+        if not manifest_path.exists():
+            raise FileNotFoundError(f"Explicit --manifest file does not exist: {manifest_path}")
         payload = json.loads(manifest_path.read_text(encoding="utf-8"))
         arr = payload.get("results", []) if isinstance(payload, dict) else payload
         for rec in arr:
-            cdir = CAND_DIR / str(rec.get("label", ""))
+            lbl = str(rec.get("label", ""))
+            if not include_demo and lbl.startswith(("PRERELEASE_", "DEMO_", "CONTROL_")):
+                continue
+            cdir = CAND_DIR / lbl
             rp = cdir / "record.json"
-            raw_records.append((rec, rp if rp.exists() else None))
+            raw_records.append((dict(rec), rp if rp.exists() else None))
     elif CAND_DIR.exists():
         for rec_path in sorted(CAND_DIR.glob("*/record.json")):
             folder = rec_path.parent.name
@@ -406,15 +557,17 @@ def load_tier1_records(
 
     for rec, rec_path in raw_records:
         label = str(rec.get("label", rec_path.parent.name if rec_path else ""))
+        if not include_demo and label.startswith(("PRERELEASE_", "DEMO_", "CONTROL_")):
+            continue
         if label_set is not None and label not in label_set:
             continue
         tier = str(rec.get("tier", ""))
         if not any(tier.startswith(pref) for pref in allowed_prefixes):
             continue
-        # Fail-closed guard for discovery mode: refuse records whose live novelty check wasn't completed!
+        # Fail-closed guard for discovery mode: refuse records missing OR failing companion_novelty!
         if claim_mode == "discovery" and not include_demo:
-            nov = rec.get("skeptic_audit", {}).get("companion_novelty", {})
-            if rec.get("prong") == "1A_PLANET" and nov and not nov.get("eligible_for_new_planet_discovery", False):
+            nov = rec.get("skeptic_audit", {}).get("companion_novelty") or {}
+            if rec.get("prong") == "1A_PLANET" and not nov.get("eligible_for_new_planet_discovery", False):
                 continue
         prong = str(rec.get("prong", ""))
         if prong in grouped:
@@ -433,18 +586,19 @@ def build_batch_spec_from_records(
     tag: str,
     commit_wilma_registry: bool = True,
     force_followup: bool = False,
-    claim_mode: str = "discovery",
-) -> dict[str, Any]:
+    claim_mode: str = "candidate",
+) -> tuple[dict[str, Any], dict[str, Any] | None]:
     n = len(records)
     is_planet = prong == "1A_PLANET"
     date_tag = datetime.now(timezone.utc).strftime("%Y%m%d")
-    rid = f"{tag}_{prong}_{claim_mode.upper()}_{date_tag}"
+    rid = _next_versioned_release_id(f"{tag}_{prong}_{claim_mode.upper()}_{date_tag}")
 
     reg = _load_wilma_registry()
     is_followup_batch = force_followup or (int(reg.get("planet_batches_count", 0)) > 0)
     obj_rows = []
     panel_figs = []
-    bundle_files: list[dict[str, str]] = []
+    bundle_files: list[dict[str, Any]] = []
+    expected_labels: list[str] = []
     dists_ly = []
     masses = []
     planet_entries: list[dict[str, str]] = []
@@ -478,13 +632,15 @@ def build_batch_spec_from_records(
 
         row_dict: dict[str, str] = {}
         if is_planet:
-            official_name = resolve_official_planet_name(r)
+            official_name = resolve_official_planet_name(r, claim_mode=claim_mode)
+            category = _classify_planet_category(m2_mj, hz)
             if claim_mode == "discovery":
                 nickname, reason = assign_wilma_nickname(r, hz, d_ly, reg)
                 planet_entries.append(
                     {
                         "official_name": official_name,
                         "nickname": nickname,
+                        "category": category,
                         "reason": reason,
                         "mass_jup": f"{m2_mj:.1f}",
                         "period_yr": f"{kep['period_yr']:.1f}",
@@ -504,6 +660,7 @@ def build_batch_spec_from_records(
                     {
                         "official_name": official_name,
                         "nickname": "",
+                        "category": category,
                         "reason": caveat,
                         "caveat": caveat,
                         "prior_credit": raw_reasons or "prior candidate weighed with Gaia DR4",
@@ -530,22 +687,34 @@ def build_batch_spec_from_records(
         obj_rows.append(row_dict)
 
         lbl = str(r.get("label", r["source_id"]))
-        if r.get("_figure_path"):
-            panel_figs.append(r["_figure_path"])
-            bundle_files.append({"src": r["_figure_path"], "arcname": f"data/{lbl}/{Path(r['_figure_path']).name}"})
-        if r.get("_record_path"):
-            bundle_files.append({"src": r["_record_path"], "arcname": f"data/{lbl}/record.json"})
-        if r.get("xml_path") and Path(r["xml_path"]).exists():
-            xp = Path(r["xml_path"])
-            bundle_files.append({"src": str(xp), "arcname": f"data/{lbl}/{xp.name}"})
-            mp = xp.with_suffix(xp.suffix + ".meta.json")
-            if mp.exists():
-                bundle_files.append({"src": str(mp), "arcname": f"data/{lbl}/{mp.name}"})
+        expected_labels.append(lbl)
+        fig_path_str = r.get("_figure_path", "")
+        if not fig_path_str or not Path(fig_path_str).exists():
+            raise FileNotFoundError(f"Selected candidate '{lbl}' is missing its orbit diagnostic PNG in candidates/{lbl}/")
+        xml_path_str = str(r.get("xml_path") or "")
+        if not xml_path_str or not Path(xml_path_str).exists():
+            raise FileNotFoundError(f"Selected candidate '{lbl}' is missing its validated epoch XML ({xml_path_str!r})!")
+
+        xp = Path(xml_path_str)
+        fig_name = Path(fig_path_str).name
+        panel_figs.append(fig_path_str)
+        bundle_files.append({"src": fig_path_str, "arcname": f"data/{lbl}/{fig_name}"})
+        bundle_files.append(
+            {
+                "bytes": _sanitize_record_for_bundle(r, xml_name=xp.name, fig_name=fig_name),
+                "arcname": f"data/{lbl}/record.json",
+            }
+        )
+        bundle_files.append({"src": str(xp), "arcname": f"data/{lbl}/{xp.name}"})
+        mp = xp.with_suffix(xp.suffix + ".meta.json")
+        if mp.exists():
+            bundle_files.append({"src": str(mp), "arcname": f"data/{lbl}/{mp.name}"})
 
     wilma_photo_src = pick_next_wilma_photo(reg, commit=commit_wilma_registry) if (is_planet and claim_mode == "discovery") else None
+    pending_reg: dict[str, Any] | None = None
     if is_planet and claim_mode == "discovery" and commit_wilma_registry:
         reg["planet_batches_count"] = int(reg.get("planet_batches_count", 0)) + 1
-        _save_wilma_registry(reg)
+        pending_reg = reg  # Saved ONLY AFTER compile_release + offline replay succeed!
 
     closest_ly = min(dists_ly)
     noun_pl = "new nearby planet" if (is_planet and n == 1) else ("new nearby planets" if is_planet else ("new dormant black hole candidate" if n == 1 else "new dormant black hole candidates"))
@@ -595,13 +764,19 @@ def build_batch_spec_from_records(
         )
         ids_preview = ", ".join(str(r["source_id"]) for r in records[:3])
         t3 = (
-            f"Full paper, diagnostic orbit plots, and 100% reproducible code are public right now so anyone can verify the math "
+            f"Full paper, diagnostic orbit plots & reproducible code are public right now "
             f"(Gaia DR4 IDs: {ids_preview}). [LINK]"
         )
         tweets = [t1, t2, t3]
         long_post = "\n\n".join(tweets)
 
-    return {
+    fig_cap = (
+        f"Along-scan astrometric residual reduction and sky-plane photocenter orbits for the first 6 of {n} objects (all {n} diagnostic panels are included in reproducibility_bundle.zip)."
+        if n > 6
+        else f"Along-scan astrometric residual reduction and sky-plane photocenter orbits for all {n} object{'s' if n>1 else ''}."
+    )
+
+    spec = {
         "release_id": rid,
         "claim_mode": claim_mode,
         "badge": badge,
@@ -617,7 +792,7 @@ def build_batch_spec_from_records(
         "wilma_planets": planet_entries if claim_mode == "discovery" else [],
         "planet_entries": planet_entries if is_planet else [],
         "composite_title": f"Gaia DR4 Independent Epoch-Astrometry Orbit Diagnostics (N={n})",
-        "figure_caption": f"Along-scan astrometric residual reduction and sky-plane photocenter orbits for all {n} objects.",
+        "figure_caption": fig_cap,
         "abstract": (
             f"We present independent ESA Gaia Data Release 4 epoch-astrometry orbit modeling for {n} nearby system{'s' if n>1 else ''} "
             f"(claim category: {claim_mode}), located as close as {closest_ly:.1f} light-years from Earth. Every system was "
@@ -657,18 +832,22 @@ def build_batch_spec_from_records(
             f"and an automated offline replay script (replay.py) for independent verification."
         ),
         "bundle_files": bundle_files,
+        "expected_labels": expected_labels,
+        "strict_bundle": True,
+        "verify_replay": True,
         "tweets": tweets,
         "long_post": long_post,
     }
+    return spec, pending_reg
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Phase B Human-Gated Packager for verified finds/candidates")
     parser.add_argument("--models", default="Gemini 4 Neon/Antigravity")
     parser.add_argument("--tag", default="RELEASE")
-    parser.add_argument("--manifest", type=str, default="", help="Path to wave1_live_results_*.json manifest (recommended over directory glob)")
-    parser.add_argument("--labels", type=str, default="", help="Comma-separated approved candidate labels to include")
-    parser.add_argument("--claim-mode", choices=["discovery", "candidate", "confirmation"], default="discovery")
+    parser.add_argument("--manifest", type=str, default="", help="Path to wave1_live_results_*.json manifest (required for live discovery mode)")
+    parser.add_argument("--labels", type=str, default="", help="Comma-separated approved candidate labels to include (required for live discovery mode)")
+    parser.add_argument("--claim-mode", choices=["discovery", "candidate", "confirmation"], default="candidate")
     parser.add_argument("--include-demo", action="store_true", help="Include PRERELEASE_* demo folders for conveyor test")
     parser.add_argument("--followup", action="store_true", help="Force follow-up phrasing ('I discovered X more nearby planets...')")
     args = parser.parse_args()
@@ -687,7 +866,7 @@ def main() -> None:
             print(f"[{prong}] 0 {args.claim_mode} records ready.")
             continue
         print(f"\n[{prong}] Packaging {len(recs)} verified {args.claim_mode} record(s) into release kit...")
-        spec = build_batch_spec_from_records(
+        spec, pending_reg = build_batch_spec_from_records(
             prong,
             recs,
             models_used=args.models,
@@ -697,6 +876,8 @@ def main() -> None:
             claim_mode=args.claim_mode,
         )
         res = pub.compile_release(spec)
+        if pending_reg is not None:
+            _save_wilma_registry(pending_reg)
         compiled.append(res)
 
     if not compiled:

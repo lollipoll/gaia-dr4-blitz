@@ -13,7 +13,9 @@ logs/mplconfig/
 logs/run_*.log
 logs/blitz_state.json
 logs/tier1_contact_sheet_*.png
+logs/tier1_contact_sheet_*.json
 logs/tier1_contact_sheets.json
+logs/BLITZ_STATUS_BRIEF_*.md
 data/provenance.jsonl
 data/wave2/*checkpoint*.jsonl
 

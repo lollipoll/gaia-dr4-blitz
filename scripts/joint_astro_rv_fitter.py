@@ -54,12 +54,20 @@ class RVData:
         unit: str = "m/s",
         ref_jd: float = GAIA_DR4_REF_JD_TCB,
     ) -> "RVData":
-        """Load multi-instrument RV time series from CSV (converting m/s -> km/s if needed)."""
+        """Load multi-instrument RV time series from CSV (strictly validating units and positive finite errors)."""
         df = pd.read_csv(csv_path)
-        scale = 1e-3 if unit.lower() in ("m/s", "ms", "mps") else 1.0
+        u_norm = unit.strip().lower()
+        if u_norm in ("m/s", "ms", "mps"):
+            scale = 1e-3
+        elif u_norm in ("km/s", "kms"):
+            scale = 1.0
+        else:
+            raise ValueError(f"Unsupported RV unit {unit!r}; expected 'm/s' or 'km/s'")
         t_day = df[time_col].to_numpy(dtype=float) - float(ref_jd)
         rv_kms = df[rv_col].to_numpy(dtype=float) * scale
         err_kms = df[err_col].to_numpy(dtype=float) * scale
+        if not (np.all(np.isfinite(t_day)) and np.all(np.isfinite(rv_kms)) and np.all(np.isfinite(err_kms)) and np.all(err_kms > 0.0)):
+            raise ValueError(f"RV CSV {csv_path} contains non-finite timestamps/RVs or non-positive uncertainties")
         inst = df[inst_col].astype(str).to_numpy(dtype=object) if (inst_col and inst_col in df.columns) else None
         return cls(t_day=t_day, rv_kms=rv_kms, err_kms=err_kms, instrument=inst)
 

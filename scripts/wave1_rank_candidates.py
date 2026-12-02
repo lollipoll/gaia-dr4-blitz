@@ -18,9 +18,25 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import astrometric_orbit_engine as eng
+import gaia_id_utils as gid
 
 ROOT = Path("/home/seth/Astronomy/gaia-dr4-blitz")
 CACHE_DIR = ROOT / "data" / "caches"
+
+
+def _safe_float(val: object, default: float = float("nan")) -> float:
+    """Convert scalar (including pandas pd.NA / None / masked values) safely to Python float."""
+    if val is None:
+        return default
+    try:
+        if pd.isna(val):
+            return default
+    except Exception:
+        pass
+    try:
+        return float(val)  # type: ignore[arg-type]
+    except Exception:
+        return default
 
 
 def load_blocklists() -> tuple[set[int], set[int]]:
@@ -129,21 +145,29 @@ def score_dr4_orbital_table(df: pd.DataFrame) -> pd.DataFrame:
     """Compute Campbell a0, dark companion mass M2, novelty flags, and Prong 1A / 1B priority."""
     day1_ids, dr3_nss_ids = load_blocklists()
     out = df.copy()
-    out["in_day1_arxiv"] = out["source_id"].astype(np.int64).isin(day1_ids)
-    out["was_in_dr3_nss"] = out["source_id"].astype(np.int64).isin(dr3_nss_ids)
+    if len(out) == 0:
+        return out
+    sid_series = gid.extract_gaia_id_series(out["source_id"])
+    valid_sid = sid_series.notna()
+    if not bool(valid_sid.all()):
+        out = out.loc[valid_sid].copy()
+        sid_series = sid_series.loc[valid_sid]
+    out["source_id"] = sid_series.astype("int64")
+    out["in_day1_arxiv"] = out["source_id"].isin(day1_ids)
+    out["was_in_dr3_nss"] = out["source_id"].isin(dr3_nss_ids)
 
     a0_list, inc_list, m1_list, m2_msun_list, m2_mjup_list, f_m_list = [], [], [], [], [], []
     a_au_list, teq_list, insol_list, hz_stat_list, in_hz_list = [], [], [], [], []
     for row in out.itertuples(index=False):
-        plx = float(getattr(row, "parallax", np.nan))
-        gmag = float(getattr(row, "phot_g_mean_mag", np.nan))
-        bprp = float(getattr(row, "bp_rp", np.nan))
-        period_d = float(getattr(row, "period", np.nan))
-        ecc = float(getattr(row, "eccentricity", 0.0))
-        A = float(getattr(row, "a_thiele_innes", np.nan))
-        B = float(getattr(row, "b_thiele_innes", np.nan))
-        F = float(getattr(row, "f_thiele_innes", np.nan))
-        G = float(getattr(row, "g_thiele_innes", np.nan))
+        plx = _safe_float(getattr(row, "parallax", np.nan))
+        gmag = _safe_float(getattr(row, "phot_g_mean_mag", np.nan))
+        bprp = _safe_float(getattr(row, "bp_rp", np.nan))
+        period_d = _safe_float(getattr(row, "period", np.nan))
+        ecc = _safe_float(getattr(row, "eccentricity", 0.0), default=0.0)
+        A = _safe_float(getattr(row, "a_thiele_innes", np.nan))
+        B = _safe_float(getattr(row, "b_thiele_innes", np.nan))
+        F = _safe_float(getattr(row, "f_thiele_innes", np.nan))
+        G = _safe_float(getattr(row, "g_thiele_innes", np.nan))
 
         if all(np.isfinite([plx, period_d, A, B, F, G])) and plx > 0 and period_d > 0:
             dist_pc = 1000.0 / plx
@@ -189,16 +213,19 @@ def score_dr4_orbital_table(df: pd.DataFrame) -> pd.DataFrame:
     out["in_habitable_zone"] = in_hz_list
 
     # Flag Prong 1A (nearby substellar/exoplanet) & Prong 1B (mass-gap / BH dark companion)
+    plx_num = pd.to_numeric(out["parallax"], errors="coerce")
+    m2_mj_num = pd.to_numeric(out["m2_dark_mjup"], errors="coerce")
+    m2_ms_num = pd.to_numeric(out["m2_dark_msun"], errors="coerce")
     out["prong_1a_planet_cand"] = (
         (~out["in_day1_arxiv"])
-        & (out["parallax"] > 10.0)
-        & (out["m2_dark_mjup"] >= 0.5)
-        & (out["m2_dark_mjup"] <= 20.0)
-    )
-    out["prong_1a_hz_giant"] = out["prong_1a_planet_cand"] & out["in_habitable_zone"]
+        & (plx_num > 10.0)
+        & (m2_mj_num >= 0.5)
+        & (m2_mj_num <= 20.0)
+    ).fillna(False).astype(bool)
+    out["prong_1a_hz_giant"] = (out["prong_1a_planet_cand"] & out["in_habitable_zone"]).fillna(False).astype(bool)
     out["prong_1b_bh_cand"] = (
         (~out["in_day1_arxiv"])
         & (~out["was_in_dr3_nss"])
-        & (out["m2_dark_msun"] >= 1.8)
-    )
+        & (m2_ms_num >= 1.8)
+    ).fillna(False).astype(bool)
     return out

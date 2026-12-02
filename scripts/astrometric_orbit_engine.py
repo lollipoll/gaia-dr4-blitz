@@ -86,27 +86,70 @@ class EpochData:
 def load_source_from_gaiasupdate(df_raw: pd.DataFrame, source_id: int) -> EpochData:
     """Use ESA's gaiasupdate to filter AGIS-used AL transits and compute scan-angle terms."""
     from gaiasupdate.epoch_astrometry import GaiaEpochAstrometryArchive
+    import gaia_id_utils as gid
 
-    sub = df_raw[df_raw["source_id"] == source_id].copy()
+    df_norm = df_raw.copy()
+    df_norm.columns = [str(c).lower() for c in df_norm.columns]
+    if "source_id" not in df_norm.columns:
+        raise ValueError("Epoch astrometry dataframe missing 'source_id' column")
+    sid_int = int(source_id)
+    sid_series = gid.extract_gaia_id_series(df_norm["source_id"])
+    mask_sid = (sid_series == sid_int).fillna(False)
+    sub = df_norm.loc[mask_sid].copy()
     if len(sub) == 0:
-        raise ValueError(f"source_id {source_id} not found in dataframe")
+        raise ValueError(f"source_id {sid_int} not found in dataframe")
+    sub["source_id"] = np.int64(sid_int)
     ea = GaiaEpochAstrometryArchive.from_dataframe(sub)
     ea.epoch_data = ea.epoch_data.epochastrometryarchive.filter_on_used_by_agis()
+    if len(ea.epoch_data) == 0:
+        raise ValueError(f"source_id {sid_int} has 0 AGIS-used epoch observations")
+    if "obs_time_tcb" not in ea.epoch_data.columns:
+        raise ValueError(f"source_id {sid_int} epoch table missing 'obs_time_tcb'")
     ea.epoch_data.epochastrometryarchive.sort_by_column("obs_time_tcb")
     ea.epoch_data.epochastrometryarchive.set_relative_time()
     ea.epoch_data = ea.epoch_data.epochastrometryarchive.set_scan_angle_derived_columns()
     d = ea.epoch_data
-    return EpochData(
-        source_id=source_id,
-        t_yr=d["relative_time_year"].to_numpy(dtype=float),
-        t_day=d["relative_time_day"].to_numpy(dtype=float),
-        w_al=d["centroid_pos_al"].to_numpy(dtype=float),
-        err_al=d["centroid_pos_error_al"].to_numpy(dtype=float),
-        sin_psi=d["sin_theta"].to_numpy(dtype=float),
-        cos_psi=d["cos_theta"].to_numpy(dtype=float),
-        f_plx=d["parallax_factor_al"].to_numpy(dtype=float),
-        transit_id=d["transit_id"].to_numpy(dtype=np.int64),
+    t_yr = d["relative_time_year"].to_numpy(dtype=float)
+    t_day = d["relative_time_day"].to_numpy(dtype=float)
+    w_al = d["centroid_pos_al"].to_numpy(dtype=float)
+    err_al = d["centroid_pos_error_al"].to_numpy(dtype=float)
+    sin_psi = d["sin_theta"].to_numpy(dtype=float)
+    cos_psi = d["cos_theta"].to_numpy(dtype=float)
+    f_plx = d["parallax_factor_al"].to_numpy(dtype=float)
+    transit_id = d["transit_id"].to_numpy(dtype=np.int64)
+    good = (
+        np.isfinite(t_yr)
+        & np.isfinite(t_day)
+        & np.isfinite(w_al)
+        & np.isfinite(err_al)
+        & (err_al > 0.0)
+        & np.isfinite(sin_psi)
+        & np.isfinite(cos_psi)
+        & np.isfinite(f_plx)
     )
+    if not np.any(good):
+        raise ValueError(f"source_id {sid_int} has 0 finite AGIS-used epoch measurements with positive errors")
+    return EpochData(
+        source_id=sid_int,
+        t_yr=t_yr[good],
+        t_day=t_day[good],
+        w_al=w_al[good],
+        err_al=err_al[good],
+        sin_psi=sin_psi[good],
+        cos_psi=cos_psi[good],
+        f_plx=f_plx[good],
+        transit_id=transit_id[good],
+    )
+
+
+def _solve_wls_chi2(design: np.ndarray, y: np.ndarray, sigma: np.ndarray) -> float:
+    """Fast chi2-only weighted linear least squares (avoids unused pinv inside optimization loops)."""
+    inv_s = 1.0 / sigma
+    Aw = design * inv_s[:, None]
+    yw = y * inv_s
+    params, _, _, _ = np.linalg.lstsq(Aw, yw, rcond=None)
+    resid = y - design @ params
+    return float(np.sum((resid * inv_s) ** 2))
 
 
 def _solve_wls(design: np.ndarray, y: np.ndarray, sigma: np.ndarray) -> tuple[np.ndarray, np.ndarray, float, np.ndarray]:
@@ -355,8 +398,7 @@ def fit_keplerian_orbit(
         p_day = 10.0**log_p
         tp_day = phase * p_day
         D = _kepler_design(ed, p_day, ecc, tp_day)
-        _, _, chi2, _ = _solve_wls(D, ed.w_al, ed.err_al)
-        return chi2
+        return _solve_wls_chi2(D, ed.w_al, ed.err_al)
 
     de = differential_evolution(
         objective,
@@ -448,8 +490,7 @@ def transit_jackknife_check(ed: EpochData, best_fit: dict[str, Any], m1_msun: fl
                 return 1e30
             p_d = 10.0**lp
             D = _kepler_design(sub_ed, p_d, ec, (ph % 1.0) * p_d)
-            _, _, c2, _ = _solve_wls(D, sub_ed.w_al, sub_ed.err_al)
-            return c2
+            return _solve_wls_chi2(D, sub_ed.w_al, sub_ed.err_al)
 
         x0 = np.array([math.log10(best_fit["period_day"]), best_fit["ecc"], (best_fit["tp_day"] / best_fit["period_day"]) % 1.0])
         res = minimize(obj, x0, method="Nelder-Mead", options={"maxiter": 600})

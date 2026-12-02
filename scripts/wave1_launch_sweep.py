@@ -35,6 +35,7 @@ from astropy.table import Table
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import archive_mirrors as am
+import astrometric_orbit_engine as eng
 import gaia_id_utils as gid
 
 CACHE_DIR = am.ROOT / "data" / "caches"
@@ -42,6 +43,7 @@ WAVE1_DIR = am.ROOT / "data" / "wave1"
 LOGS_DIR = am.ROOT / "logs"
 SCHEMA_MAP_PATH = WAVE1_DIR / "dr4_schema_map.json"
 SCHEMA_DIFF_PATH = LOGS_DIR / "schema_diff.md"
+EPOCH_CACHE_CONTRACT_VERSION = 2
 
 DEFAULT_SCHEMA_MAP: dict[str, Any] = {
     "tables": {
@@ -125,14 +127,33 @@ def save_schema_map(schema_map: dict[str, Any]) -> Path:
 
 
 def _find_best_table(tables: list[str], patterns: list[str]) -> str | None:
+    """Match TAP table names strictly: exact full name -> exact table basename -> unambiguous suffix."""
     low_map = {t.lower(): t for t in tables}
+    base_map: dict[str, str] = {}
+    for t in tables:
+        base = t.split(".")[-1].lower()
+        base_map.setdefault(base, t)
+    # 1. Exact full match
     for pat in patterns:
         if pat.lower() in low_map:
             return low_map[pat.lower()]
+    # 2. Exact table basename match (after schema dot)
     for pat in patterns:
-        for t in tables:
-            if pat.lower() in t.lower():
-                return t
+        pbase = pat.split(".")[-1].lower()
+        if pbase in base_map:
+            return base_map[pbase]
+    # 3. Basename startswith / unambiguous match excluding obvious aux/supplement/test tables
+    bad_tokens = ("supplement", "aux", "test", "bak", "old", "crossmatch", "xmatch")
+    for pat in patterns:
+        pbase = pat.split(".")[-1].lower()
+        if len(pbase) < 6:
+            continue
+        cands = [
+            t for t in tables
+            if pbase in t.split(".")[-1].lower() and not any(bt in t.lower() for bt in bad_tokens)
+        ]
+        if len(cands) == 1:
+            return cands[0]
     return None
 
 
@@ -230,12 +251,53 @@ def _extract_votable_payloads_from_bytes(body: bytes) -> list[tuple[str, bytes]]
     raise ValueError(f"Unrecognized DataLink payload header: {body[:80]!r}")
 
 
+def _table_to_normalized_df(tbl: Table) -> pd.DataFrame:
+    """Convert an Astropy VOTable Table (including fixed-size 2D vector columns) to a lowercase-column DataFrame."""
+    try:
+        df = tbl.to_pandas()
+    except ValueError:
+        # Fallback for Astropy fixed-size multidimensional vector columns where Table.to_pandas() raises ValueError
+        data: dict[str, Any] = {}
+        for colname in tbl.colnames:
+            col = tbl[colname]
+            arr = np.asarray(col)
+            if arr.ndim > 1:
+                vals = []
+                for row_v in col:
+                    if np.ma.isMaskedArray(row_v):
+                        vals.append(np.ma.filled(row_v, np.nan))
+                    else:
+                        vals.append(np.asarray(row_v))
+                data[str(colname)] = vals
+            elif np.ma.isMaskedArray(col):
+                if col.dtype.kind in ("i", "u"):
+                    data[str(colname)] = pd.Series(
+                        [pd.NA if np.ma.is_masked(x) else int(x) for x in col], dtype="Int64"
+                    )
+                elif col.dtype.kind in ("S", "U", "O"):
+                    data[str(colname)] = [
+                        None if np.ma.is_masked(x) else (x.decode("utf-8", errors="replace") if isinstance(x, bytes) else x)
+                        for x in col
+                    ]
+                else:
+                    data[str(colname)] = np.ma.filled(col.astype(float), np.nan)
+            else:
+                if arr.dtype.kind == "S":
+                    data[str(colname)] = [x.decode("utf-8", errors="replace") if isinstance(x, bytes) else str(x) for x in arr]
+                else:
+                    data[str(colname)] = arr
+        df = pd.DataFrame(data)
+    df.columns = [str(c).lower() for c in df.columns]
+    return df
+
+
 def validate_epoch_astrometry_table(
     tbl: Table,
     expected_source_id: int | None = None,
     min_obs: int = 5,
+    min_transits: int = 5,
 ) -> dict[str, Any]:
-    """Validate that an Astropy Table contains real Gaia epoch astrometry measurements."""
+    """Validate that an Astropy Table passes the EXACT epoch-astrometry contract used by the worker."""
     cols = list(tbl.colnames)
     cols_lower = {c.lower() for c in cols}
     if _is_datalink_links_table(cols_lower):
@@ -245,7 +307,8 @@ def validate_epoch_astrometry_table(
         {"source_id"},
         {"centroid_pos_al", "w_al"},
         {"centroid_pos_error_al", "err_al"},
-        {"obs_time_tcb", "transit_id"},
+        {"obs_time_tcb"},
+        {"transit_id"},
     ]
     for group in required_any:
         if not (cols_lower & group):
@@ -254,28 +317,49 @@ def validate_epoch_astrometry_table(
     if len(tbl) == 0:
         raise ValueError("Epoch astrometry VOTable contains 0 rows")
 
-    df = tbl.to_pandas()
-    # Handle array-valued DATAMODEL_GAIA rows (1 row per source_id with array columns) vs expanded rows
+    df = _table_to_normalized_df(tbl)
+    sid_series = gid.extract_gaia_id_series(df["source_id"])
     sids = gid.exact_int_ids(df["source_id"])
+    if not sids:
+        raise ValueError("Epoch astrometry VOTable has no valid Gaia source_ids")
     if expected_source_id is not None and int(expected_source_id) not in sids:
         raise ValueError(f"Expected source_id {expected_source_id} not found in VOTable (found {sids[:5]})")
 
-    sub = df[df["source_id"].astype("int64") == int(expected_source_id)] if expected_source_id is not None else df
-    # Count transits/observations whether scalar rows or array cells
-    al_col = "centroid_pos_al" if "centroid_pos_al" in sub.columns else "w_al"
-    first_val = sub[al_col].iloc[0]
-    if isinstance(first_val, (np.ndarray, list, tuple)):
-        n_obs = int(sum(len(v) for v in sub[al_col] if v is not None))
-    else:
-        n_obs = int(len(sub))
+    if expected_source_id is not None:
+        mask = (sid_series == int(expected_source_id)).fillna(False)
+        sub = df.loc[mask].copy()
+        # Validate through the exact same gaiasupdate loader the fitting worker executes!
+        ed = eng.load_source_from_gaiasupdate(sub, int(expected_source_id))
+        n_obs = int(len(ed.w_al))
+        n_transits = int(len(np.unique(ed.transit_id)))
+        if n_obs < min_obs:
+            raise ValueError(f"Too few finite AGIS-used epoch observations ({n_obs} < {min_obs})")
+        if n_transits < min_transits:
+            raise ValueError(f"Too few distinct AGIS-used transits ({n_transits} < {min_transits})")
+        return {
+            "validated": True,
+            "contract_version": EPOCH_CACHE_CONTRACT_VERSION,
+            "source_ids": sids,
+            "n_rows": int(len(sub)),
+            "n_obs": n_obs,
+            "n_transits": n_transits,
+            "columns": cols,
+        }
 
+    # Batch-level validation (expected_source_id is None): check presence of non-empty AL values
+    al_col = "centroid_pos_al" if "centroid_pos_al" in df.columns else "w_al"
+    first_val = df[al_col].iloc[0]
+    if isinstance(first_val, (np.ndarray, list, tuple)):
+        n_obs = int(sum(len(v) for v in df[al_col] if v is not None))
+    else:
+        n_obs = int(len(df))
     if n_obs < min_obs:
         raise ValueError(f"Too few epoch astrometry observations ({n_obs} < {min_obs})")
-
     return {
         "validated": True,
+        "contract_version": EPOCH_CACHE_CONTRACT_VERSION,
         "source_ids": sids,
-        "n_rows": int(len(sub)),
+        "n_rows": int(len(df)),
         "n_obs": n_obs,
         "columns": cols,
     }
@@ -286,13 +370,15 @@ def _meta_path_for(xml_path: Path) -> Path:
 
 
 def is_validated_epoch_cache(xml_path: Path, expected_source_id: int) -> bool:
-    """Return True ONLY if xml_path exists, has valid sidecar metadata, and matches checksum & ID."""
+    """Return True ONLY if xml_path exists, matches current validation contract version, checksum, and ID."""
     meta_path = _meta_path_for(xml_path)
     if not xml_path.exists() or xml_path.stat().st_size < 200 or not meta_path.exists():
         return False
     try:
         meta = json.loads(meta_path.read_text(encoding="utf-8"))
         if not meta.get("validated"):
+            return False
+        if int(meta.get("contract_version", 0)) < EPOCH_CACHE_CONTRACT_VERSION:
             return False
         if int(meta.get("source_id", -1)) != int(expected_source_id):
             return False
@@ -323,10 +409,12 @@ def _atomic_write_validated_source_xml(
         "utc": datetime.now(timezone.utc).isoformat(),
         "source_id": int(source_id),
         "validated": True,
+        "contract_version": EPOCH_CACHE_CONTRACT_VERSION,
         "sha256": digest,
         "byte_size": len(xml_bytes),
         "n_rows": validation["n_rows"],
         "n_obs": validation["n_obs"],
+        "n_transits": validation.get("n_transits"),
         "endpoint": endpoint,
         "elapsed_s": round(elapsed_s, 3),
     }
@@ -352,7 +440,12 @@ def _serialize_single_source_votable(raw_xml_bytes: bytes, source_id: int) -> by
 
     vf = vot_parse(io.BytesIO(raw_xml_bytes))
     t = vf.get_first_table()
-    mask = np.asarray(t.array["source_id"], dtype=np.int64) == int(source_id)
+    col_names = list(t.array.dtype.names or [])
+    sid_col = next((c for c in col_names if c.lower() == "source_id"), None)
+    if sid_col is None:
+        raise ValueError("Batch VOTable missing source_id column")
+    parsed_ids = [gid.parse_gaia_source_id(x.decode("utf-8", errors="replace") if isinstance(x, bytes) else x) for x in t.array[sid_col]]
+    mask = np.asarray([pid == int(source_id) for pid in parsed_ids], dtype=bool)
     if not np.any(mask):
         raise ValueError(f"source_id {source_id} absent from batch VOTable")
     t.array = t.array[mask]
@@ -393,6 +486,7 @@ def fetch_dr4_datalink_epoch_astrometry(
     datamodel: str | None = None,
     retrieval_type: str | None = None,
     release: str | None = None,
+    auth_sess: Any = None,
 ) -> Path:
     """Download, validate, and atomically cache ESA DataLink epoch astrometry for one source_id."""
     sid = gid.parse_gaia_source_id(source_id)
@@ -413,24 +507,29 @@ def fetch_dr4_datalink_epoch_astrometry(
         "VALID_DATA": "false",
     }
 
-    used_endpoint = data_url
+    def _validate_and_write(payloads: list[tuple[str, bytes]], used_ep: str, el: float) -> Path:
+        last_err: Exception | None = None
+        for _, xml_bytes in payloads:
+            try:
+                tbl = Table.read(io.BytesIO(xml_bytes), format="votable")
+                val = validate_epoch_astrometry_table(tbl, expected_source_id=sid)
+                return _atomic_write_validated_source_xml(xml_bytes, out_xml, sid, val, used_ep, el)
+            except Exception as exc:
+                last_err = exc
+        raise RuntimeError(f"No valid epoch astrometry VOTable found for {sid}: {last_err}")
+
     try:
-        body, elapsed = am.http_fetch(data_url, data=params, timeout=75, retries=2)
+        body, elapsed = _esa_post_fetch(data_url, params, timeout=75, auth_sess=auth_sess)
         payloads = _extract_votable_payloads_from_bytes(body)
+        return _validate_and_write(payloads, data_url, elapsed)
     except Exception as primary_exc:
-        # Fallback to /datalink/links -> advertised access_url
+        # Fallback to /datalink/links -> advertised access_url (also catches links manifests returned by primary!)
         try:
             body, elapsed, used_endpoint = _fetch_via_datalink_links_fallback(sid, dl)
             payloads = _extract_votable_payloads_from_bytes(body)
+            return _validate_and_write(payloads, used_endpoint, elapsed)
         except Exception as fb_exc:
             raise RuntimeError(f"DataLink fetch failed for {sid}: primary=({primary_exc}) | fallback=({fb_exc})")
-
-    for _, xml_bytes in payloads:
-        tbl = Table.read(io.BytesIO(xml_bytes), format="votable")
-        val = validate_epoch_astrometry_table(tbl, expected_source_id=sid)
-        return _atomic_write_validated_source_xml(xml_bytes, out_xml, sid, val, used_endpoint, elapsed)
-
-    raise RuntimeError(f"No valid epoch astrometry VOTable found for {sid}")
 
 
 def _get_esa_auth_session():
@@ -459,7 +558,7 @@ def _get_esa_auth_session():
             data={"username": user, "password": pwd},
             timeout=30,
         )
-        if resp.status_code == 200:
+        if resp.status_code == 200 and len(sess.cookies) > 0:
             return sess
     except Exception:
         pass
@@ -531,9 +630,14 @@ def fetch_dr4_epoch_astrometry_batch(
             body, elapsed = _esa_post_fetch(data_url, params, timeout=120, auth_sess=auth_sess)
             payloads = _extract_votable_payloads_from_bytes(body)
             found_in_batch: set[int] = set()
-            for _, xml_bytes in payloads:
-                tbl = Table.read(io.BytesIO(xml_bytes), format="votable")
-                val_batch = validate_epoch_astrometry_table(tbl, expected_source_id=None)
+            member_errors: list[str] = []
+            for member_name, xml_bytes in payloads:
+                try:
+                    tbl = Table.read(io.BytesIO(xml_bytes), format="votable")
+                    val_batch = validate_epoch_astrometry_table(tbl, expected_source_id=None)
+                except Exception as exc_mem:
+                    member_errors.append(f"{member_name}: {str(exc_mem)[:140]}")
+                    continue
                 batch_sids = set(val_batch["source_ids"])
                 for sid in chunk:
                     if sid not in batch_sids or sid in found_in_batch:
@@ -548,16 +652,36 @@ def fetch_dr4_epoch_astrometry_batch(
                         found_in_batch.add(sid)
                     except Exception as exc_one:
                         outcomes[sid] = {"status": "INVALID_PAYLOAD", "error": str(exc_one)[:220]}
+
+            # Bounded single-source retry for missing/invalid IDs in a partial batch (max 5 retries per chunk)
+            retry_sids = [sid for sid in chunk if sid not in found_in_batch]
+            for sid in retry_sids[:5]:
+                xml_out = out_dir / f"dr4_epoch_{sid}.xml"
+                try:
+                    fetch_dr4_datalink_epoch_astrometry(sid, xml_out, datamodel=datamodel, auth_sess=auth_sess)
+                    outcomes[sid] = {"status": "DOWNLOADED_VALID", "xml_path": str(xml_out)}
+                    found_in_batch.add(sid)
+                except Exception as exc_r:
+                    prev_st = outcomes.get(sid, {}).get("status")
+                    outcomes[sid] = {
+                        "status": prev_st or "MISSING_PRODUCT",
+                        "error": f"Absent/invalid in batch; single retry failed: {str(exc_r)[:180]}",
+                    }
+                time.sleep(0.35)
+
             for sid in chunk:
                 if sid not in outcomes:
-                    outcomes[sid] = {"status": "MISSING_PRODUCT", "error": "Not present in ESA DataLink batch response"}
+                    err_note = f"Not present in ESA DataLink batch response ({'; '.join(member_errors[:2])})" if member_errors else "Not present in ESA DataLink batch response"
+                    outcomes[sid] = {"status": "MISSING_PRODUCT", "error": err_note[:220]}
         except Exception as batch_exc:
             if not quiet:
                 print(f"  [WARN DataLink batch {i}-{i+len(chunk)} failed: {batch_exc}; falling back per-source]")
             for sid in chunk:
+                if sid in outcomes and outcomes[sid].get("status") in ("CACHED_VALID", "DOWNLOADED_VALID"):
+                    continue
                 xml_out = out_dir / f"dr4_epoch_{sid}.xml"
                 try:
-                    fetch_dr4_datalink_epoch_astrometry(sid, xml_out, datamodel=datamodel)
+                    fetch_dr4_datalink_epoch_astrometry(sid, xml_out, datamodel=datamodel, auth_sess=auth_sess)
                     outcomes[sid] = {"status": "DOWNLOADED_VALID", "xml_path": str(xml_out)}
                 except Exception as exc_s:
                     outcomes[sid] = {"status": "FETCH_FAILED", "error": str(exc_s)[:220]}
@@ -600,20 +724,30 @@ def build_schema_diff_and_update_map(status: dict[str, Any]) -> dict[str, Any]:
             save_schema_map(smap)
         return diff_report
 
-    best = live[0]
+    table_patterns = {
+        "gaia_source": [smap["tables"]["gaia_source"], "gaiadr4.gaia_source", "gaia_source"],
+        "nss_two_body_orbit": [smap["tables"]["nss_two_body_orbit"], "gaiadr4.nss_two_body_orbit", "nss_two_body_orbit", "two_body_orbit"],
+        "nss_acceleration": [smap["tables"]["nss_acceleration"], "gaiadr4.nss_acceleration_astro", "nss_acceleration_astro", "nss_acceleration", "nss_nonlinear"],
+        "dr3_neighbourhood": [smap["tables"].get("dr3_neighbourhood", "gaiadr4.dr3_neighbourhood"), "gaiadr4.dr3_neighbourhood", "dr3_neighbourhood"],
+        "gaia_exoplanet_candidates": [smap["tables"].get("gaia_exoplanet_candidates", "gaiadr4.gaia_exoplanet_candidates"), "gaiadr4.gaia_exoplanet_candidates", "exoplanet_candidates"],
+    }
+
+    # Choose the live mirror with the most matched tables (breaking ties by partner-first order)
+    def _mirror_table_score(m_name: str) -> tuple[int, int, int]:
+        mtbls = status["mirrors"].get(m_name, {}).get("tables", [])
+        req_hits = sum(1 for k in ("gaia_source", "nss_two_body_orbit") if _find_best_table(mtbls, table_patterns[k]))
+        opt_hits = sum(1 for k in ("gaia_exoplanet_candidates", "dr3_neighbourhood", "nss_acceleration") if _find_best_table(mtbls, table_patterns[k]))
+        pref = -(am.PARTNER_FIRST_TAP_ORDER.index(m_name) if m_name in am.PARTNER_FIRST_TAP_ORDER else 99)
+        return (req_hits, opt_hits, pref)
+
+    best = max(live, key=_mirror_table_score)
     best_mirror = status["mirrors"][best]
     tables: list[str] = best_mirror["tables"]
     key_cols: dict[str, list[str]] = status.get("key_table_columns", {})
-
-    table_patterns = {
-        "gaia_source": [smap["tables"]["gaia_source"], "gaiadr4.gaia_source", "gaia_source"],
-        "nss_two_body_orbit": [smap["tables"]["nss_two_body_orbit"], "gaiadr4.nss_two_body_orbit", "nss_two_body_orbit", "two_body_orbit", "nss_orbit"],
-        "nss_acceleration": [smap["tables"]["nss_acceleration"], "gaiadr4.nss_acceleration_astro", "nss_acceleration", "nss_non_linear", "nss_nonlinear"],
-        "dr3_neighbourhood": [smap["tables"].get("dr3_neighbourhood", "gaiadr4.dr3_neighbourhood"), "gaiadr4.dr3_neighbourhood", "dr3_neighbourhood"],
-        "gaia_exoplanet_candidates": [smap["tables"].get("gaia_exoplanet_candidates", "gaiadr4.gaia_exoplanet_candidates"), "gaiadr4.gaia_exoplanet_candidates", "exoplanet_candidates", "exoplanet"],
-    }
+    diff_report["schema_mirror"] = best
 
     lines.append("## Table Match Check")
+    lines.append(f"- **Schema Reference Mirror:** `{best}`")
     all_required_tables_ok = True
     for logical, pats in table_patterns.items():
         matched = _find_best_table(tables, pats)
@@ -656,7 +790,7 @@ def build_schema_diff_and_update_map(status: dict[str, Any]) -> dict[str, Any]:
         if not live_tbl:
             continue
         actual_cols = key_cols.get(live_tbl)
-        if not actual_cols:
+        if not actual_cols or (len(actual_cols) == 1 and str(actual_cols[0]).startswith("ERROR:")):
             try:
                 actual_cols = inspect_table_columns(best_mirror, live_tbl)
                 key_cols[live_tbl] = actual_cols
@@ -669,35 +803,45 @@ def build_schema_diff_and_update_map(status: dict[str, Any]) -> dict[str, Any]:
         missing_for_tbl: dict[str, list[str]] = {}
         auto_mapped_cols: list[str] = []
         req_set = required_cols_by_table.get(logical, set())
+        resolved_map: dict[str, str] = {}
         for canon_col, mapped_col in list(smap["columns"][logical].items()):
-            if mapped_col in actual_set:
-                continue
-            # 1. Exact case-insensitive match
-            resolved = actual_low.get(mapped_col.lower()) or actual_low.get(canon_col.lower())
-            # 2. Known synonymous DR4 alias
+            # 1. Always prefer exact canonical column name first (prevents stale poisoned overrides!)
+            resolved = None
+            if canon_col in actual_set:
+                resolved = canon_col
+            elif canon_col.lower() in actual_low:
+                resolved = actual_low[canon_col.lower()]
+            elif mapped_col in actual_set:
+                resolved = mapped_col
+            elif mapped_col.lower() in actual_low:
+                resolved = actual_low[mapped_col.lower()]
+            # 2. Explicit vetted alias list ONLY (NO fuzzy difflib auto-writes for scientific columns!)
             if not resolved:
                 for alias in known_col_aliases.get(canon_col, []):
                     if alias.lower() in actual_low:
                         resolved = actual_low[alias.lower()]
                         break
-            # 3. Single unambiguous high-confidence fuzzy match (guarding against *_error / *_corr cross-maps)
-            if not resolved:
-                wants_err = any(tok in canon_col.lower() for tok in ("error", "err", "corr"))
-                candidates = [
-                    c for c in difflib.get_close_matches(mapped_col, actual_cols, n=3, cutoff=0.82)
-                    if wants_err == any(tok in c.lower() for tok in ("error", "err", "corr"))
-                ]
-                if len(candidates) == 1:
-                    resolved = candidates[0]
             if resolved:
-                smap["columns"][logical][canon_col] = resolved
-                diff_report["auto_updated_map"] = True
-                auto_mapped_cols.append(f"`{canon_col}` -> `{resolved}`")
+                resolved_map[canon_col] = resolved
+                if resolved != mapped_col:
+                    smap["columns"][logical][canon_col] = resolved
+                    diff_report["auto_updated_map"] = True
+                    auto_mapped_cols.append(f"`{canon_col}` -> `{resolved}`")
             else:
-                close = difflib.get_close_matches(mapped_col, actual_cols, n=4, cutoff=0.45)
+                close = difflib.get_close_matches(canon_col, actual_cols, n=4, cutoff=0.45)
                 missing_for_tbl[canon_col] = close
                 if canon_col in req_set:
                     any_missing_required_cols = True
+
+        # 3. Duplicate-mapping guard: distinct logical columns MUST map to distinct physical columns!
+        rev_seen: dict[str, list[str]] = {}
+        for c_canon, c_phys in resolved_map.items():
+            rev_seen.setdefault(c_phys.lower(), []).append(c_canon)
+        dup_collisions = {phys: canons for phys, canons in rev_seen.items() if len(canons) > 1}
+        if dup_collisions:
+            any_missing_required_cols = True
+            diff_report.setdefault("duplicate_column_mappings", {})[logical] = dup_collisions
+            lines.append(f"- `{logical}` (`{live_tbl}`): **DUPLICATE COLUMN MAPPING COLLISION**: `{dup_collisions}`")
 
         if auto_mapped_cols:
             lines.append(f"- `{logical}` (`{live_tbl}`): AUTO-MAPPED {len(auto_mapped_cols)} column(s): {', '.join(auto_mapped_cols)}")
@@ -711,14 +855,33 @@ def build_schema_diff_and_update_map(status: dict[str, Any]) -> dict[str, Any]:
             for c_name, sugg in missing_for_tbl.items():
                 tag = "REQUIRED" if c_name in req_set else "optional"
                 lines.append(f"  - [{tag}] expected `{smap['columns'][logical][c_name]}` (for `{c_name}`) -> closest live: `{sugg}`")
-        elif not auto_mapped_cols:
+        elif not auto_mapped_cols and not dup_collisions:
             lines.append(f"- `{logical}` (`{live_tbl}`): ALL {len(smap['columns'][logical])} expected columns OK")
 
-    diff_report["schema_ok"] = bool(all_required_tables_ok and not any_missing_required_cols)
+    # 4. Real 1-row orbit-projection canary when schema looks OK and mirror has tap_base
+    orbit_canary_ok = True
+    orb_tbl = diff_report["table_matches"].get("nss_two_body_orbit")
+    if all_required_tables_ok and not any_missing_required_cols and orb_tbl and best_mirror.get("tap_base"):
+        oc = smap["columns"]["nss_two_body_orbit"]
+        canary_adql = (
+            f"SELECT TOP 1 {oc['source_id']} AS source_id, {oc['period']} AS period, "
+            f"{oc['a_thiele_innes']} AS a_thiele_innes, {oc['b_thiele_innes']} AS b_thiele_innes, "
+            f"{oc['f_thiele_innes']} AS f_thiele_innes, {oc['g_thiele_innes']} AS g_thiele_innes "
+            f"FROM {orb_tbl}"
+        )
+        try:
+            cdf_orb, _ = _query_tap_df(best_mirror, canary_adql, timeout=20)
+            diff_report["orbit_canary"] = {"ok": True, "rows": int(len(cdf_orb))}
+        except Exception as exc_oc:
+            orbit_canary_ok = False
+            diff_report["orbit_canary"] = {"ok": False, "error": str(exc_oc)[:180]}
+            lines.append(f"- `nss_two_body_orbit` **1-row projection canary FAILED**: `{str(exc_oc)[:160]}`")
+
+    diff_report["schema_ok"] = bool(all_required_tables_ok and not any_missing_required_cols and orbit_canary_ok)
     lines.append("")
     lines.append(f"**Overall Schema Status:** `{'OK' if diff_report['schema_ok'] else 'NEEDS_MAP_EDIT'}`")
 
-    if diff_report["auto_updated_map"] or not SCHEMA_MAP_PATH.exists():
+    if (diff_report["auto_updated_map"] and not diff_report.get("duplicate_column_mappings")) or not SCHEMA_MAP_PATH.exists():
         save_schema_map(smap)
 
     LOGS_DIR.mkdir(parents=True, exist_ok=True)
@@ -729,15 +892,22 @@ def build_schema_diff_and_update_map(status: dict[str, Any]) -> dict[str, Any]:
 def run_probe(schema_name: str = "gaiadr4") -> dict:
     WAVE1_DIR.mkdir(parents=True, exist_ok=True)
     status = {"utc": datetime.now(timezone.utc).isoformat(), "schema": schema_name, "mirrors": discover_dr4_mirror(schema_name=schema_name)}
+    # ONLY promote mirrors whose 1-row canary actually succeeded!
     live = [k for k, v in status["mirrors"].items() if v.get("n_tables", 0) > 0 and v.get("canary_ok", False)]
-    # Fallback: include mirrors with tables even if canary failed, clearly marked
-    if not live:
-        live = [k for k, v in status["mirrors"].items() if v.get("n_tables", 0) > 0]
+    tables_only = [k for k, v in status["mirrors"].items() if v.get("n_tables", 0) > 0 and not v.get("canary_ok", False)]
     # Prefer partner mirrors first for TAP queries
     live = sorted(live, key=lambda m: am.PARTNER_FIRST_TAP_ORDER.index(m) if m in am.PARTNER_FIRST_TAP_ORDER else 99)
     status["live_dr4_mirrors"] = live
+    status["tables_only_mirrors"] = tables_only
     if live:
-        best = live[0]
+        # Inspect columns on the mirror with the richest table inventory
+        best = max(
+            live,
+            key=lambda m: (
+                int(status["mirrors"][m].get("n_tables", 0)),
+                -(am.PARTNER_FIRST_TAP_ORDER.index(m) if m in am.PARTNER_FIRST_TAP_ORDER else 99),
+            ),
+        )
         best_mirror = status["mirrors"][best]
         tables = best_mirror["tables"]
         key_tables = [
@@ -752,12 +922,15 @@ def run_probe(schema_name: str = "gaiadr4") -> dict:
                 status["key_table_columns"][tbl] = [f"ERROR: {exc}"]
     diff = build_schema_diff_and_update_map(status)
     status["schema_diff"] = diff
-    out = WAVE1_DIR / "dr4_schema_probe.json"
+    probe_fname = "dr4_schema_probe.json" if schema_name == "gaiadr4" else f"{schema_name}_schema_probe.json"
+    out = WAVE1_DIR / probe_fname
     out.write_text(json.dumps(status, indent=2) + "\n", encoding="utf-8")
     print(
         json.dumps(
             {
+                "schema": schema_name,
                 "live_dr4_mirrors": live,
+                "tables_only_mirrors": tables_only,
                 "schema_ok": diff["schema_ok"],
                 "diff_note": str(SCHEMA_DIFF_PATH),
                 "schema_map": str(SCHEMA_MAP_PATH),
