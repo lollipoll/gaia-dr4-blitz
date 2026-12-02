@@ -1,0 +1,50 @@
+# Python / Virtual Environment
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# OS / WSL / Matplotlib artifacts
+*:Zone.Identifier
+.DS_Store
+Thumbs.db
+logs/mplconfig/
+logs/run_*.log
+logs/blitz_state.json
+logs/tier1_contact_sheet_*.png
+logs/tier1_contact_sheets.json
+data/provenance.jsonl
+data/wave2/*checkpoint*.jsonl
+
+# Credentials & Secrets (NEVER commit)
+.env
+*.token
+.gaia_credentials
+.gaia_aip_token
+
+# Large raw caches, pre-release archives & raw DataLink XMLs
+# (Raw epoch XMLs & checksums are packaged inside each GitHub Release reproducibility_bundle.zip)
+data/caches/*.parquet
+data/prerelease/
+data/wave1/datalink/
+data/wave1/*.parquet
+data/wave2/*.parquet
+data/wave3/*.parquet
+data/wave4/*.parquet
+data/wave5*/*.parquet
+
+# Local rehearsal / dry-run outputs & Wave 2 pre-scan scratch
+outreach/TEST_CONVEYOR_*
+outreach/DRYRUN_*
+outreach/DEMO_*
+candidates/PRERELEASE_*
+candidates/DEMO_*
+candidates/CONTROL_*
+candidates/W2*/
+
+# Personal Wilma photos stay local until attached to specific posts (metadata scrubbed)
+publishing/wilma_photos/*.jpg
+publishing/wilma_photos/*.jpeg
+publishing/wilma_photos/*.png
+publishing/wilma_photos/*.webp

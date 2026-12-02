@@ -1,0 +1,26 @@
+{
+  "utc": "2026-11-27T16:08:27.017183+00:00",
+  "catalogs": {
+    "known_clusters_and_local_galaxies": {
+      "rows": 10000,
+      "size_mb": 0.315,
+      "otypes": {
+        "GlC": 3411,
+        "Gl?": 2233,
+        "G": 2021,
+        "Cl*": 2001,
+        "OpC": 334
+      }
+    },
+    "known_gravitational_lenses": {
+      "rows": 10000,
+      "size_mb": 0.335,
+      "otypes": {
+        "LeG": 8607,
+        "LeI": 1278,
+        "LeQ": 114,
+        "grv": 1
+      }
+    }
+  }
+}

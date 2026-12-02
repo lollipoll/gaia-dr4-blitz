@@ -1,0 +1,210 @@
+{
+  "utc": "2026-11-29T06:42:30.927610+00:00",
+  "prong_1a": {
+    "confirmed_exo_vip_rows": 127,
+    "confirmed_exo_vip_hosts": 83,
+    "confirmed_exo_vip_unique_ids": 83,
+    "tess_toi_vip_rows": 78,
+    "tess_toi_vip_rejected_neighbors": 16,
+    "tess_toi_vip_no_dr3_nss": 69,
+    "top_tess_vips": [
+      {
+        "toi": 4319.01,
+        "tfopwg_disp": "PC",
+        "st_dist": 83.6486,
+        "pl_orbper": NaN,
+        "pl_rade": 6.5519689,
+        "gaia_source_id": 5556279417085330816,
+        "gaia_ruwe": 41.60463333129883,
+        "gaia_non_single_star": 0
+      },
+      {
+        "toi": 5809.01,
+        "tfopwg_disp": "PC",
+        "st_dist": NaN,
+        "pl_orbper": 9.2103194,
+        "pl_rade": 2.62813,
+        "gaia_source_id": 1873271430935980160,
+        "gaia_ruwe": 36.39668655395508,
+        "gaia_non_single_star": 0
+      },
+      {
+        "toi": 2318.01,
+        "tfopwg_disp": "APC",
+        "st_dist": 45.0103,
+        "pl_orbper": NaN,
+        "pl_rade": 6.5071192,
+        "gaia_source_id": 1346780595884995968,
+        "gaia_ruwe": 26.541597366333008,
+        "gaia_non_single_star": 0
+      },
+      {
+        "toi": 7709.01,
+        "tfopwg_disp": "PC",
+        "st_dist": 121.6466,
+        "pl_orbper": 20.9202791,
+        "pl_rade": 2.0952753,
+        "gaia_source_id": 2147610611530514304,
+        "gaia_ruwe": 23.07789421081543,
+        "gaia_non_single_star": 0
+      },
+      {
+        "toi": 131.01,
+        "tfopwg_disp": "APC",
+        "st_dist": NaN,
+        "pl_orbper": 6.2407826,
+        "pl_rade": 16.0959,
+        "gaia_source_id": 6486330636294767232,
+        "gaia_ruwe": 20.306926727294922,
+        "gaia_non_single_star": 0
+      },
+      {
+        "toi": 5711.01,
+        "tfopwg_disp": "PC",
+        "st_dist": 85.34439,
+        "pl_orbper": 16.303675,
+        "pl_rade": 2.2450389,
+        "gaia_source_id": 1651270030295513728,
+        "gaia_ruwe": 19.259857177734375,
+        "gaia_non_single_star": 0
+      },
+      {
+        "toi": 1412.01,
+        "tfopwg_disp": "APC",
+        "st_dist": 81.0643,
+        "pl_orbper": 4.731977,
+        "pl_rade": 6.97384,
+        "gaia_source_id": 1401878119985268480,
+        "gaia_ruwe": 17.787147521972656,
+        "gaia_non_single_star": 3
+      },
+      {
+        "toi": 4179.01,
+        "tfopwg_disp": "PC",
+        "st_dist": NaN,
+        "pl_orbper": 2.5485772,
+        "pl_rade": NaN,
+        "gaia_source_id": 3604599342378116864,
+        "gaia_ruwe": 16.820119857788086,
+        "gaia_non_single_star": 0
+      },
+      {
+        "toi": 1124.01,
+        "tfopwg_disp": "APC",
+        "st_dist": 75.7145,
+        "pl_orbper": 3.5187707,
+        "pl_rade": 14.0061,
+        "gaia_source_id": 6685705320278556544,
+        "gaia_ruwe": 11.765632629394531,
+        "gaia_non_single_star": 3
+      },
+      {
+        "toi": 7931.01,
+        "tfopwg_disp": "PC",
+        "st_dist": 30.64785,
+        "pl_orbper": 1.7906453,
+        "pl_rade": 0.9041478,
+        "gaia_source_id": 2900977287185258880,
+        "gaia_ruwe": 10.522795677185059,
+        "gaia_non_single_star": 0
+      }
+    ]
+  },
+  "prong_1b": {
+    "n_acc_x_rv_overlap": 2830,
+    "n_without_dr3_orbit": 2830,
+    "file": "/home/seth/Astronomy/gaia-dr4-blitz/data/caches/wave1b_bh_sniper_list.parquet",
+    "top_10_sniper_targets": [
+      {
+        "source_id": 6023719537066510464,
+        "parallax": 6.112268052774739,
+        "phot_g_mean_mag": 12.911242485046387,
+        "bp_rp": 1.50042724609375,
+        "accel_tot_mas_yr2": 23.339483169391684,
+        "abs_dv_dt_kms_yr": 5.464496745107003,
+        "sniper_score": 7.126497795787721
+      },
+      {
+        "source_id": 5204209437319998848,
+        "parallax": 1.5568683373843748,
+        "phot_g_mean_mag": 12.627965927124023,
+        "bp_rp": 0.9381322860717773,
+        "accel_tot_mas_yr2": 4.22950728353494,
+        "abs_dv_dt_kms_yr": 11.79320183415936,
+        "sniper_score": 6.924573995192894
+      },
+      {
+        "source_id": 4043660002169336320,
+        "parallax": 2.619987757792064,
+        "phot_g_mean_mag": 11.713126182556152,
+        "bp_rp": 1.1124267578125,
+        "accel_tot_mas_yr2": 8.963707261575577,
+        "abs_dv_dt_kms_yr": 6.4816320123245825,
+        "sniper_score": 6.88515477038138
+      },
+      {
+        "source_id": 3998667913249921280,
+        "parallax": 2.0511498790383587,
+        "phot_g_mean_mag": 11.892759323120117,
+        "bp_rp": 0.848383903503418,
+        "accel_tot_mas_yr2": 7.337958729440817,
+        "abs_dv_dt_kms_yr": 5.690372943907189,
+        "sniper_score": 6.799617797555325
+      },
+      {
+        "source_id": 2897842888772901120,
+        "parallax": 2.719178890326492,
+        "phot_g_mean_mag": 10.126991271972656,
+        "bp_rp": 0.5061407089233398,
+        "accel_tot_mas_yr2": 8.324388172736906,
+        "abs_dv_dt_kms_yr": 8.0396284979666,
+        "sniper_score": 6.739947693867139
+      },
+      {
+        "source_id": 2079289742126397696,
+        "parallax": 1.0545891233906393,
+        "phot_g_mean_mag": 11.54399585723877,
+        "bp_rp": 0.5043678283691406,
+        "accel_tot_mas_yr2": 2.237673359666375,
+        "abs_dv_dt_kms_yr": 19.980552814048917,
+        "sniper_score": 6.45803510462621
+      },
+      {
+        "source_id": 2198478280049226496,
+        "parallax": 3.022316620396861,
+        "phot_g_mean_mag": 9.655150413513184,
+        "bp_rp": 0.5745563507080078,
+        "accel_tot_mas_yr2": 8.890798410871405,
+        "abs_dv_dt_kms_yr": 6.598828712983283,
+        "sniper_score": 5.965783586713658
+      },
+      {
+        "source_id": 742967975715308160,
+        "parallax": 1.7376647174723172,
+        "phot_g_mean_mag": 12.25247573852539,
+        "bp_rp": 0.8716840744018555,
+        "accel_tot_mas_yr2": 4.171590512302116,
+        "abs_dv_dt_kms_yr": 7.836107975889329,
+        "sniper_score": 5.230730254593369
+      },
+      {
+        "source_id": 266696067262050432,
+        "parallax": 2.6006043918715065,
+        "phot_g_mean_mag": 12.551431655883789,
+        "bp_rp": 0.9988613128662109,
+        "accel_tot_mas_yr2": 6.1110818823848,
+        "abs_dv_dt_kms_yr": 7.861795464843906,
+        "sniper_score": 5.126827142957947
+      },
+      {
+        "source_id": 4169598884257076864,
+        "parallax": 1.3897869431150964,
+        "phot_g_mean_mag": 12.927496910095215,
+        "bp_rp": 1.5979719161987305,
+        "accel_tot_mas_yr2": 2.3293829167369897,
+        "abs_dv_dt_kms_yr": 18.97854315781632,
+        "sniper_score": 5.019263718156205
+      }
+    ]
+  }
+}

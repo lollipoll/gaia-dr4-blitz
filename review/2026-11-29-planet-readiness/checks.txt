@@ -1,0 +1,50 @@
+Status messages could not be retrieved
+{
+  "cache_checks": {
+    "confirmed_cache_rows": 2059,
+    "confirmed_hostnames": 1439,
+    "confirmed_rows_missing_id": 32,
+    "vip_rows": 104,
+    "vip_hostnames": 68,
+    "vip_rows_with_altered_query_id": 69,
+    "exact_ruwe_intersection_ids": 83,
+    "exact_eligible_ids_missing_from_vip_input": 19,
+    "extra_ids_in_vip_input": 4,
+    "rv_rows_with_altered_query_id_in_first_350": 255,
+    "toi_vip_rows": 94,
+    "toi_vip_unique_ids": 81,
+    "current_1a_distinct_ids": 419,
+    "intended_from_same_rows": 413,
+    "intended_in_cached_confirmed_host_ids": 348,
+    "intended_missing_from_current": 236,
+    "current_extra": 242,
+    "rv_rows_at_or_beyond_100pc_in_first_350": 63,
+    "example_input_list_within_25pc": 381,
+    "example_input_list_after_cached_confirmed_host_exclusion": 366
+  },
+  "astrometry_checks": {
+    "gaia4_fitted_40_to_3000d": {
+      "period_d": 578.96,
+      "m2_mj": 10.88,
+      "delta_chi2": 1733.9
+    },
+    "illustration_0mj": {
+      "period_d": 412.67,
+      "m2_mj": 2.19,
+      "delta_chi2": 10.91,
+      "injected_period_d": null
+    },
+    "illustration_1mj": {
+      "period_d": 1046.62,
+      "m2_mj": 1.04,
+      "delta_chi2": 168.83,
+      "injected_period_d": 1032.59
+    },
+    "illustration_3mj": {
+      "period_d": 1034.43,
+      "m2_mj": 3.03,
+      "delta_chi2": 1512.07,
+      "injected_period_d": 1031.61
+    }
+  }
+}

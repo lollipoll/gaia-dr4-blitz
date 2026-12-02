@@ -1,0 +1,31 @@
+{
+  "utc": "2026-11-27T16:52:31.852129+00:00",
+  "catalogs": {
+    "gaia_dr3_vari_microlensing": {
+      "mirror": "ari_heidelberg",
+      "elapsed_s": 6.35,
+      "rows": 363,
+      "long_timescale_te_ge_50d_bh_pool": 204,
+      "short_timescale_te_le_10d_ffp_pool": 8,
+      "file": "/home/seth/Astronomy/gaia-dr4-blitz/data/wave4/gaia_dr3_vari_microlensing.parquet"
+    },
+    "gsa_microlensing_dr4_window": {
+      "total_gsa_alerts": 27076,
+      "microlensing_in_dr4_window": 141,
+      "elapsed_s": 6.76,
+      "file": "/home/seth/Astronomy/gaia-dr4-blitz/data/wave4/gsa_microlensing_dr4_window.parquet",
+      "sample_names": [
+        "Gaia20azf",
+        "Gaia20avm",
+        "Gaia20avj",
+        "Gaia20avb",
+        "Gaia20asm",
+        "Gaia20ahk",
+        "Gaia20agb",
+        "Gaia20aci",
+        "Gaia20ace",
+        "Gaia20abf"
+      ]
+    }
+  }
+}

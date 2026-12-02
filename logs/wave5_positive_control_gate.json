@@ -1,0 +1,39 @@
+{
+  "utc": "2026-11-27T17:27:16.131695+00:00",
+  "gate_pass": true,
+  "gliese_710": {
+    "d_min_pc_p16": 0.0489,
+    "d_min_pc_p50": 0.0512,
+    "d_min_pc_p84": 0.0537,
+    "d_min_au_p50": 10570.0,
+    "t_min_myr_p16": 1.271,
+    "t_min_myr_p50": 1.2927,
+    "t_min_myr_p84": 1.3181,
+    "mw_potential_d_min_pc": 0.0528,
+    "mw_potential_t_min_myr": 1.2944,
+    "prob_inside_oort_0p5pc": 1.0,
+    "prob_inside_inner_oort_0p1pc": 1.0
+  },
+  "barnards_star": {
+    "d_min_pc_p16": 1.1545,
+    "d_min_pc_p50": 1.1553,
+    "d_min_pc_p84": 1.1562,
+    "d_min_au_p50": 238295.0,
+    "t_min_myr_p16": 0.0097,
+    "t_min_myr_p50": 0.0097,
+    "t_min_myr_p84": 0.0097,
+    "mw_potential_d_min_pc": 1.1554,
+    "mw_potential_t_min_myr": 0.0098,
+    "prob_inside_oort_0p5pc": 0.0,
+    "prob_inside_inner_oort_0p1pc": 0.0,
+    "v_gal_kms": 282.9,
+    "v_esc_kms": 645.9
+  },
+  "s5_hvs1": {
+    "v_gal_kms": 1724.5,
+    "v_esc_kms": 633.0,
+    "min_r_to_sgrA_kpc": 0.095,
+    "t_flight_from_gc_myr": 4.807
+  },
+  "figure": "/home/seth/Astronomy/gaia-dr4-blitz/figures/wave5_kinematics_positive_controls.png"
+}

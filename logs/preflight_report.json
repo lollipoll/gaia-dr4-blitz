@@ -1,0 +1,104 @@
+{
+  "utc": "2026-11-27T15:35:51.263135+00:00",
+  "project_disk_mb": 0.03,
+  "disk_cap_gb": 15.0,
+  "gaia_mirrors": {
+    "esa_esac": {
+      "status": "ok",
+      "elapsed_s": 5.38,
+      "bytes": 1563023,
+      "preview": [
+        "<!doctype html>",
+        "<html lang=\"en\">",
+        "",
+        "<head>",
+        "    <meta charset=\"utf-8\">"
+      ]
+    },
+    "ari_heidelberg": {
+      "status": "ok",
+      "elapsed_s": 1.9,
+      "bytes": 43,
+      "preview": [
+        "schema_name",
+        "\"gaiadr3\"",
+        "\"gaiafpr\"",
+        "\"gaiaedr3\""
+      ]
+    },
+    "gaia_aip": {
+      "status": "ok",
+      "elapsed_s": 0.75,
+      "bytes": 1435,
+      "preview": [
+        "<?xml version=\"1.0\"?>",
+        "<VOTABLE version=\"1.3\"",
+        "    xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"",
+        "    xmlns=\"http://www.ivoa.net/xml/VOTable/v1.3\"",
+        "    xmlns:stc=\"http://www.ivoa.net/xml/STC/v1.30\">"
+      ]
+    },
+    "cds_vizier": {
+      "status": "unavailable",
+      "error": "<urlopen error timed out>"
+    }
+  },
+  "external_endpoints": {
+    "euclid_dr1": {
+      "status": "ok",
+      "elapsed_s": 0.72,
+      "bytes": 798,
+      "preview": [
+        "{\"metadata\":",
+        "[",
+        "{\"name\": \"object_id\", \"datatype\": \"long\", \"xtype\": null, \"arraysize\": null, \"description\": \"Euclid unique source identifier\", \"unit\": \"NA\", "
+      ]
+    },
+    "exoplanet_archive": {
+      "status": "ok",
+      "elapsed_s": 1.13,
+      "bytes": 66,
+      "preview": [
+        "pl_name,hostname,sy_dist",
+        "\"Kepler-257 d\",\"Kepler-257\",780.25600000"
+      ]
+    },
+    "noirlab_datalab": {
+      "status": "ok",
+      "elapsed_s": 2.54,
+      "bytes": 20,
+      "preview": [
+        "schema_name",
+        "allwise"
+      ]
+    },
+    "simbad_cfa": {
+      "status": "ok",
+      "elapsed_s": 0.23,
+      "bytes": 592,
+      "preview": [
+        "{\"metadata\":[{\"name\":\"main_id\",\"description\":\"Main identifier for an object\",\"datatype\":\"CHAR\",\"arraysize\":\"*\",\"ucd\":\"meta.id;meta.main\",\"ut"
+      ]
+    },
+    "irsa_gator": {
+      "status": "ok",
+      "elapsed_s": 1.56,
+      "bytes": 6026,
+      "preview": [
+        "\\                                                                               ",
+        "\\fixlen = T",
+        "\\RowsRetrieved =                 0"
+      ]
+    },
+    "mast_ps1": {
+      "status": "ok",
+      "elapsed_s": 0.27,
+      "bytes": 3969,
+      "preview": [
+        "objName,objAltName1,objAltName2,objAltName3,objID,uniquePspsOBid,ippObjID,surveyID,htmID,zoneID,tessID,projectionID,skyCellID,randomID,batch",
+        "PSO J011.3047+41.5410,-999,-999,-999,157840113045809907,3489052000021617,234758617453680,0,17324390734003,15784,1,2159,33,0.421771012639414,",
+        "PSO J011.3067+41.5410,-999,-999,-999,157840113067439804,3489052000022488,234758617454551,0,17324390742155,15784,1,2159,33,0.773575164166815,"
+      ]
+    }
+  }
+}

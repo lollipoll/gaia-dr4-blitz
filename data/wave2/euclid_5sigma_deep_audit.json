@@ -1,0 +1,4281 @@
+{
+  "utc": "2026-11-27T18:23:36.518686+00:00",
+  "n_tiles": 105,
+  "results": [
+    {
+      "tile_index": 102012011,
+      "ra": 68.8997,
+      "dec": -59.0,
+      "gal_b": -40.31,
+      "ckpt_max_sigma": 58.39,
+      "n_stars": 2299,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102012011,
+          "gal_b": -40.31,
+          "cand_ra": 69.04532,
+          "cand_dec": -58.875,
+          "aperture_arcmin": 2.0,
+          "n_on": 801,
+          "n_annulus": 153,
+          "expected_bg": 14.6,
+          "excess_stars": 786.4,
+          "li_ma_sigma": 55.68,
+          "q_counts": [
+            37,
+            58,
+            0,
+            58
+          ],
+          "quad_pass": false,
+          "nearest_known": "2dFGRS TGS868Z021 (G)",
+          "nearest_known_arcmin": 98.42,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        },
+        {
+          "tile_index": 102012011,
+          "gal_b": -40.31,
+          "cand_ra": 69.04532,
+          "cand_dec": -58.875,
+          "aperture_arcmin": 3.5,
+          "n_on": 1459,
+          "n_annulus": 153,
+          "expected_bg": 44.6,
+          "excess_stars": 1414.4,
+          "li_ma_sigma": 58.39,
+          "q_counts": [
+            37,
+            58,
+            0,
+            58
+          ],
+          "quad_pass": false,
+          "nearest_known": "2dFGRS TGS868Z021 (G)",
+          "nearest_known_arcmin": 98.42,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102029859,
+      "ra": 78.406,
+      "dec": -40.0,
+      "gal_b": -35.12,
+      "ckpt_max_sigma": 32.12,
+      "n_stars": 11385,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102029859,
+          "gal_b": -35.12,
+          "cand_ra": 78.43864,
+          "cand_dec": -40.05,
+          "aperture_arcmin": 2.0,
+          "n_on": 1093,
+          "n_annulus": 3592,
+          "expected_bg": 342.1,
+          "excess_stars": 750.9,
+          "li_ma_sigma": 30.04,
+          "q_counts": [
+            1476,
+            189,
+            1745,
+            182
+          ],
+          "quad_pass": false,
+          "nearest_known": "2dFGRS TGS880Z468 (G)",
+          "nearest_known_arcmin": 479.53,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        },
+        {
+          "tile_index": 102029859,
+          "gal_b": -35.12,
+          "cand_ra": 78.43864,
+          "cand_dec": -40.075,
+          "aperture_arcmin": 3.5,
+          "n_on": 2423,
+          "n_annulus": 3422,
+          "expected_bg": 998.1,
+          "excess_stars": 1424.9,
+          "li_ma_sigma": 32.12,
+          "q_counts": [
+            1686,
+            290,
+            1302,
+            144
+          ],
+          "quad_pass": false,
+          "nearest_known": "2dFGRS TGS880Z468 (G)",
+          "nearest_known_arcmin": 478.14,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102008219,
+      "ra": 72.9975,
+      "dec": -64.5,
+      "gal_b": -37.04,
+      "ckpt_max_sigma": 26.48,
+      "n_stars": 16898,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102008219,
+          "gal_b": -37.04,
+          "cand_ra": 72.93943,
+          "cand_dec": -64.625,
+          "aperture_arcmin": 2.0,
+          "n_on": 497,
+          "n_annulus": 1839,
+          "expected_bg": 175.1,
+          "excess_stars": 321.9,
+          "li_ma_sigma": 18.55,
+          "q_counts": [
+            350,
+            1350,
+            0,
+            139
+          ],
+          "quad_pass": false,
+          "nearest_known": "KMHK  404 (Cl*)",
+          "nearest_known_arcmin": 71.6,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        },
+        {
+          "tile_index": 102008219,
+          "gal_b": -37.04,
+          "cand_ra": 72.88136,
+          "cand_dec": -64.6,
+          "aperture_arcmin": 3.5,
+          "n_on": 1583,
+          "n_annulus": 2188,
+          "expected_bg": 638.2,
+          "excess_stars": 944.8,
+          "li_ma_sigma": 26.48,
+          "q_counts": [
+            522,
+            1377,
+            0,
+            289
+          ],
+          "quad_pass": false,
+          "nearest_known": "KMHK  404 (Cl*)",
+          "nearest_known_arcmin": 73.72,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102008536,
+      "ra": 72.8376,
+      "dec": -64.0,
+      "gal_b": -37.23,
+      "ckpt_max_sigma": 18.71,
+      "n_stars": 15599,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102008536,
+          "gal_b": -37.23,
+          "cand_ra": 73.17978,
+          "cand_dec": -64.025,
+          "aperture_arcmin": 2.0,
+          "n_on": 362,
+          "n_annulus": 1614,
+          "expected_bg": 153.7,
+          "excess_stars": 208.3,
+          "li_ma_sigma": 13.41,
+          "q_counts": [
+            0,
+            448,
+            89,
+            1077
+          ],
+          "quad_pass": false,
+          "nearest_known": "KMHK  404 (Cl*)",
+          "nearest_known_arcmin": 96.47,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        },
+        {
+          "tile_index": 102008536,
+          "gal_b": -37.23,
+          "cand_ra": 73.12275,
+          "cand_dec": -64.05,
+          "aperture_arcmin": 3.5,
+          "n_on": 1208,
+          "n_annulus": 2045,
+          "expected_bg": 596.5,
+          "excess_stars": 611.5,
+          "li_ma_sigma": 18.71,
+          "q_counts": [
+            0,
+            695,
+            254,
+            1096
+          ],
+          "quad_pass": false,
+          "nearest_known": "KMHK  404 (Cl*)",
+          "nearest_known_arcmin": 95.9,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102015156,
+      "ra": 48.2174,
+      "dec": -55.0,
+      "gal_b": -52.17,
+      "ckpt_max_sigma": 14.89,
+      "n_stars": 4796,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102015156,
+          "gal_b": -52.17,
+          "cand_ra": 48.13023,
+          "cand_dec": -55.15,
+          "aperture_arcmin": 2.0,
+          "n_on": 426,
+          "n_annulus": 1856,
+          "expected_bg": 176.8,
+          "excess_stars": 249.2,
+          "li_ma_sigma": 14.89,
+          "q_counts": [
+            96,
+            147,
+            429,
+            1184
+          ],
+          "quad_pass": false,
+          "nearest_known": "2dFGRS TGS845Z264 (G)",
+          "nearest_known_arcmin": 185.92,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        },
+        {
+          "tile_index": 102015156,
+          "gal_b": -52.17,
+          "cand_ra": 48.13023,
+          "cand_dec": -55.15,
+          "aperture_arcmin": 3.5,
+          "n_on": 992,
+          "n_annulus": 1856,
+          "expected_bg": 541.3,
+          "excess_stars": 450.7,
+          "li_ma_sigma": 14.85,
+          "q_counts": [
+            96,
+            147,
+            429,
+            1184
+          ],
+          "quad_pass": false,
+          "nearest_known": "2dFGRS TGS845Z264 (G)",
+          "nearest_known_arcmin": 185.92,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102007906,
+      "ra": 70.846,
+      "dec": -65.0,
+      "gal_b": -37.78,
+      "ckpt_max_sigma": 13.46,
+      "n_stars": 19310,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102007906,
+          "gal_b": -37.78,
+          "cand_ra": 70.846,
+          "cand_dec": -65.15,
+          "aperture_arcmin": 2.0,
+          "n_on": 429,
+          "n_annulus": 2598,
+          "expected_bg": 247.4,
+          "excess_stars": 181.6,
+          "li_ma_sigma": 9.88,
+          "q_counts": [
+            430,
+            941,
+            160,
+            1067
+          ],
+          "quad_pass": false,
+          "nearest_known": "KMHK  102 (Cl*)",
+          "nearest_known_arcmin": 101.23,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        },
+        {
+          "tile_index": 102007906,
+          "gal_b": -37.78,
+          "cand_ra": 70.846,
+          "cand_dec": -65.15,
+          "aperture_arcmin": 3.5,
+          "n_on": 1226,
+          "n_annulus": 2598,
+          "expected_bg": 757.8,
+          "excess_stars": 468.2,
+          "li_ma_sigma": 13.45,
+          "q_counts": [
+            430,
+            941,
+            160,
+            1067
+          ],
+          "quad_pass": false,
+          "nearest_known": "KMHK  102 (Cl*)",
+          "nearest_known_arcmin": 101.23,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102010217,
+      "ra": 83.5379,
+      "dec": -61.5,
+      "gal_b": -32.77,
+      "ckpt_max_sigma": 13.37,
+      "n_stars": 7355,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102010217,
+          "gal_b": -32.77,
+          "cand_ra": 83.43311,
+          "cand_dec": -61.45,
+          "aperture_arcmin": 2.0,
+          "n_on": 316,
+          "n_annulus": 1454,
+          "expected_bg": 138.5,
+          "excess_stars": 177.5,
+          "li_ma_sigma": 12.14,
+          "q_counts": [
+            578,
+            612,
+            3,
+            261
+          ],
+          "quad_pass": false,
+          "nearest_known": "[PSB2016] DES001SC20 (Cl*)",
+          "nearest_known_arcmin": 78.25,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        },
+        {
+          "tile_index": 102010217,
+          "gal_b": -32.77,
+          "cand_ra": 83.43311,
+          "cand_dec": -61.425,
+          "aperture_arcmin": 3.5,
+          "n_on": 873,
+          "n_annulus": 1677,
+          "expected_bg": 489.1,
+          "excess_stars": 383.9,
+          "li_ma_sigma": 13.39,
+          "q_counts": [
+            658,
+            611,
+            46,
+            362
+          ],
+          "quad_pass": false,
+          "nearest_known": "[PSB2016] DES001SC20 (Cl*)",
+          "nearest_known_arcmin": 79.57,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102010215,
+      "ra": 81.4753,
+      "dec": -61.5,
+      "gal_b": -33.75,
+      "ckpt_max_sigma": 12.36,
+      "n_stars": 15570,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102010215,
+          "gal_b": -33.75,
+          "cand_ra": 81.37051,
+          "cand_dec": -61.65,
+          "aperture_arcmin": 2.0,
+          "n_on": 322,
+          "n_annulus": 1896,
+          "expected_bg": 180.6,
+          "excess_stars": 141.4,
+          "li_ma_sigma": 8.96,
+          "q_counts": [
+            804,
+            390,
+            576,
+            126
+          ],
+          "quad_pass": false,
+          "nearest_known": "KMHK  782 (Cl*)",
+          "nearest_known_arcmin": 95.22,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        },
+        {
+          "tile_index": 102010215,
+          "gal_b": -33.75,
+          "cand_ra": 81.37051,
+          "cand_dec": -61.65,
+          "aperture_arcmin": 3.5,
+          "n_on": 924,
+          "n_annulus": 1896,
+          "expected_bg": 553.0,
+          "excess_stars": 371.0,
+          "li_ma_sigma": 12.37,
+          "q_counts": [
+            804,
+            390,
+            576,
+            126
+          ],
+          "quad_pass": false,
+          "nearest_known": "KMHK  782 (Cl*)",
+          "nearest_known_arcmin": 95.22,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102010221,
+      "ra": 87.6633,
+      "dec": -61.5,
+      "gal_b": -30.8,
+      "ckpt_max_sigma": 11.77,
+      "n_stars": 8252,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102010221,
+          "gal_b": -30.8,
+          "cand_ra": 87.55851,
+          "cand_dec": -61.55,
+          "aperture_arcmin": 2.0,
+          "n_on": 222,
+          "n_annulus": 1155,
+          "expected_bg": 110.0,
+          "excess_stars": 112.0,
+          "li_ma_sigma": 8.84,
+          "q_counts": [
+            383,
+            508,
+            0,
+            264
+          ],
+          "quad_pass": false,
+          "nearest_known": "[PSB2016] DES001SC20 (Cl*)",
+          "nearest_known_arcmin": 99.38,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        },
+        {
+          "tile_index": 102010221,
+          "gal_b": -30.8,
+          "cand_ra": 87.97766,
+          "cand_dec": -61.45,
+          "aperture_arcmin": 3.5,
+          "n_on": 550,
+          "n_annulus": 984,
+          "expected_bg": 287.0,
+          "excess_stars": 263.0,
+          "li_ma_sigma": 11.77,
+          "q_counts": [
+            319,
+            405,
+            29,
+            231
+          ],
+          "quad_pass": false,
+          "nearest_known": "[PSB2016] DES001SC20 (Cl*)",
+          "nearest_known_arcmin": 112.47,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102010921,
+      "ra": 80.0,
+      "dec": -60.5,
+      "gal_b": -34.55,
+      "ckpt_max_sigma": 11.59,
+      "n_stars": 1422,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102010921,
+          "gal_b": -34.55,
+          "cand_ra": 80.0,
+          "cand_dec": -60.375,
+          "aperture_arcmin": 2.0,
+          "n_on": 108,
+          "n_annulus": 424,
+          "expected_bg": 40.4,
+          "excess_stars": 67.6,
+          "li_ma_sigma": 8.24,
+          "q_counts": [
+            256,
+            146,
+            21,
+            1
+          ],
+          "quad_pass": false,
+          "nearest_known": "[CH87b] C30  9 (G)",
+          "nearest_known_arcmin": 108.26,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        },
+        {
+          "tile_index": 102010921,
+          "gal_b": -34.55,
+          "cand_ra": 79.94923,
+          "cand_dec": -60.375,
+          "aperture_arcmin": 3.5,
+          "n_on": 292,
+          "n_annulus": 395,
+          "expected_bg": 115.2,
+          "excess_stars": 176.8,
+          "li_ma_sigma": 11.59,
+          "q_counts": [
+            256,
+            113,
+            26,
+            0
+          ],
+          "quad_pass": false,
+          "nearest_known": "[CH87b] C30  9 (G)",
+          "nearest_known_arcmin": 107.97,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102010220,
+      "ra": 86.6319,
+      "dec": -61.5,
+      "gal_b": -31.29,
+      "ckpt_max_sigma": 9.27,
+      "n_stars": 14358,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102010220,
+          "gal_b": -31.29,
+          "cand_ra": 86.68429,
+          "cand_dec": -61.65,
+          "aperture_arcmin": 2.0,
+          "n_on": 275,
+          "n_annulus": 1957,
+          "expected_bg": 186.4,
+          "excess_stars": 88.6,
+          "li_ma_sigma": 5.75,
+          "q_counts": [
+            679,
+            569,
+            194,
+            515
+          ],
+          "quad_pass": true,
+          "nearest_known": "[PSB2016] DES001SC20 (Cl*)",
+          "nearest_known_arcmin": 77.15,
+          "audit_tag": "SUBTHRESHOLD_5_TO_6_SIGMA"
+        },
+        {
+          "tile_index": 102010220,
+          "gal_b": -31.29,
+          "cand_ra": 86.73669,
+          "cand_dec": -61.65,
+          "aperture_arcmin": 3.5,
+          "n_on": 815,
+          "n_annulus": 1869,
+          "expected_bg": 545.1,
+          "excess_stars": 269.9,
+          "li_ma_sigma": 9.31,
+          "q_counts": [
+            683,
+            577,
+            126,
+            483
+          ],
+          "quad_pass": false,
+          "nearest_known": "[PSB2016] DES001SC20 (Cl*)",
+          "nearest_known_arcmin": 78.16,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102010570,
+      "ra": 85.2924,
+      "dec": -61.0,
+      "gal_b": -31.94,
+      "ckpt_max_sigma": 8.07,
+      "n_stars": 9182,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102010570,
+          "gal_b": -31.94,
+          "cand_ra": 85.4471,
+          "cand_dec": -61.125,
+          "aperture_arcmin": 2.0,
+          "n_on": 168,
+          "n_annulus": 1045,
+          "expected_bg": 99.5,
+          "excess_stars": 68.5,
+          "li_ma_sigma": 5.91,
+          "q_counts": [
+            459,
+            367,
+            9,
+            210
+          ],
+          "quad_pass": false,
+          "nearest_known": "[PSB2016] DES001SC20 (Cl*)",
+          "nearest_known_arcmin": 89.56,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        },
+        {
+          "tile_index": 102010570,
+          "gal_b": -31.94,
+          "cand_ra": 85.6018,
+          "cand_dec": -61.05,
+          "aperture_arcmin": 3.5,
+          "n_on": 504,
+          "n_annulus": 1106,
+          "expected_bg": 322.6,
+          "excess_stars": 181.4,
+          "li_ma_sigma": 8.05,
+          "q_counts": [
+            355,
+            370,
+            87,
+            294
+          ],
+          "quad_pass": false,
+          "nearest_known": "[PSB2016] DES001SC20 (Cl*)",
+          "nearest_known_arcmin": 94.92,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 101840189,
+      "ra": 268.7576,
+      "dec": 68.75,
+      "gal_b": 30.24,
+      "ckpt_max_sigma": 7.94,
+      "n_stars": 235,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 101840189,
+          "gal_b": 30.24,
+          "cand_ra": 268.82658,
+          "cand_dec": 68.9,
+          "aperture_arcmin": 2.0,
+          "n_on": 31,
+          "n_annulus": 60,
+          "expected_bg": 5.7,
+          "excess_stars": 25.3,
+          "li_ma_sigma": 6.75,
+          "q_counts": [
+            38,
+            3,
+            19,
+            0
+          ],
+          "quad_pass": false,
+          "nearest_known": "CWNU 1211 (OpC)",
+          "nearest_known_arcmin": 346.76,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        },
+        {
+          "tile_index": 101840189,
+          "gal_b": 30.24,
+          "cand_ra": 268.82658,
+          "cand_dec": 68.9,
+          "aperture_arcmin": 3.5,
+          "n_on": 72,
+          "n_annulus": 60,
+          "expected_bg": 17.5,
+          "excess_stars": 54.5,
+          "li_ma_sigma": 7.94,
+          "q_counts": [
+            38,
+            3,
+            19,
+            0
+          ],
+          "quad_pass": false,
+          "nearest_known": "CWNU 1211 (OpC)",
+          "nearest_known_arcmin": 346.76,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102009516,
+      "ra": 67.0967,
+      "dec": -62.5,
+      "gal_b": -40.14,
+      "ckpt_max_sigma": 7.9,
+      "n_stars": 1134,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102009516,
+          "gal_b": -40.14,
+          "cand_ra": 67.15084,
+          "cand_dec": -62.575,
+          "aperture_arcmin": 2.0,
+          "n_on": 50,
+          "n_annulus": 178,
+          "expected_bg": 17.0,
+          "excess_stars": 33.0,
+          "li_ma_sigma": 6.06,
+          "q_counts": [
+            0,
+            29,
+            12,
+            137
+          ],
+          "quad_pass": false,
+          "nearest_known": "[DJC2017] J042658.44-622416.2 (G)",
+          "nearest_known_arcmin": 15.23,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        },
+        {
+          "tile_index": 102009516,
+          "gal_b": -40.14,
+          "cand_ra": 67.15084,
+          "cand_dec": -62.575,
+          "aperture_arcmin": 3.5,
+          "n_on": 133,
+          "n_annulus": 178,
+          "expected_bg": 51.9,
+          "excess_stars": 81.1,
+          "li_ma_sigma": 7.9,
+          "q_counts": [
+            0,
+            29,
+            12,
+            137
+          ],
+          "quad_pass": false,
+          "nearest_known": "[DJC2017] J042658.44-622416.2 (G)",
+          "nearest_known_arcmin": 15.23,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102011938,
+      "ra": 359.0632,
+      "dec": -59.5,
+      "gal_b": -56.26,
+      "ckpt_max_sigma": 7.86,
+      "n_stars": 1038,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102011938,
+          "gal_b": -56.26,
+          "cand_ra": 359.16171,
+          "cand_dec": -59.575,
+          "aperture_arcmin": 2.0,
+          "n_on": 48,
+          "n_annulus": 166,
+          "expected_bg": 15.8,
+          "excess_stars": 32.2,
+          "li_ma_sigma": 6.07,
+          "q_counts": [
+            47,
+            73,
+            0,
+            46
+          ],
+          "quad_pass": false,
+          "nearest_known": "2dFGRS TGS805Z006 (G)",
+          "nearest_known_arcmin": 152.62,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        },
+        {
+          "tile_index": 102011938,
+          "gal_b": -56.26,
+          "cand_ra": 359.11246,
+          "cand_dec": -59.6,
+          "aperture_arcmin": 3.5,
+          "n_on": 122,
+          "n_annulus": 156,
+          "expected_bg": 45.5,
+          "excess_stars": 76.5,
+          "li_ma_sigma": 7.86,
+          "q_counts": [
+            47,
+            80,
+            0,
+            29
+          ],
+          "quad_pass": false,
+          "nearest_known": "2dFGRS TGS805Z006 (G)",
+          "nearest_known_arcmin": 154.65,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102010930,
+      "ra": 89.0,
+      "dec": -60.5,
+      "gal_b": -30.12,
+      "ckpt_max_sigma": 7.83,
+      "n_stars": 2231,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102010930,
+          "gal_b": -30.12,
+          "cand_ra": 89.0,
+          "cand_dec": -60.45,
+          "aperture_arcmin": 2.0,
+          "n_on": 85,
+          "n_annulus": 409,
+          "expected_bg": 39.0,
+          "excess_stars": 46.0,
+          "li_ma_sigma": 6.0,
+          "q_counts": [
+            77,
+            224,
+            0,
+            108
+          ],
+          "quad_pass": false,
+          "nearest_known": "[PSB2016] DES001SC20 (Cl*)",
+          "nearest_known_arcmin": 175.64,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        },
+        {
+          "tile_index": 102010930,
+          "gal_b": -30.12,
+          "cand_ra": 89.0,
+          "cand_dec": -60.475,
+          "aperture_arcmin": 3.5,
+          "n_on": 221,
+          "n_annulus": 381,
+          "expected_bg": 111.1,
+          "excess_stars": 109.9,
+          "li_ma_sigma": 7.83,
+          "q_counts": [
+            84,
+            214,
+            0,
+            83
+          ],
+          "quad_pass": false,
+          "nearest_known": "[PSB2016] DES001SC20 (Cl*)",
+          "nearest_known_arcmin": 174.52,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102010573,
+      "ra": 88.3386,
+      "dec": -61.0,
+      "gal_b": -30.46,
+      "ckpt_max_sigma": 7.79,
+      "n_stars": 7569,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102010573,
+          "gal_b": -30.46,
+          "cand_ra": 88.44173,
+          "cand_dec": -60.85,
+          "aperture_arcmin": 2.0,
+          "n_on": 125,
+          "n_annulus": 771,
+          "expected_bg": 73.4,
+          "excess_stars": 51.6,
+          "li_ma_sigma": 5.17,
+          "q_counts": [
+            83,
+            222,
+            240,
+            226
+          ],
+          "quad_pass": true,
+          "nearest_known": "[PSB2016] DES001SC20 (Cl*)",
+          "nearest_known_arcmin": 146.84,
+          "audit_tag": "SUBTHRESHOLD_5_TO_6_SIGMA"
+        },
+        {
+          "tile_index": 102010573,
+          "gal_b": -30.46,
+          "cand_ra": 88.54487,
+          "cand_dec": -60.9,
+          "aperture_arcmin": 3.5,
+          "n_on": 374,
+          "n_annulus": 772,
+          "expected_bg": 225.2,
+          "excess_stars": 148.8,
+          "li_ma_sigma": 7.79,
+          "q_counts": [
+            47,
+            265,
+            183,
+            277
+          ],
+          "quad_pass": false,
+          "nearest_known": "[PSB2016] DES001SC20 (Cl*)",
+          "nearest_known_arcmin": 146.77,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102008857,
+      "ra": 70.4861,
+      "dec": -63.5,
+      "gal_b": -38.37,
+      "ckpt_max_sigma": 7.78,
+      "n_stars": 3424,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102008857,
+          "gal_b": -38.37,
+          "cand_ra": 70.59816,
+          "cand_dec": -63.65,
+          "aperture_arcmin": 2.0,
+          "n_on": 164,
+          "n_annulus": 1037,
+          "expected_bg": 98.8,
+          "excess_stars": 65.2,
+          "li_ma_sigma": 5.67,
+          "q_counts": [
+            47,
+            139,
+            395,
+            456
+          ],
+          "quad_pass": false,
+          "nearest_known": "[DJC2017] J043642.18-620711.3 (G)",
+          "nearest_known_arcmin": 99.71,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        },
+        {
+          "tile_index": 102008857,
+          "gal_b": -38.37,
+          "cand_ra": 70.37404,
+          "cand_dec": -63.65,
+          "aperture_arcmin": 3.5,
+          "n_on": 475,
+          "n_annulus": 1046,
+          "expected_bg": 305.1,
+          "excess_stars": 169.9,
+          "li_ma_sigma": 7.76,
+          "q_counts": [
+            85,
+            189,
+            440,
+            332
+          ],
+          "quad_pass": false,
+          "nearest_known": "[DJC2017] J043642.18-620711.3 (G)",
+          "nearest_known_arcmin": 97.48,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102160873,
+      "ra": 268.7576,
+      "dec": 69.0,
+      "gal_b": 30.23,
+      "ckpt_max_sigma": 7.55,
+      "n_stars": 542,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102160873,
+          "gal_b": 30.23,
+          "cand_ra": 268.82736,
+          "cand_dec": 68.9,
+          "aperture_arcmin": 2.0,
+          "n_on": 31,
+          "n_annulus": 66,
+          "expected_bg": 6.3,
+          "excess_stars": 24.7,
+          "li_ma_sigma": 6.47,
+          "q_counts": [
+            44,
+            3,
+            19,
+            0
+          ],
+          "quad_pass": false,
+          "nearest_known": "CWNU 1211 (OpC)",
+          "nearest_known_arcmin": 346.74,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        },
+        {
+          "tile_index": 102160873,
+          "gal_b": 30.23,
+          "cand_ra": 268.82736,
+          "cand_dec": 68.9,
+          "aperture_arcmin": 3.5,
+          "n_on": 72,
+          "n_annulus": 66,
+          "expected_bg": 19.2,
+          "excess_stars": 52.8,
+          "li_ma_sigma": 7.55,
+          "q_counts": [
+            44,
+            3,
+            19,
+            0
+          ],
+          "quad_pass": false,
+          "nearest_known": "CWNU 1211 (OpC)",
+          "nearest_known_arcmin": 346.74,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102008855,
+      "ra": 68.2834,
+      "dec": -63.4944,
+      "gal_b": -39.31,
+      "ckpt_max_sigma": 7.5,
+      "n_stars": 4069,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102008855,
+          "gal_b": -39.31,
+          "cand_ra": 68.33942,
+          "cand_dec": -63.4444,
+          "aperture_arcmin": 2.0,
+          "n_on": 98,
+          "n_annulus": 543,
+          "expected_bg": 51.7,
+          "excess_stars": 46.3,
+          "li_ma_sigma": 5.4,
+          "q_counts": [
+            67,
+            237,
+            18,
+            221
+          ],
+          "quad_pass": false,
+          "nearest_known": "[DJC2017] J043029.51-622034.2 (G)",
+          "nearest_known_arcmin": 68.92,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        },
+        {
+          "tile_index": 102008855,
+          "gal_b": -39.31,
+          "cand_ra": 68.2834,
+          "cand_dec": -63.4444,
+          "aperture_arcmin": 3.5,
+          "n_on": 298,
+          "n_annulus": 588,
+          "expected_bg": 171.5,
+          "excess_stars": 126.5,
+          "li_ma_sigma": 7.5,
+          "q_counts": [
+            108,
+            221,
+            36,
+            223
+          ],
+          "quad_pass": false,
+          "nearest_known": "[DJC2017] J043029.51-622034.2 (G)",
+          "nearest_known_arcmin": 68.5,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102007885,
+      "ra": 46.4564,
+      "dec": -65.0,
+      "gal_b": -46.6,
+      "ckpt_max_sigma": 7.29,
+      "n_stars": 756,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102007885,
+          "gal_b": -46.6,
+          "cand_ra": 46.63387,
+          "cand_dec": -65.125,
+          "aperture_arcmin": 2.0,
+          "n_on": 23,
+          "n_annulus": 43,
+          "expected_bg": 4.1,
+          "excess_stars": 18.9,
+          "li_ma_sigma": 5.9,
+          "q_counts": [
+            20,
+            19,
+            1,
+            3
+          ],
+          "quad_pass": false,
+          "nearest_known": "[RGS2017] NGC 1313  792-w (Cl*)",
+          "nearest_known_arcmin": 108.31,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        },
+        {
+          "tile_index": 102007885,
+          "gal_b": -46.6,
+          "cand_ra": 46.63387,
+          "cand_dec": -65.125,
+          "aperture_arcmin": 3.5,
+          "n_on": 56,
+          "n_annulus": 43,
+          "expected_bg": 12.5,
+          "excess_stars": 43.5,
+          "li_ma_sigma": 7.29,
+          "q_counts": [
+            20,
+            19,
+            1,
+            3
+          ],
+          "quad_pass": false,
+          "nearest_known": "[RGS2017] NGC 1313  792-w (Cl*)",
+          "nearest_known_arcmin": 108.31,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 101840713,
+      "ra": 269.0115,
+      "dec": 69.0,
+      "gal_b": 30.13,
+      "ckpt_max_sigma": 7.28,
+      "n_stars": 771,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 101840713,
+          "gal_b": 30.13,
+          "cand_ra": 268.80222,
+          "cand_dec": 68.9,
+          "aperture_arcmin": 2.0,
+          "n_on": 31,
+          "n_annulus": 65,
+          "expected_bg": 6.2,
+          "excess_stars": 24.8,
+          "li_ma_sigma": 6.52,
+          "q_counts": [
+            42,
+            3,
+            20,
+            0
+          ],
+          "quad_pass": false,
+          "nearest_known": "CWNU 1211 (OpC)",
+          "nearest_known_arcmin": 347.27,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        },
+        {
+          "tile_index": 101840713,
+          "gal_b": 30.13,
+          "cand_ra": 268.87198,
+          "cand_dec": 68.9,
+          "aperture_arcmin": 3.5,
+          "n_on": 74,
+          "n_annulus": 74,
+          "expected_bg": 21.6,
+          "excess_stars": 52.4,
+          "li_ma_sigma": 7.28,
+          "q_counts": [
+            48,
+            5,
+            21,
+            0
+          ],
+          "quad_pass": false,
+          "nearest_known": "CWNU 1211 (OpC)",
+          "nearest_known_arcmin": 345.81,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102010222,
+      "ra": 88.6946,
+      "dec": -61.5,
+      "gal_b": -30.31,
+      "ckpt_max_sigma": 7.25,
+      "n_stars": 2442,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102010222,
+          "gal_b": -30.31,
+          "cand_ra": 88.6946,
+          "cand_dec": -61.35,
+          "aperture_arcmin": 2.0,
+          "n_on": 139,
+          "n_annulus": 817,
+          "expected_bg": 77.8,
+          "excess_stars": 61.2,
+          "li_ma_sigma": 5.9,
+          "q_counts": [
+            280,
+            381,
+            0,
+            156
+          ],
+          "quad_pass": false,
+          "nearest_known": "[PSB2016] DES001SC20 (Cl*)",
+          "nearest_known_arcmin": 132.5,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        },
+        {
+          "tile_index": 102010222,
+          "gal_b": -30.31,
+          "cand_ra": 88.58981,
+          "cand_dec": -61.35,
+          "aperture_arcmin": 3.5,
+          "n_on": 393,
+          "n_annulus": 854,
+          "expected_bg": 249.1,
+          "excess_stars": 143.9,
+          "li_ma_sigma": 7.25,
+          "q_counts": [
+            349,
+            299,
+            23,
+            183
+          ],
+          "quad_pass": false,
+          "nearest_known": "[PSB2016] DES001SC20 (Cl*)",
+          "nearest_known_arcmin": 130.07,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102155563,
+      "ra": 257.0,
+      "dec": 60.5012,
+      "gal_b": 36.02,
+      "ckpt_max_sigma": 7.23,
+      "n_stars": 324,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102155563,
+          "gal_b": 36.02,
+          "cand_ra": 257.25386,
+          "cand_dec": 60.5012,
+          "aperture_arcmin": 2.0,
+          "n_on": 33,
+          "n_annulus": 61,
+          "expected_bg": 5.8,
+          "excess_stars": 27.2,
+          "li_ma_sigma": 7.1,
+          "q_counts": [
+            10,
+            0,
+            31,
+            20
+          ],
+          "quad_pass": false,
+          "nearest_known": "SDSS J172636.54+593406.0 (G)",
+          "nearest_known_arcmin": 143.17,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        },
+        {
+          "tile_index": 102155563,
+          "gal_b": 36.02,
+          "cand_ra": 257.25386,
+          "cand_dec": 60.4762,
+          "aperture_arcmin": 3.5,
+          "n_on": 73,
+          "n_annulus": 73,
+          "expected_bg": 21.3,
+          "excess_stars": 51.7,
+          "li_ma_sigma": 7.23,
+          "q_counts": [
+            18,
+            0,
+            29,
+            26
+          ],
+          "quad_pass": false,
+          "nearest_known": "SDSS J172636.54+593406.0 (G)",
+          "nearest_known_arcmin": 142.64,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102010566,
+      "ra": 81.2309,
+      "dec": -61.0,
+      "gal_b": -33.91,
+      "ckpt_max_sigma": 7.16,
+      "n_stars": 9178,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102010566,
+          "gal_b": -33.91,
+          "cand_ra": 80.97307,
+          "cand_dec": -61.075,
+          "aperture_arcmin": 2.0,
+          "n_on": 143,
+          "n_annulus": 898,
+          "expected_bg": 85.5,
+          "excess_stars": 57.5,
+          "li_ma_sigma": 5.36,
+          "q_counts": [
+            384,
+            125,
+            362,
+            27
+          ],
+          "quad_pass": false,
+          "nearest_known": "KMHK  782 (Cl*)",
+          "nearest_known_arcmin": 125.68,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        },
+        {
+          "tile_index": 102010566,
+          "gal_b": -33.91,
+          "cand_ra": 80.97307,
+          "cand_dec": -60.975,
+          "aperture_arcmin": 3.5,
+          "n_on": 430,
+          "n_annulus": 961,
+          "expected_bg": 280.3,
+          "excess_stars": 149.7,
+          "li_ma_sigma": 7.16,
+          "q_counts": [
+            338,
+            175,
+            364,
+            84
+          ],
+          "quad_pass": false,
+          "nearest_known": "KMHK  782 (Cl*)",
+          "nearest_known_arcmin": 131.59,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102157296,
+      "ra": 260.9645,
+      "dec": 63.0,
+      "gal_b": 33.85,
+      "ckpt_max_sigma": 6.85,
+      "n_stars": 588,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102157296,
+          "gal_b": 33.85,
+          "cand_ra": 260.74423,
+          "cand_dec": 63.05,
+          "aperture_arcmin": 2.0,
+          "n_on": 29,
+          "n_annulus": 50,
+          "expected_bg": 4.8,
+          "excess_stars": 24.2,
+          "li_ma_sigma": 6.85,
+          "q_counts": [
+            2,
+            0,
+            32,
+            16
+          ],
+          "quad_pass": false,
+          "nearest_known": "SDSS J172636.54+593406.0 (G)",
+          "nearest_known_arcmin": 210.52,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        },
+        {
+          "tile_index": 102157296,
+          "gal_b": 33.85,
+          "cand_ra": 260.68916,
+          "cand_dec": 63.05,
+          "aperture_arcmin": 3.5,
+          "n_on": 45,
+          "n_annulus": 40,
+          "expected_bg": 11.7,
+          "excess_stars": 33.3,
+          "li_ma_sigma": 6.07,
+          "q_counts": [
+            2,
+            0,
+            28,
+            10
+          ],
+          "quad_pass": false,
+          "nearest_known": "SDSS J172636.54+593406.0 (G)",
+          "nearest_known_arcmin": 210.73,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102011283,
+      "ra": 79.7969,
+      "dec": -60.0,
+      "gal_b": -34.7,
+      "ckpt_max_sigma": 6.77,
+      "n_stars": 3713,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102011283,
+          "gal_b": -34.7,
+          "cand_ra": 79.6969,
+          "cand_dec": -59.95,
+          "aperture_arcmin": 2.0,
+          "n_on": 94,
+          "n_annulus": 466,
+          "expected_bg": 44.4,
+          "excess_stars": 49.6,
+          "li_ma_sigma": 6.1,
+          "q_counts": [
+            190,
+            67,
+            196,
+            13
+          ],
+          "quad_pass": false,
+          "nearest_known": "[CH87b] C30  9 (G)",
+          "nearest_known_arcmin": 81.57,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        },
+        {
+          "tile_index": 102011283,
+          "gal_b": -34.7,
+          "cand_ra": 79.6969,
+          "cand_dec": -59.925,
+          "aperture_arcmin": 3.5,
+          "n_on": 226,
+          "n_annulus": 436,
+          "expected_bg": 127.2,
+          "excess_stars": 98.8,
+          "li_ma_sigma": 6.77,
+          "q_counts": [
+            176,
+            77,
+            158,
+            25
+          ],
+          "quad_pass": false,
+          "nearest_known": "[CH87b] C30  9 (G)",
+          "nearest_known_arcmin": 80.09,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102011649,
+      "ra": 78.635,
+      "dec": -59.5,
+      "gal_b": -35.33,
+      "ckpt_max_sigma": 6.76,
+      "n_stars": 1760,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102011649,
+          "gal_b": -35.33,
+          "cand_ra": 78.73351,
+          "cand_dec": -59.35,
+          "aperture_arcmin": 3.5,
+          "n_on": 185,
+          "n_annulus": 331,
+          "expected_bg": 96.5,
+          "excess_stars": 88.5,
+          "li_ma_sigma": 6.82,
+          "q_counts": [
+            114,
+            58,
+            151,
+            8
+          ],
+          "quad_pass": false,
+          "nearest_known": "[CH87b] C30  9 (G)",
+          "nearest_known_arcmin": 48.1,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102007884,
+      "ra": 45.295,
+      "dec": -65.0,
+      "gal_b": -46.95,
+      "ckpt_max_sigma": 6.75,
+      "n_stars": 345,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102007884,
+          "gal_b": -46.95,
+          "cand_ra": 45.295,
+          "cand_dec": -64.9,
+          "aperture_arcmin": 3.5,
+          "n_on": 60,
+          "n_annulus": 57,
+          "expected_bg": 16.6,
+          "excess_stars": 43.4,
+          "li_ma_sigma": 6.75,
+          "q_counts": [
+            43,
+            4,
+            10,
+            0
+          ],
+          "quad_pass": false,
+          "nearest_known": "[RGS2017] NGC 1313  792-w (Cl*)",
+          "nearest_known_arcmin": 141.35,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102014774,
+      "ra": 75.8399,
+      "dec": -55.5,
+      "gal_b": -37.21,
+      "ckpt_max_sigma": 6.7,
+      "n_stars": 478,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102014774,
+          "gal_b": -37.21,
+          "cand_ra": 75.97231,
+          "cand_dec": -55.575,
+          "aperture_arcmin": 3.5,
+          "n_on": 73,
+          "n_annulus": 82,
+          "expected_bg": 23.9,
+          "excess_stars": 49.1,
+          "li_ma_sigma": 6.7,
+          "q_counts": [
+            31,
+            0,
+            35,
+            16
+          ],
+          "quad_pass": false,
+          "nearest_known": "[BZR2017] J051737.24-542122.5 (G)",
+          "nearest_known_arcmin": 139.0,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102018662,
+      "ra": 55.0247,
+      "dec": -51.0,
+      "gal_b": -50.31,
+      "ckpt_max_sigma": 6.65,
+      "n_stars": 247,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102018662,
+          "gal_b": -50.31,
+          "cand_ra": 55.14388,
+          "cand_dec": -51.075,
+          "aperture_arcmin": 2.0,
+          "n_on": 21,
+          "n_annulus": 48,
+          "expected_bg": 4.6,
+          "excess_stars": 16.4,
+          "li_ma_sigma": 5.15,
+          "q_counts": [
+            0,
+            4,
+            17,
+            27
+          ],
+          "quad_pass": false,
+          "nearest_known": "[GPH2009] IC1959-07 (Gl?)",
+          "nearest_known_arcmin": 79.6,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        },
+        {
+          "tile_index": 102018662,
+          "gal_b": -50.31,
+          "cand_ra": 55.10415,
+          "cand_dec": -51.075,
+          "aperture_arcmin": 3.5,
+          "n_on": 48,
+          "n_annulus": 38,
+          "expected_bg": 11.1,
+          "excess_stars": 36.9,
+          "li_ma_sigma": 6.65,
+          "q_counts": [
+            0,
+            1,
+            15,
+            22
+          ],
+          "quad_pass": false,
+          "nearest_known": "[GPH2009] IC1959-07 (Gl?)",
+          "nearest_known_arcmin": 78.29,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102156282,
+      "ra": 268.1465,
+      "dec": 61.5,
+      "gal_b": 30.57,
+      "ckpt_max_sigma": 6.17,
+      "n_stars": 742,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102156282,
+          "gal_b": 30.57,
+          "cand_ra": 268.30368,
+          "cand_dec": 61.4,
+          "aperture_arcmin": 2.0,
+          "n_on": 30,
+          "n_annulus": 84,
+          "expected_bg": 8.0,
+          "excess_stars": 22.0,
+          "li_ma_sigma": 5.52,
+          "q_counts": [
+            0,
+            13,
+            24,
+            47
+          ],
+          "quad_pass": false,
+          "nearest_known": "SDSS J172636.54+593406.0 (G)",
+          "nearest_known_arcmin": 225.1,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        },
+        {
+          "tile_index": 102156282,
+          "gal_b": 30.57,
+          "cand_ra": 268.25129,
+          "cand_dec": 61.4,
+          "aperture_arcmin": 3.5,
+          "n_on": 79,
+          "n_annulus": 104,
+          "expected_bg": 30.3,
+          "excess_stars": 48.7,
+          "li_ma_sigma": 6.17,
+          "q_counts": [
+            1,
+            14,
+            45,
+            44
+          ],
+          "quad_pass": false,
+          "nearest_known": "SDSS J172636.54+593406.0 (G)",
+          "nearest_known_arcmin": 223.75,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102023008,
+      "ra": 85.6536,
+      "dec": -46.5,
+      "gal_b": -30.8,
+      "ckpt_max_sigma": 6.15,
+      "n_stars": 687,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102023008,
+          "gal_b": -30.8,
+          "cand_ra": 85.54464,
+          "cand_dec": -46.4,
+          "aperture_arcmin": 3.5,
+          "n_on": 64,
+          "n_annulus": 74,
+          "expected_bg": 21.6,
+          "excess_stars": 42.4,
+          "li_ma_sigma": 6.15,
+          "q_counts": [
+            0,
+            9,
+            20,
+            45
+          ],
+          "quad_pass": false,
+          "nearest_known": "2dFGRS TGS880Z007 (G)",
+          "nearest_known_arcmin": 455.94,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102154093,
+      "ra": 267.0218,
+      "dec": 58.5,
+      "gal_b": 31.04,
+      "ckpt_max_sigma": 6.09,
+      "n_stars": 223,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102154093,
+          "gal_b": 31.04,
+          "cand_ra": 266.73472,
+          "cand_dec": 58.45,
+          "aperture_arcmin": 3.5,
+          "n_on": 63,
+          "n_annulus": 73,
+          "expected_bg": 21.3,
+          "excess_stars": 41.7,
+          "li_ma_sigma": 6.09,
+          "q_counts": [
+            0,
+            25,
+            4,
+            44
+          ],
+          "quad_pass": false,
+          "nearest_known": "SDSS J172636.54+593406.0 (G)",
+          "nearest_known_arcmin": 170.7,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102012782,
+      "ra": 78.1687,
+      "dec": -58.0,
+      "gal_b": -35.71,
+      "ckpt_max_sigma": 6.06,
+      "n_stars": 2196,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102012782,
+          "gal_b": -35.71,
+          "cand_ra": 77.88564,
+          "cand_dec": -58.025,
+          "aperture_arcmin": 2.0,
+          "n_on": 50,
+          "n_annulus": 201,
+          "expected_bg": 19.1,
+          "excess_stars": 30.9,
+          "li_ma_sigma": 5.49,
+          "q_counts": [
+            91,
+            32,
+            72,
+            6
+          ],
+          "quad_pass": false,
+          "nearest_known": "[CH87b] C30  9 (G)",
+          "nearest_known_arcmin": 56.75,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        },
+        {
+          "tile_index": 102012782,
+          "gal_b": -35.71,
+          "cand_ra": 77.88564,
+          "cand_dec": -58.025,
+          "aperture_arcmin": 3.5,
+          "n_on": 121,
+          "n_annulus": 201,
+          "expected_bg": 58.6,
+          "excess_stars": 62.4,
+          "li_ma_sigma": 6.06,
+          "q_counts": [
+            91,
+            32,
+            72,
+            6
+          ],
+          "quad_pass": false,
+          "nearest_known": "[CH87b] C30  9 (G)",
+          "nearest_known_arcmin": 56.75,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102012386,
+      "ra": 66.0478,
+      "dec": -58.5,
+      "gal_b": -41.87,
+      "ckpt_max_sigma": 6.02,
+      "n_stars": 175,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102012386,
+          "gal_b": -41.87,
+          "cand_ra": 65.95211,
+          "cand_dec": -58.35,
+          "aperture_arcmin": 3.5,
+          "n_on": 53,
+          "n_annulus": 55,
+          "expected_bg": 16.0,
+          "excess_stars": 37.0,
+          "li_ma_sigma": 6.02,
+          "q_counts": [
+            29,
+            26,
+            0,
+            0
+          ],
+          "quad_pass": false,
+          "nearest_known": "2dFGRS TGS868Z021 (G)",
+          "nearest_known_arcmin": 69.54,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102013164,
+      "ra": 72.5251,
+      "dec": -57.5,
+      "gal_b": -38.76,
+      "ckpt_max_sigma": 5.97,
+      "n_stars": 525,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102013164,
+          "gal_b": -38.76,
+          "cand_ra": 72.38551,
+          "cand_dec": -57.5,
+          "aperture_arcmin": 2.0,
+          "n_on": 28,
+          "n_annulus": 72,
+          "expected_bg": 6.9,
+          "excess_stars": 21.1,
+          "li_ma_sigma": 5.59,
+          "q_counts": [
+            27,
+            34,
+            0,
+            11
+          ],
+          "quad_pass": false,
+          "nearest_known": "2dFGRS TGS868Z229 (G)",
+          "nearest_known_arcmin": 117.03,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        },
+        {
+          "tile_index": 102013164,
+          "gal_b": -38.76,
+          "cand_ra": 72.33898,
+          "cand_dec": -57.5,
+          "aperture_arcmin": 3.5,
+          "n_on": 65,
+          "n_annulus": 79,
+          "expected_bg": 23.0,
+          "excess_stars": 42.0,
+          "li_ma_sigma": 5.97,
+          "q_counts": [
+            30,
+            27,
+            0,
+            22
+          ],
+          "quad_pass": false,
+          "nearest_known": "2dFGRS TGS868Z229 (G)",
+          "nearest_known_arcmin": 115.59,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102041693,
+      "ra": 73.5332,
+      "dec": -30.0,
+      "gal_b": -37.26,
+      "ckpt_max_sigma": 5.93,
+      "n_stars": 298,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102041693,
+          "gal_b": -37.26,
+          "cand_ra": 73.5332,
+          "cand_dec": -29.925,
+          "aperture_arcmin": 3.5,
+          "n_on": 38,
+          "n_annulus": 30,
+          "expected_bg": 8.8,
+          "excess_stars": 29.2,
+          "li_ma_sigma": 5.93,
+          "q_counts": [
+            19,
+            9,
+            2,
+            0
+          ],
+          "quad_pass": false,
+          "nearest_known": "2dFGRS TGS912Z171 (G)",
+          "nearest_known_arcmin": 167.84,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102011292,
+      "ra": 88.6632,
+      "dec": -60.0,
+      "gal_b": -30.27,
+      "ckpt_max_sigma": 5.93,
+      "n_stars": 2991,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102011292,
+          "gal_b": -30.27,
+          "cand_ra": 88.7132,
+          "cand_dec": -59.95,
+          "aperture_arcmin": 2.0,
+          "n_on": 72,
+          "n_annulus": 349,
+          "expected_bg": 33.2,
+          "excess_stars": 38.8,
+          "li_ma_sigma": 5.48,
+          "q_counts": [
+            1,
+            133,
+            76,
+            139
+          ],
+          "quad_pass": false,
+          "nearest_known": "[PSB2016] DES001SC20 (Cl*)",
+          "nearest_known_arcmin": 194.25,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        },
+        {
+          "tile_index": 102011292,
+          "gal_b": -30.27,
+          "cand_ra": 88.7632,
+          "cand_dec": -60.025,
+          "aperture_arcmin": 3.5,
+          "n_on": 186,
+          "n_annulus": 367,
+          "expected_bg": 107.0,
+          "excess_stars": 79.0,
+          "li_ma_sigma": 5.93,
+          "q_counts": [
+            2,
+            140,
+            77,
+            148
+          ],
+          "quad_pass": false,
+          "nearest_known": "[PSB2016] DES001SC20 (Cl*)",
+          "nearest_known_arcmin": 191.38,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102019577,
+      "ra": 49.2726,
+      "dec": -50.0,
+      "gal_b": -54.07,
+      "ckpt_max_sigma": 5.92,
+      "n_stars": 775,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102019577,
+          "gal_b": -54.07,
+          "cand_ra": 49.15592,
+          "cand_dec": -50.0,
+          "aperture_arcmin": 2.0,
+          "n_on": 36,
+          "n_annulus": 108,
+          "expected_bg": 10.3,
+          "excess_stars": 25.7,
+          "li_ma_sigma": 5.79,
+          "q_counts": [
+            24,
+            31,
+            28,
+            25
+          ],
+          "quad_pass": true,
+          "nearest_known": "[EDA2008] 2 (Cl*)",
+          "nearest_known_arcmin": 134.99,
+          "audit_tag": "SUBTHRESHOLD_5_TO_6_SIGMA"
+        },
+        {
+          "tile_index": 102019577,
+          "gal_b": -54.07,
+          "cand_ra": 49.11703,
+          "cand_dec": -50.025,
+          "aperture_arcmin": 3.5,
+          "n_on": 78,
+          "n_annulus": 107,
+          "expected_bg": 31.2,
+          "excess_stars": 46.8,
+          "li_ma_sigma": 5.92,
+          "q_counts": [
+            29,
+            27,
+            23,
+            28
+          ],
+          "quad_pass": true,
+          "nearest_known": "[EDA2008] 2 (Cl*)",
+          "nearest_known_arcmin": 133.91,
+          "audit_tag": "SUBTHRESHOLD_5_TO_6_SIGMA"
+        }
+      ]
+    },
+    {
+      "tile_index": 102009855,
+      "ra": 66.0158,
+      "dec": -62.0,
+      "gal_b": -40.78,
+      "ckpt_max_sigma": 5.86,
+      "n_stars": 557,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102009855,
+          "gal_b": -40.78,
+          "cand_ra": 65.80279,
+          "cand_dec": -62.025,
+          "aperture_arcmin": 3.5,
+          "n_on": 96,
+          "n_annulus": 148,
+          "expected_bg": 43.2,
+          "excess_stars": 52.8,
+          "li_ma_sigma": 5.86,
+          "q_counts": [
+            0,
+            42,
+            14,
+            92
+          ],
+          "quad_pass": false,
+          "nearest_known": "[DJC2017] J042408.20-620806.8 (G)",
+          "nearest_known_arcmin": 9.27,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102009826,
+      "ra": 35.6276,
+      "dec": -62.0,
+      "gal_b": -51.99,
+      "ckpt_max_sigma": 5.8,
+      "n_stars": 627,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102009826,
+          "gal_b": -51.99,
+          "cand_ra": 35.5211,
+          "cand_dec": -62.1,
+          "aperture_arcmin": 3.5,
+          "n_on": 47,
+          "n_annulus": 47,
+          "expected_bg": 13.7,
+          "excess_stars": 33.3,
+          "li_ma_sigma": 5.8,
+          "q_counts": [
+            16,
+            31,
+            0,
+            0
+          ],
+          "quad_pass": false,
+          "nearest_known": "[GPH2009] E115-21-01 (Gl?)",
+          "nearest_known_arcmin": 121.97,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102012021,
+      "ra": 78.4691,
+      "dec": -59.0,
+      "gal_b": -35.46,
+      "ckpt_max_sigma": 5.78,
+      "n_stars": 1672,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102012021,
+          "gal_b": -35.46,
+          "cand_ra": 78.61472,
+          "cand_dec": -59.075,
+          "aperture_arcmin": 3.5,
+          "n_on": 162,
+          "n_annulus": 311,
+          "expected_bg": 90.7,
+          "excess_stars": 71.3,
+          "li_ma_sigma": 5.78,
+          "q_counts": [
+            120,
+            37,
+            139,
+            15
+          ],
+          "quad_pass": false,
+          "nearest_known": "[CH87b] C30  9 (G)",
+          "nearest_known_arcmin": 35.47,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102015202,
+      "ra": 87.8246,
+      "dec": -55.0,
+      "gal_b": -30.39,
+      "ckpt_max_sigma": 5.78,
+      "n_stars": 747,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102015202,
+          "gal_b": -30.39,
+          "cand_ra": 87.78101,
+          "cand_dec": -55.125,
+          "aperture_arcmin": 3.5,
+          "n_on": 73,
+          "n_annulus": 99,
+          "expected_bg": 28.9,
+          "excess_stars": 44.1,
+          "li_ma_sigma": 5.78,
+          "q_counts": [
+            8,
+            39,
+            7,
+            45
+          ],
+          "quad_pass": false,
+          "nearest_known": "[BZR2017] J051737.24-542122.5 (G)",
+          "nearest_known_arcmin": 293.57,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102009461,
+      "ra": 8.5202,
+      "dec": -62.5,
+      "gal_b": -54.51,
+      "ckpt_max_sigma": 5.73,
+      "n_stars": 419,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102009461,
+          "gal_b": -54.51,
+          "cand_ra": 8.19535,
+          "cand_dec": -62.525,
+          "aperture_arcmin": 3.5,
+          "n_on": 57,
+          "n_annulus": 67,
+          "expected_bg": 19.5,
+          "excess_stars": 37.5,
+          "li_ma_sigma": 5.73,
+          "q_counts": [
+            1,
+            0,
+            41,
+            25
+          ],
+          "quad_pass": false,
+          "nearest_known": "2dFGRS TGS826Z471 (G)",
+          "nearest_known_arcmin": 51.45,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102152123,
+      "ra": 266.5931,
+      "dec": 56.0,
+      "gal_b": 31.16,
+      "ckpt_max_sigma": 5.72,
+      "n_stars": 322,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102152123,
+          "gal_b": 31.16,
+          "cand_ra": 266.41427,
+          "cand_dec": 56.025,
+          "aperture_arcmin": 2.0,
+          "n_on": 28,
+          "n_annulus": 69,
+          "expected_bg": 6.6,
+          "excess_stars": 21.4,
+          "li_ma_sigma": 5.72,
+          "q_counts": [
+            0,
+            27,
+            0,
+            42
+          ],
+          "quad_pass": false,
+          "nearest_known": "SDSS J172636.54+593406.0 (G)",
+          "nearest_known_arcmin": 261.37,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        },
+        {
+          "tile_index": 102152123,
+          "gal_b": 31.16,
+          "cand_ra": 266.41427,
+          "cand_dec": 56.05,
+          "aperture_arcmin": 3.5,
+          "n_on": 61,
+          "n_annulus": 78,
+          "expected_bg": 22.8,
+          "excess_stars": 38.2,
+          "li_ma_sigma": 5.56,
+          "q_counts": [
+            0,
+            25,
+            2,
+            51
+          ],
+          "quad_pass": false,
+          "nearest_known": "SDSS J172636.54+593406.0 (G)",
+          "nearest_known_arcmin": 260.12,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102038616,
+      "ra": 81.9529,
+      "dec": -32.5,
+      "gal_b": -30.85,
+      "ckpt_max_sigma": 5.67,
+      "n_stars": 711,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102038616,
+          "gal_b": -30.85,
+          "cand_ra": 82.04183,
+          "cand_dec": -32.6,
+          "aperture_arcmin": 2.0,
+          "n_on": 26,
+          "n_annulus": 65,
+          "expected_bg": 6.2,
+          "excess_stars": 19.8,
+          "li_ma_sigma": 5.47,
+          "q_counts": [
+            16,
+            37,
+            0,
+            12
+          ],
+          "quad_pass": false,
+          "nearest_known": "2dFGRS TGS909Z086 (G)",
+          "nearest_known_arcmin": 176.28,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        },
+        {
+          "tile_index": 102038616,
+          "gal_b": -30.85,
+          "cand_ra": 82.01218,
+          "cand_dec": -32.575,
+          "aperture_arcmin": 3.5,
+          "n_on": 62,
+          "n_annulus": 78,
+          "expected_bg": 22.8,
+          "excess_stars": 39.2,
+          "li_ma_sigma": 5.67,
+          "q_counts": [
+            28,
+            33,
+            0,
+            17
+          ],
+          "quad_pass": false,
+          "nearest_known": "2dFGRS TGS909Z086 (G)",
+          "nearest_known_arcmin": 174.21,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102019587,
+      "ra": 56.9715,
+      "dec": -50.0,
+      "gal_b": -49.47,
+      "ckpt_max_sigma": 5.66,
+      "n_stars": 583,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102019587,
+          "gal_b": -49.47,
+          "cand_ra": 56.93261,
+          "cand_dec": -50.025,
+          "aperture_arcmin": 2.0,
+          "n_on": 26,
+          "n_annulus": 61,
+          "expected_bg": 5.8,
+          "excess_stars": 20.2,
+          "li_ma_sigma": 5.66,
+          "q_counts": [
+            32,
+            14,
+            15,
+            0
+          ],
+          "quad_pass": false,
+          "nearest_known": "2dFGRS TGS817Z220 (G)",
+          "nearest_known_arcmin": 57.55,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        },
+        {
+          "tile_index": 102019587,
+          "gal_b": -49.47,
+          "cand_ra": 56.9715,
+          "cand_dec": -50.0,
+          "aperture_arcmin": 3.5,
+          "n_on": 59,
+          "n_annulus": 73,
+          "expected_bg": 21.3,
+          "excess_stars": 37.7,
+          "li_ma_sigma": 5.61,
+          "q_counts": [
+            25,
+            22,
+            25,
+            1
+          ],
+          "quad_pass": false,
+          "nearest_known": "2dFGRS TGS817Z220 (G)",
+          "nearest_known_arcmin": 56.44,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102011659,
+      "ra": 88.343,
+      "dec": -59.5,
+      "gal_b": -30.41,
+      "ckpt_max_sigma": 5.66,
+      "n_stars": 2549,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102011659,
+          "gal_b": -30.41,
+          "cand_ra": 88.29374,
+          "cand_dec": -59.45,
+          "aperture_arcmin": 3.5,
+          "n_on": 193,
+          "n_annulus": 393,
+          "expected_bg": 114.6,
+          "excess_stars": 78.4,
+          "li_ma_sigma": 5.73,
+          "q_counts": [
+            14,
+            147,
+            69,
+            163
+          ],
+          "quad_pass": false,
+          "nearest_known": "[PSB2016] DES001SC20 (Cl*)",
+          "nearest_known_arcmin": 213.77,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102009182,
+      "ra": 67.1361,
+      "dec": -62.9928,
+      "gal_b": -39.96,
+      "ckpt_max_sigma": 5.64,
+      "n_stars": 2538,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102009182,
+          "gal_b": -39.96,
+          "cand_ra": 66.97094,
+          "cand_dec": -62.8678,
+          "aperture_arcmin": 3.5,
+          "n_on": 155,
+          "n_annulus": 298,
+          "expected_bg": 86.9,
+          "excess_stars": 68.1,
+          "li_ma_sigma": 5.64,
+          "q_counts": [
+            53,
+            78,
+            26,
+            141
+          ],
+          "quad_pass": true,
+          "nearest_known": "[DJC2017] J042658.44-622416.2 (G)",
+          "nearest_known_arcmin": 28.49,
+          "audit_tag": "SUBTHRESHOLD_5_TO_6_SIGMA"
+        }
+      ]
+    },
+    {
+      "tile_index": 102008791,
+      "ra": 358.3891,
+      "dec": -64.0,
+      "gal_b": -51.96,
+      "ckpt_max_sigma": 5.57,
+      "n_stars": 879,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102008791,
+          "gal_b": -51.96,
+          "cand_ra": 358.56019,
+          "cand_dec": -63.9,
+          "aperture_arcmin": 2.0,
+          "n_on": 31,
+          "n_annulus": 95,
+          "expected_bg": 9.0,
+          "excess_stars": 22.0,
+          "li_ma_sigma": 5.3,
+          "q_counts": [
+            0,
+            33,
+            12,
+            50
+          ],
+          "quad_pass": false,
+          "nearest_known": "2dFGRS TGS826Z395 (G)",
+          "nearest_known_arcmin": 129.69,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        },
+        {
+          "tile_index": 102008791,
+          "gal_b": -51.96,
+          "cand_ra": 358.56019,
+          "cand_dec": -63.875,
+          "aperture_arcmin": 3.5,
+          "n_on": 64,
+          "n_annulus": 84,
+          "expected_bg": 24.5,
+          "excess_stars": 39.5,
+          "li_ma_sigma": 5.57,
+          "q_counts": [
+            0,
+            16,
+            20,
+            48
+          ],
+          "quad_pass": false,
+          "nearest_known": "2dFGRS TGS826Z395 (G)",
+          "nearest_known_arcmin": 129.2,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102160269,
+      "ra": 181.6123,
+      "dec": 68.0,
+      "gal_b": 48.57,
+      "ckpt_max_sigma": 5.56,
+      "n_stars": 112,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102160269,
+          "gal_b": 48.57,
+          "cand_ra": 181.34535,
+          "cand_dec": 67.975,
+          "aperture_arcmin": 3.5,
+          "n_on": 30,
+          "n_annulus": 21,
+          "expected_bg": 6.1,
+          "excess_stars": 23.9,
+          "li_ma_sigma": 5.56,
+          "q_counts": [
+            0,
+            10,
+            0,
+            11
+          ],
+          "quad_pass": false,
+          "nearest_known": "[GPH2009] KKH77-02 (Gl?)",
+          "nearest_known_arcmin": 124.52,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 101278601,
+      "ra": 56.2016,
+      "dec": -49.75,
+      "gal_b": -50.02,
+      "ckpt_max_sigma": 5.56,
+      "n_stars": 231,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 101278601,
+          "gal_b": -50.02,
+          "cand_ra": 56.27898,
+          "cand_dec": -49.725,
+          "aperture_arcmin": 2.0,
+          "n_on": 20,
+          "n_annulus": 38,
+          "expected_bg": 3.6,
+          "excess_stars": 16.4,
+          "li_ma_sigma": 5.47,
+          "q_counts": [
+            17,
+            21,
+            0,
+            0
+          ],
+          "quad_pass": false,
+          "nearest_known": "2dFGRS TGS817Z220 (G)",
+          "nearest_known_arcmin": 86.99,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        },
+        {
+          "tile_index": 101278601,
+          "gal_b": -50.02,
+          "cand_ra": 56.24029,
+          "cand_dec": -49.7,
+          "aperture_arcmin": 3.5,
+          "n_on": 38,
+          "n_annulus": 34,
+          "expected_bg": 9.9,
+          "excess_stars": 28.1,
+          "li_ma_sigma": 5.56,
+          "q_counts": [
+            20,
+            14,
+            0,
+            0
+          ],
+          "quad_pass": false,
+          "nearest_known": "2dFGRS TGS817Z220 (G)",
+          "nearest_known_arcmin": 88.93,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102007893,
+      "ra": 55.7477,
+      "dec": -65.0,
+      "gal_b": -43.54,
+      "ckpt_max_sigma": 5.56,
+      "n_stars": 1187,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102007893,
+          "gal_b": -43.54,
+          "cand_ra": 55.7477,
+          "cand_dec": -64.875,
+          "aperture_arcmin": 3.5,
+          "n_on": 81,
+          "n_annulus": 121,
+          "expected_bg": 35.3,
+          "excess_stars": 45.7,
+          "li_ma_sigma": 5.56,
+          "q_counts": [
+            1,
+            25,
+            52,
+            43
+          ],
+          "quad_pass": false,
+          "nearest_known": "[GPH2009] KK027-03 (Gl?)",
+          "nearest_known_arcmin": 162.49,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102007855,
+      "ra": 11.6141,
+      "dec": -65.0,
+      "gal_b": -52.12,
+      "ckpt_max_sigma": 5.55,
+      "n_stars": 1808,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102007855,
+          "gal_b": -52.12,
+          "cand_ra": 11.25917,
+          "cand_dec": -65.025,
+          "aperture_arcmin": 3.5,
+          "n_on": 115,
+          "n_annulus": 201,
+          "expected_bg": 58.6,
+          "excess_stars": 56.4,
+          "li_ma_sigma": 5.55,
+          "q_counts": [
+            75,
+            35,
+            52,
+            39
+          ],
+          "quad_pass": true,
+          "nearest_known": "2dFGRS TGS826Z471 (G)",
+          "nearest_known_arcmin": 179.4,
+          "audit_tag": "SUBTHRESHOLD_5_TO_6_SIGMA"
+        }
+      ]
+    },
+    {
+      "tile_index": 102018163,
+      "ra": 19.8627,
+      "dec": -51.5,
+      "gal_b": -65.06,
+      "ckpt_max_sigma": 5.53,
+      "n_stars": 199,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102018163,
+          "gal_b": -65.06,
+          "cand_ra": 20.10366,
+          "cand_dec": -51.55,
+          "aperture_arcmin": 3.5,
+          "n_on": 44,
+          "n_annulus": 45,
+          "expected_bg": 13.1,
+          "excess_stars": 30.9,
+          "li_ma_sigma": 5.53,
+          "q_counts": [
+            0,
+            0,
+            26,
+            19
+          ],
+          "quad_pass": false,
+          "nearest_known": "2dFGRS TGS829Z175 (G)",
+          "nearest_known_arcmin": 202.31,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102013181,
+      "ra": 88.1318,
+      "dec": -57.5,
+      "gal_b": -30.41,
+      "ckpt_max_sigma": 5.52,
+      "n_stars": 1443,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102013181,
+          "gal_b": -30.41,
+          "cand_ra": 88.27139,
+          "cand_dec": -57.6,
+          "aperture_arcmin": 2.0,
+          "n_on": 51,
+          "n_annulus": 206,
+          "expected_bg": 19.6,
+          "excess_stars": 31.4,
+          "li_ma_sigma": 5.52,
+          "q_counts": [
+            5,
+            68,
+            56,
+            77
+          ],
+          "quad_pass": false,
+          "nearest_known": "[CH87b] C30  9 (G)",
+          "nearest_known_arcmin": 290.26,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102049409,
+      "ra": 69.243,
+      "dec": -24.0,
+      "gal_b": -39.46,
+      "ckpt_max_sigma": 5.49,
+      "n_stars": 288,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102049409,
+          "gal_b": -39.46,
+          "cand_ra": 69.29773,
+          "cand_dec": -24.0,
+          "aperture_arcmin": 2.0,
+          "n_on": 16,
+          "n_annulus": 28,
+          "expected_bg": 2.7,
+          "excess_stars": 13.3,
+          "li_ma_sigma": 5.06,
+          "q_counts": [
+            10,
+            3,
+            13,
+            2
+          ],
+          "quad_pass": false,
+          "nearest_known": "6dFGS gJ043527.0-235256 (G)",
+          "nearest_known_arcmin": 24.9,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        },
+        {
+          "tile_index": 102049409,
+          "gal_b": -39.46,
+          "cand_ra": 69.29773,
+          "cand_dec": -24.0,
+          "aperture_arcmin": 3.5,
+          "n_on": 34,
+          "n_annulus": 28,
+          "expected_bg": 8.2,
+          "excess_stars": 25.8,
+          "li_ma_sigma": 5.49,
+          "q_counts": [
+            10,
+            3,
+            13,
+            2
+          ],
+          "quad_pass": false,
+          "nearest_known": "6dFGS gJ043527.0-235256 (G)",
+          "nearest_known_arcmin": 24.9,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102007284,
+      "ra": 51.8456,
+      "dec": -66.0,
+      "gal_b": -44.26,
+      "ckpt_max_sigma": 5.48,
+      "n_stars": 273,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102007284,
+          "gal_b": -44.26,
+          "cand_ra": 51.96853,
+          "cand_dec": -65.85,
+          "aperture_arcmin": 3.5,
+          "n_on": 56,
+          "n_annulus": 69,
+          "expected_bg": 20.1,
+          "excess_stars": 35.9,
+          "li_ma_sigma": 5.48,
+          "q_counts": [
+            30,
+            1,
+            38,
+            0
+          ],
+          "quad_pass": false,
+          "nearest_known": "[GPH2009] KK027-03 (Gl?)",
+          "nearest_known_arcmin": 51.47,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102010907,
+      "ra": 66.0,
+      "dec": -60.5,
+      "gal_b": -41.28,
+      "ckpt_max_sigma": 5.48,
+      "n_stars": 1100,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102010907,
+          "gal_b": -41.28,
+          "cand_ra": 65.84769,
+          "cand_dec": -60.575,
+          "aperture_arcmin": 3.5,
+          "n_on": 95,
+          "n_annulus": 155,
+          "expected_bg": 45.2,
+          "excess_stars": 49.8,
+          "li_ma_sigma": 5.48,
+          "q_counts": [
+            44,
+            68,
+            0,
+            43
+          ],
+          "quad_pass": false,
+          "nearest_known": "LEDA  360188 (G)",
+          "nearest_known_arcmin": 19.05,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102013078,
+      "ra": 353.6202,
+      "dec": -58.0,
+      "gal_b": -56.3,
+      "ckpt_max_sigma": 5.42,
+      "n_stars": 573,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102013078,
+          "gal_b": -56.3,
+          "cand_ra": 353.90326,
+          "cand_dec": -57.95,
+          "aperture_arcmin": 3.5,
+          "n_on": 66,
+          "n_annulus": 91,
+          "expected_bg": 26.5,
+          "excess_stars": 39.5,
+          "li_ma_sigma": 5.42,
+          "q_counts": [
+            19,
+            0,
+            41,
+            31
+          ],
+          "quad_pass": false,
+          "nearest_known": "2dFGRS TGS916Z139 (G)",
+          "nearest_known_arcmin": 195.79,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102024502,
+      "ra": 67.9986,
+      "dec": -45.0,
+      "gal_b": -43.01,
+      "ckpt_max_sigma": 5.42,
+      "n_stars": 259,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102024502,
+          "gal_b": -43.01,
+          "cand_ra": 67.9986,
+          "cand_dec": -44.85,
+          "aperture_arcmin": 2.0,
+          "n_on": 22,
+          "n_annulus": 52,
+          "expected_bg": 5.0,
+          "excess_stars": 17.0,
+          "li_ma_sigma": 5.18,
+          "q_counts": [
+            14,
+            29,
+            0,
+            9
+          ],
+          "quad_pass": false,
+          "nearest_known": "2dFGRS TGS864Z468 (G)",
+          "nearest_known_arcmin": 217.08,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102048751,
+      "ra": 69.5094,
+      "dec": -24.5,
+      "gal_b": -39.37,
+      "ckpt_max_sigma": 5.4,
+      "n_stars": 384,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102048751,
+          "gal_b": -39.37,
+          "cand_ra": 69.42698,
+          "cand_dec": -24.4,
+          "aperture_arcmin": 3.5,
+          "n_on": 42,
+          "n_annulus": 43,
+          "expected_bg": 12.5,
+          "excess_stars": 29.5,
+          "li_ma_sigma": 5.4,
+          "q_counts": [
+            23,
+            7,
+            13,
+            0
+          ],
+          "quad_pass": false,
+          "nearest_known": "6dFGS gJ043527.0-235256 (G)",
+          "nearest_known_arcmin": 43.83,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102057486,
+      "ra": 64.4845,
+      "dec": -18.0,
+      "gal_b": -41.79,
+      "ckpt_max_sigma": 5.37,
+      "n_stars": 216,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102057486,
+          "gal_b": -41.79,
+          "cand_ra": 64.4845,
+          "cand_dec": -18.025,
+          "aperture_arcmin": 2.0,
+          "n_on": 13,
+          "n_annulus": 17,
+          "expected_bg": 1.6,
+          "excess_stars": 11.4,
+          "li_ma_sigma": 5.05,
+          "q_counts": [
+            4,
+            0,
+            10,
+            3
+          ],
+          "quad_pass": false,
+          "nearest_known": "2dFGRS TGS833Z189 (G)",
+          "nearest_known_arcmin": 277.95,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102032647,
+      "ra": 55.72,
+      "dec": -37.5,
+      "gal_b": -52.67,
+      "ckpt_max_sigma": 5.36,
+      "n_stars": 417,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102032647,
+          "gal_b": -52.67,
+          "cand_ra": 55.65698,
+          "cand_dec": -37.425,
+          "aperture_arcmin": 3.5,
+          "n_on": 47,
+          "n_annulus": 53,
+          "expected_bg": 15.5,
+          "excess_stars": 31.5,
+          "li_ma_sigma": 5.36,
+          "q_counts": [
+            1,
+            18,
+            11,
+            23
+          ],
+          "quad_pass": false,
+          "nearest_known": "[JPB2015] 055.1840889-37.5204849 (Gl?)",
+          "nearest_known_arcmin": 23.24,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102010845,
+      "ra": 4.0,
+      "dec": -60.5,
+      "gal_b": -56.09,
+      "ckpt_max_sigma": 5.35,
+      "n_stars": 598,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102010845,
+          "gal_b": -56.09,
+          "cand_ra": 4.15231,
+          "cand_dec": -60.575,
+          "aperture_arcmin": 3.5,
+          "n_on": 70,
+          "n_annulus": 101,
+          "expected_bg": 29.5,
+          "excess_stars": 40.5,
+          "li_ma_sigma": 5.35,
+          "q_counts": [
+            0,
+            31,
+            22,
+            48
+          ],
+          "quad_pass": false,
+          "nearest_known": "2dFGRS TGS826Z219 (G)",
+          "nearest_known_arcmin": 111.68,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102017270,
+      "ra": 20.3034,
+      "dec": -52.5,
+      "gal_b": -64.02,
+      "ckpt_max_sigma": 5.35,
+      "n_stars": 697,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102017270,
+          "gal_b": -64.02,
+          "cand_ra": 20.46767,
+          "cand_dec": -52.6,
+          "aperture_arcmin": 2.0,
+          "n_on": 24,
+          "n_annulus": 58,
+          "expected_bg": 5.5,
+          "excess_stars": 18.5,
+          "li_ma_sigma": 5.35,
+          "q_counts": [
+            0,
+            14,
+            23,
+            21
+          ],
+          "quad_pass": false,
+          "nearest_known": "2dFGRS TGS829Z175 (G)",
+          "nearest_known_arcmin": 261.24,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102019585,
+      "ra": 55.4317,
+      "dec": -50.0,
+      "gal_b": -50.41,
+      "ckpt_max_sigma": 5.33,
+      "n_stars": 606,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102019585,
+          "gal_b": -50.41,
+          "cand_ra": 55.66506,
+          "cand_dec": -49.95,
+          "aperture_arcmin": 2.0,
+          "n_on": 16,
+          "n_annulus": 28,
+          "expected_bg": 2.7,
+          "excess_stars": 13.3,
+          "li_ma_sigma": 5.06,
+          "q_counts": [
+            0,
+            0,
+            15,
+            13
+          ],
+          "quad_pass": false,
+          "nearest_known": "[GPH2009] IC1959-07 (Gl?)",
+          "nearest_known_arcmin": 94.66,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        },
+        {
+          "tile_index": 102019585,
+          "gal_b": -50.41,
+          "cand_ra": 55.66506,
+          "cand_dec": -49.95,
+          "aperture_arcmin": 3.5,
+          "n_on": 33,
+          "n_annulus": 28,
+          "expected_bg": 8.2,
+          "excess_stars": 24.8,
+          "li_ma_sigma": 5.33,
+          "q_counts": [
+            0,
+            0,
+            15,
+            13
+          ],
+          "quad_pass": false,
+          "nearest_known": "[GPH2009] IC1959-07 (Gl?)",
+          "nearest_known_arcmin": 94.66,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102153321,
+      "ra": 267.1494,
+      "dec": 57.5,
+      "gal_b": 30.93,
+      "ckpt_max_sigma": 5.3,
+      "n_stars": 528,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102153321,
+          "gal_b": 30.93,
+          "cand_ra": 267.1494,
+          "cand_dec": 57.5,
+          "aperture_arcmin": 3.5,
+          "n_on": 56,
+          "n_annulus": 72,
+          "expected_bg": 21.0,
+          "excess_stars": 35.0,
+          "li_ma_sigma": 5.3,
+          "q_counts": [
+            0,
+            25,
+            0,
+            47
+          ],
+          "quad_pass": false,
+          "nearest_known": "SDSS J172636.54+593406.0 (G)",
+          "nearest_known_arcmin": 212.13,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102020074,
+      "ra": 70.8778,
+      "dec": -49.5,
+      "gal_b": -40.76,
+      "ckpt_max_sigma": 5.29,
+      "n_stars": 550,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102020074,
+          "gal_b": -40.76,
+          "cand_ra": 70.91629,
+          "cand_dec": -49.55,
+          "aperture_arcmin": 3.5,
+          "n_on": 50,
+          "n_annulus": 60,
+          "expected_bg": 17.5,
+          "excess_stars": 32.5,
+          "li_ma_sigma": 5.29,
+          "q_counts": [
+            7,
+            25,
+            1,
+            27
+          ],
+          "quad_pass": false,
+          "nearest_known": "2dFGRS TGS880Z389 (G)",
+          "nearest_known_arcmin": 101.23,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102010506,
+      "ra": 20.3077,
+      "dec": -61.0,
+      "gal_b": -55.76,
+      "ckpt_max_sigma": 5.28,
+      "n_stars": 324,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102010506,
+          "gal_b": -55.76,
+          "cand_ra": 20.56553,
+          "cand_dec": -60.925,
+          "aperture_arcmin": 3.5,
+          "n_on": 62,
+          "n_annulus": 85,
+          "expected_bg": 24.8,
+          "excess_stars": 37.2,
+          "li_ma_sigma": 5.28,
+          "q_counts": [
+            26,
+            31,
+            28,
+            0
+          ],
+          "quad_pass": false,
+          "nearest_known": "2dFGRS TGS902Z312 (G)",
+          "nearest_known_arcmin": 76.26,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102150880,
+      "ra": 267.955,
+      "dec": 54.5,
+      "gal_b": 30.28,
+      "ckpt_max_sigma": 5.28,
+      "n_stars": 240,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102150880,
+          "gal_b": 30.28,
+          "cand_ra": 267.78279,
+          "cand_dec": 54.4,
+          "aperture_arcmin": 3.5,
+          "n_on": 68,
+          "n_annulus": 98,
+          "expected_bg": 28.6,
+          "excess_stars": 39.4,
+          "li_ma_sigma": 5.28,
+          "q_counts": [
+            0,
+            23,
+            13,
+            62
+          ],
+          "quad_pass": false,
+          "nearest_known": "SDSS J172636.54+593406.0 (G)",
+          "nearest_known_arcmin": 368.9,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102023965,
+      "ra": 49.4975,
+      "dec": -45.5,
+      "gal_b": -55.67,
+      "ckpt_max_sigma": 5.28,
+      "n_stars": 300,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102023965,
+          "gal_b": -55.67,
+          "cand_ra": 49.64017,
+          "cand_dec": -45.55,
+          "aperture_arcmin": 3.5,
+          "n_on": 39,
+          "n_annulus": 39,
+          "expected_bg": 11.4,
+          "excess_stars": 27.6,
+          "li_ma_sigma": 5.28,
+          "q_counts": [
+            24,
+            15,
+            0,
+            0
+          ],
+          "quad_pass": false,
+          "nearest_known": "2dFGRS TGS889Z299 (G)",
+          "nearest_known_arcmin": 293.56,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102011930,
+      "ra": 351.4303,
+      "dec": -59.5,
+      "gal_b": -54.43,
+      "ckpt_max_sigma": 5.26,
+      "n_stars": 400,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102011930,
+          "gal_b": -54.43,
+          "cand_ra": 351.72584,
+          "cand_dec": -59.475,
+          "aperture_arcmin": 3.5,
+          "n_on": 75,
+          "n_annulus": 114,
+          "expected_bg": 33.2,
+          "excess_stars": 41.8,
+          "li_ma_sigma": 5.26,
+          "q_counts": [
+            37,
+            36,
+            41,
+            0
+          ],
+          "quad_pass": false,
+          "nearest_known": "NAME TUC SUPERCL (Cl*)",
+          "nearest_known_arcmin": 161.08,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102012793,
+      "ra": 88.4051,
+      "dec": -58.0,
+      "gal_b": -30.29,
+      "ckpt_max_sigma": 5.25,
+      "n_stars": 1962,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102012793,
+          "gal_b": -30.29,
+          "cand_ra": 88.54663,
+          "cand_dec": -57.975,
+          "aperture_arcmin": 3.5,
+          "n_on": 128,
+          "n_annulus": 243,
+          "expected_bg": 70.9,
+          "excess_stars": 57.1,
+          "li_ma_sigma": 5.22,
+          "q_counts": [
+            5,
+            101,
+            35,
+            102
+          ],
+          "quad_pass": false,
+          "nearest_known": "[CH87b] C30  9 (G)",
+          "nearest_known_arcmin": 293.56,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102012399,
+      "ra": 78.3138,
+      "dec": -58.5,
+      "gal_b": -35.59,
+      "ckpt_max_sigma": 5.23,
+      "n_stars": 1684,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102012399,
+          "gal_b": -35.59,
+          "cand_ra": 78.40949,
+          "cand_dec": -58.65,
+          "aperture_arcmin": 3.5,
+          "n_on": 123,
+          "n_annulus": 230,
+          "expected_bg": 67.1,
+          "excess_stars": 55.9,
+          "li_ma_sigma": 5.23,
+          "q_counts": [
+            106,
+            43,
+            79,
+            2
+          ],
+          "quad_pass": false,
+          "nearest_known": "[CH87b] C30  9 (G)",
+          "nearest_known_arcmin": 28.2,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102017274,
+      "ra": 23.5519,
+      "dec": -52.5,
+      "gal_b": -63.4,
+      "ckpt_max_sigma": 5.22,
+      "n_stars": 224,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102017274,
+          "gal_b": -63.4,
+          "cand_ra": 23.6751,
+          "cand_dec": -52.625,
+          "aperture_arcmin": 3.5,
+          "n_on": 48,
+          "n_annulus": 57,
+          "expected_bg": 16.6,
+          "excess_stars": 31.4,
+          "li_ma_sigma": 5.22,
+          "q_counts": [
+            17,
+            0,
+            23,
+            17
+          ],
+          "quad_pass": false,
+          "nearest_known": "2dFGRS TGS829Z175 (G)",
+          "nearest_known_arcmin": 273.61,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102012690,
+      "ra": 352.8839,
+      "dec": -58.5,
+      "gal_b": -55.67,
+      "ckpt_max_sigma": 5.22,
+      "n_stars": 1045,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102012690,
+          "gal_b": -55.67,
+          "cand_ra": 352.93175,
+          "cand_dec": -58.35,
+          "aperture_arcmin": 3.5,
+          "n_on": 72,
+          "n_annulus": 108,
+          "expected_bg": 31.5,
+          "excess_stars": 40.5,
+          "li_ma_sigma": 5.22,
+          "q_counts": [
+            26,
+            0,
+            42,
+            40
+          ],
+          "quad_pass": false,
+          "nearest_known": "NAME TUC SUPERCL (Cl*)",
+          "nearest_known_arcmin": 221.02,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102023447,
+      "ra": 40.6615,
+      "dec": -46.0,
+      "gal_b": -61.03,
+      "ckpt_max_sigma": 5.2,
+      "n_stars": 118,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102023447,
+          "gal_b": -61.03,
+          "cand_ra": 40.87743,
+          "cand_dec": -46.05,
+          "aperture_arcmin": 3.5,
+          "n_on": 34,
+          "n_annulus": 31,
+          "expected_bg": 9.0,
+          "excess_stars": 25.0,
+          "li_ma_sigma": 5.2,
+          "q_counts": [
+            19,
+            6,
+            6,
+            0
+          ],
+          "quad_pass": false,
+          "nearest_known": "2dFGRS TGS875Z055 (G)",
+          "nearest_known_arcmin": 90.1,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102158212,
+      "ra": 199.6026,
+      "dec": 64.5,
+      "gal_b": 52.38,
+      "ckpt_max_sigma": 5.2,
+      "n_stars": 134,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102158212,
+          "gal_b": 52.38,
+          "cand_ra": 199.54453,
+          "cand_dec": 64.6,
+          "aperture_arcmin": 2.0,
+          "n_on": 16,
+          "n_annulus": 26,
+          "expected_bg": 2.5,
+          "excess_stars": 13.5,
+          "li_ma_sigma": 5.2,
+          "q_counts": [
+            0,
+            14,
+            0,
+            12
+          ],
+          "quad_pass": false,
+          "nearest_known": "[GPH2009] N4605-11 (Gl?)",
+          "nearest_known_arcmin": 313.8,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102049410,
+      "ra": 69.7882,
+      "dec": -24.0,
+      "gal_b": -38.99,
+      "ckpt_max_sigma": 5.19,
+      "n_stars": 552,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102049410,
+          "gal_b": -38.99,
+          "cand_ra": 69.9524,
+          "cand_dec": -24.05,
+          "aperture_arcmin": 3.5,
+          "n_on": 40,
+          "n_annulus": 42,
+          "expected_bg": 12.2,
+          "excess_stars": 27.8,
+          "li_ma_sigma": 5.19,
+          "q_counts": [
+            5,
+            18,
+            5,
+            14
+          ],
+          "quad_pass": true,
+          "nearest_known": "6dFGS gJ043527.0-235256 (G)",
+          "nearest_known_arcmin": 60.6,
+          "audit_tag": "SUBTHRESHOLD_5_TO_6_SIGMA"
+        }
+      ]
+    },
+    {
+      "tile_index": 102010135,
+      "ra": 359.0598,
+      "dec": -62.0,
+      "gal_b": -53.94,
+      "ckpt_max_sigma": 5.16,
+      "n_stars": 433,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102010135,
+          "gal_b": -53.94,
+          "cand_ra": 358.9533,
+          "cand_dec": -62.15,
+          "aperture_arcmin": 3.5,
+          "n_on": 75,
+          "n_annulus": 116,
+          "expected_bg": 33.8,
+          "excess_stars": 41.2,
+          "li_ma_sigma": 5.16,
+          "q_counts": [
+            0,
+            48,
+            28,
+            40
+          ],
+          "quad_pass": false,
+          "nearest_known": "2dFGRS TGS826Z395 (G)",
+          "nearest_known_arcmin": 127.91,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102164782,
+      "ra": 240.4867,
+      "dec": 78.5,
+      "gal_b": 34.5,
+      "ckpt_max_sigma": 5.16,
+      "n_stars": 398,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102164782,
+          "gal_b": 34.5,
+          "cand_ra": 240.6121,
+          "cand_dec": 78.4,
+          "aperture_arcmin": 3.5,
+          "n_on": 45,
+          "n_annulus": 52,
+          "expected_bg": 15.2,
+          "excess_stars": 29.8,
+          "li_ma_sigma": 5.16,
+          "q_counts": [
+            2,
+            25,
+            0,
+            25
+          ],
+          "quad_pass": false,
+          "nearest_known": "[KK2022] Dw1558+67 (G)",
+          "nearest_known_arcmin": 632.7,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102011635,
+      "ra": 65.0437,
+      "dec": -59.5,
+      "gal_b": -42.05,
+      "ckpt_max_sigma": 5.16,
+      "n_stars": 662,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102011635,
+          "gal_b": -42.05,
+          "cand_ra": 65.28999,
+          "cand_dec": -59.5,
+          "aperture_arcmin": 2.0,
+          "n_on": 34,
+          "n_annulus": 116,
+          "expected_bg": 11.0,
+          "excess_stars": 23.0,
+          "li_ma_sigma": 5.16,
+          "q_counts": [
+            52,
+            31,
+            33,
+            0
+          ],
+          "quad_pass": false,
+          "nearest_known": "LEDA  360188 (G)",
+          "nearest_known_arcmin": 84.34,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        },
+        {
+          "tile_index": 102011635,
+          "gal_b": -42.05,
+          "cand_ra": 65.33924,
+          "cand_dec": -59.5,
+          "aperture_arcmin": 3.5,
+          "n_on": 78,
+          "n_annulus": 125,
+          "expected_bg": 36.5,
+          "excess_stars": 41.5,
+          "li_ma_sigma": 5.07,
+          "q_counts": [
+            54,
+            37,
+            34,
+            0
+          ],
+          "quad_pass": false,
+          "nearest_known": "LEDA  360188 (G)",
+          "nearest_known_arcmin": 83.84,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 101277671,
+      "ra": 56.8776,
+      "dec": -50.0,
+      "gal_b": -49.53,
+      "ckpt_max_sigma": 5.15,
+      "n_stars": 484,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 101277671,
+          "gal_b": -49.53,
+          "cand_ra": 56.95539,
+          "cand_dec": -50.025,
+          "aperture_arcmin": 3.5,
+          "n_on": 50,
+          "n_annulus": 62,
+          "expected_bg": 18.1,
+          "excess_stars": 31.9,
+          "li_ma_sigma": 5.15,
+          "q_counts": [
+            26,
+            20,
+            16,
+            0
+          ],
+          "quad_pass": false,
+          "nearest_known": "2dFGRS TGS817Z220 (G)",
+          "nearest_known_arcmin": 56.7,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102150874,
+      "ra": 262.8511,
+      "dec": 54.5,
+      "gal_b": 33.23,
+      "ckpt_max_sigma": 5.14,
+      "n_stars": 739,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102150874,
+          "gal_b": 33.23,
+          "cand_ra": 262.72195,
+          "cand_dec": 54.55,
+          "aperture_arcmin": 2.0,
+          "n_on": 33,
+          "n_annulus": 111,
+          "expected_bg": 10.6,
+          "excess_stars": 22.4,
+          "li_ma_sigma": 5.14,
+          "q_counts": [
+            47,
+            44,
+            20,
+            0
+          ],
+          "quad_pass": false,
+          "nearest_known": "SDSS J172636.54+593406.0 (G)",
+          "nearest_known_arcmin": 303.11,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102016443,
+      "ra": 58.9882,
+      "dec": -53.5,
+      "gal_b": -47.17,
+      "ckpt_max_sigma": 5.12,
+      "n_stars": 315,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102016443,
+          "gal_b": -47.17,
+          "cand_ra": 59.24038,
+          "cand_dec": -53.5,
+          "aperture_arcmin": 3.5,
+          "n_on": 56,
+          "n_annulus": 75,
+          "expected_bg": 21.9,
+          "excess_stars": 34.1,
+          "li_ma_sigma": 5.12,
+          "q_counts": [
+            27,
+            22,
+            26,
+            0
+          ],
+          "quad_pass": false,
+          "nearest_known": "2dFGRS TGS877Z651 (G)",
+          "nearest_known_arcmin": 122.86,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102009512,
+      "ra": 62.8366,
+      "dec": -62.5,
+      "gal_b": -41.97,
+      "ckpt_max_sigma": 5.1,
+      "n_stars": 2087,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102009512,
+          "gal_b": -41.97,
+          "cand_ra": 63.05317,
+          "cand_dec": -62.425,
+          "aperture_arcmin": 3.5,
+          "n_on": 121,
+          "n_annulus": 229,
+          "expected_bg": 66.8,
+          "excess_stars": 54.2,
+          "li_ma_sigma": 5.1,
+          "q_counts": [
+            64,
+            90,
+            0,
+            75
+          ],
+          "quad_pass": false,
+          "nearest_known": "[DJC2017] J042408.20-620806.8 (G)",
+          "nearest_known_arcmin": 84.99,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102008829,
+      "ra": 39.6484,
+      "dec": -63.5,
+      "gal_b": -49.69,
+      "ckpt_max_sigma": 5.09,
+      "n_stars": 414,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102008829,
+          "gal_b": -49.69,
+          "cand_ra": 39.53634,
+          "cand_dec": -63.35,
+          "aperture_arcmin": 3.5,
+          "n_on": 51,
+          "n_annulus": 65,
+          "expected_bg": 19.0,
+          "excess_stars": 32.0,
+          "li_ma_sigma": 5.09,
+          "q_counts": [
+            36,
+            3,
+            26,
+            0
+          ],
+          "quad_pass": false,
+          "nearest_known": "2dFGRS TGS913Z320 (G)",
+          "nearest_known_arcmin": 102.75,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102020527,
+      "ra": 55.0844,
+      "dec": -49.0,
+      "gal_b": -50.94,
+      "ckpt_max_sigma": 5.09,
+      "n_stars": 229,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102020527,
+          "gal_b": -50.94,
+          "cand_ra": 55.27493,
+          "cand_dec": -48.95,
+          "aperture_arcmin": 3.5,
+          "n_on": 44,
+          "n_annulus": 51,
+          "expected_bg": 14.9,
+          "excess_stars": 29.1,
+          "li_ma_sigma": 5.09,
+          "q_counts": [
+            21,
+            12,
+            18,
+            0
+          ],
+          "quad_pass": false,
+          "nearest_known": "[GPH2009] IC1959-07 (Gl?)",
+          "nearest_known_arcmin": 116.7,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102153696,
+      "ra": 254.0482,
+      "dec": 58.0,
+      "gal_b": 37.88,
+      "ckpt_max_sigma": 5.09,
+      "n_stars": 905,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102153696,
+          "gal_b": 37.88,
+          "cand_ra": 254.14255,
+          "cand_dec": 58.15,
+          "aperture_arcmin": 2.0,
+          "n_on": 29,
+          "n_annulus": 90,
+          "expected_bg": 8.6,
+          "excess_stars": 20.4,
+          "li_ma_sigma": 5.09,
+          "q_counts": [
+            23,
+            14,
+            34,
+            19
+          ],
+          "quad_pass": true,
+          "nearest_known": "SDSS J172636.54+593406.0 (G)",
+          "nearest_known_arcmin": 247.9,
+          "audit_tag": "COMPACT_15_TO_29_NON"
+        }
+      ]
+    },
+    {
+      "tile_index": 102014302,
+      "ra": 20.3034,
+      "dec": -56.0,
+      "gal_b": -60.63,
+      "ckpt_max_sigma": 5.08,
+      "n_stars": 638,
+      "status": "ok",
+      "peaks": []
+    },
+    {
+      "tile_index": 102150875,
+      "ra": 263.7018,
+      "dec": 54.5,
+      "gal_b": 32.74,
+      "ckpt_max_sigma": 5.07,
+      "n_stars": 1313,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102150875,
+          "gal_b": 32.74,
+          "cand_ra": 263.57265,
+          "cand_dec": 54.375,
+          "aperture_arcmin": 3.5,
+          "n_on": 85,
+          "n_annulus": 139,
+          "expected_bg": 40.5,
+          "excess_stars": 44.5,
+          "li_ma_sigma": 5.17,
+          "q_counts": [
+            59,
+            44,
+            33,
+            3
+          ],
+          "quad_pass": false,
+          "nearest_known": "SDSS J172636.54+593406.0 (G)",
+          "nearest_known_arcmin": 317.83,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102051416,
+      "ra": 77.6545,
+      "dec": -22.5,
+      "gal_b": -31.65,
+      "ckpt_max_sigma": 5.06,
+      "n_stars": 317,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102051416,
+          "gal_b": -31.65,
+          "cand_ra": 77.73568,
+          "cand_dec": -22.625,
+          "aperture_arcmin": 3.5,
+          "n_on": 56,
+          "n_annulus": 76,
+          "expected_bg": 22.2,
+          "excess_stars": 33.8,
+          "li_ma_sigma": 5.06,
+          "q_counts": [
+            8,
+            8,
+            29,
+            31
+          ],
+          "quad_pass": true,
+          "nearest_known": "2dFGRS TGS892Z282 (G)",
+          "nearest_known_arcmin": 397.77,
+          "audit_tag": "SUBTHRESHOLD_5_TO_6_SIGMA"
+        }
+      ]
+    },
+    {
+      "tile_index": 102161387,
+      "ra": 268.4124,
+      "dec": 70.0,
+      "gal_b": 30.29,
+      "ckpt_max_sigma": 5.04,
+      "n_stars": 645,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102161387,
+          "gal_b": 30.29,
+          "cand_ra": 268.55859,
+          "cand_dec": 69.95,
+          "aperture_arcmin": 3.5,
+          "n_on": 69,
+          "n_annulus": 105,
+          "expected_bg": 30.6,
+          "excess_stars": 38.4,
+          "li_ma_sigma": 5.04,
+          "q_counts": [
+            38,
+            4,
+            40,
+            23
+          ],
+          "quad_pass": false,
+          "nearest_known": "CWNU 1211 (OpC)",
+          "nearest_known_arcmin": 342.36,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102012008,
+      "ra": 66.0289,
+      "dec": -59.0,
+      "gal_b": -41.73,
+      "ckpt_max_sigma": 5.03,
+      "n_stars": 876,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102012008,
+          "gal_b": -41.73,
+          "cand_ra": 65.98036,
+          "cand_dec": -58.95,
+          "aperture_arcmin": 3.5,
+          "n_on": 68,
+          "n_annulus": 103,
+          "expected_bg": 30.0,
+          "excess_stars": 38.0,
+          "li_ma_sigma": 5.03,
+          "q_counts": [
+            0,
+            29,
+            30,
+            44
+          ],
+          "quad_pass": false,
+          "nearest_known": "2dFGRS TGS868Z021 (G)",
+          "nearest_known_arcmin": 98.8,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102035538,
+      "ra": 39.4357,
+      "dec": -35.0,
+      "gal_b": -66.0,
+      "ckpt_max_sigma": 5.03,
+      "n_stars": 7489,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102035538,
+          "gal_b": -66.0,
+          "cand_ra": 39.61882,
+          "cand_dec": -34.95,
+          "aperture_arcmin": 3.5,
+          "n_on": 679,
+          "n_annulus": 1850,
+          "expected_bg": 539.6,
+          "excess_stars": 139.4,
+          "li_ma_sigma": 5.03,
+          "q_counts": [
+            675,
+            601,
+            328,
+            246
+          ],
+          "quad_pass": true,
+          "nearest_known": "2dFGRS TGS519Z310 (G)",
+          "nearest_known_arcmin": 61.77,
+          "audit_tag": "SUBTHRESHOLD_5_TO_6_SIGMA"
+        }
+      ]
+    },
+    {
+      "tile_index": 102163913,
+      "ra": 147.7754,
+      "dec": 75.9924,
+      "gal_b": 36.48,
+      "ckpt_max_sigma": 5.02,
+      "n_stars": 397,
+      "status": "ok",
+      "peaks": []
+    },
+    {
+      "tile_index": 102029839,
+      "ra": 65.4463,
+      "dec": -40.0,
+      "gal_b": -45.02,
+      "ckpt_max_sigma": 5.02,
+      "n_stars": 494,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102029839,
+          "gal_b": -45.02,
+          "cand_ra": 65.60948,
+          "cand_dec": -40.075,
+          "aperture_arcmin": 3.5,
+          "n_on": 49,
+          "n_annulus": 62,
+          "expected_bg": 18.1,
+          "excess_stars": 30.9,
+          "li_ma_sigma": 5.02,
+          "q_counts": [
+            5,
+            27,
+            12,
+            18
+          ],
+          "quad_pass": false,
+          "nearest_known": "2dFGRS TGS894Z449 (G)",
+          "nearest_known_arcmin": 201.31,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102007001,
+      "ra": 65.1527,
+      "dec": -66.5,
+      "gal_b": -39.44,
+      "ckpt_max_sigma": 5.01,
+      "n_stars": 10440,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102007001,
+          "gal_b": -39.44,
+          "cand_ra": 65.27809,
+          "cand_dec": -66.65,
+          "aperture_arcmin": 3.5,
+          "n_on": 556,
+          "n_annulus": 1479,
+          "expected_bg": 431.4,
+          "excess_stars": 124.6,
+          "li_ma_sigma": 5.0,
+          "q_counts": [
+            425,
+            426,
+            339,
+            289
+          ],
+          "quad_pass": true,
+          "nearest_known": "KMHK   42 (Cl*)",
+          "nearest_known_arcmin": 151.78,
+          "audit_tag": "SUBTHRESHOLD_5_TO_6_SIGMA"
+        }
+      ]
+    },
+    {
+      "tile_index": 102015111,
+      "ra": 9.4713,
+      "dec": -55.0,
+      "gal_b": -62.02,
+      "ckpt_max_sigma": 5.01,
+      "n_stars": 178,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102015111,
+          "gal_b": -62.02,
+          "cand_ra": 9.51489,
+          "cand_dec": -54.85,
+          "aperture_arcmin": 3.5,
+          "n_on": 45,
+          "n_annulus": 54,
+          "expected_bg": 15.8,
+          "excess_stars": 29.2,
+          "li_ma_sigma": 5.01,
+          "q_counts": [
+            24,
+            28,
+            0,
+            2
+          ],
+          "quad_pass": false,
+          "nearest_known": "2dFGRS TGS805Z136 (G)",
+          "nearest_known_arcmin": 284.79,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 101279537,
+      "ra": 55.9164,
+      "dec": -49.5,
+      "gal_b": -50.27,
+      "ckpt_max_sigma": 5.0,
+      "n_stars": 349,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 101279537,
+          "gal_b": -50.27,
+          "cand_ra": 55.9164,
+          "cand_dec": -49.35,
+          "aperture_arcmin": 2.0,
+          "n_on": 26,
+          "n_annulus": 76,
+          "expected_bg": 7.2,
+          "excess_stars": 18.8,
+          "li_ma_sigma": 5.0,
+          "q_counts": [
+            32,
+            17,
+            27,
+            0
+          ],
+          "quad_pass": false,
+          "nearest_known": "2dFGRS TGS817Z220 (G)",
+          "nearest_known_arcmin": 109.4,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102016895,
+      "ra": 73.0992,
+      "dec": -53.0,
+      "gal_b": -39.05,
+      "ckpt_max_sigma": 5.0,
+      "n_stars": 426,
+      "status": "ok",
+      "peaks": []
+    },
+    {
+      "tile_index": 102051418,
+      "ra": 78.733,
+      "dec": -22.4999,
+      "gal_b": -30.7,
+      "ckpt_max_sigma": 5.0,
+      "n_stars": 647,
+      "status": "ok",
+      "peaks": [
+        {
+          "tile_index": 102051418,
+          "gal_b": -30.7,
+          "cand_ra": 78.84124,
+          "cand_dec": -22.4749,
+          "aperture_arcmin": 2.0,
+          "n_on": 26,
+          "n_annulus": 76,
+          "expected_bg": 7.2,
+          "excess_stars": 18.8,
+          "li_ma_sigma": 5.0,
+          "q_counts": [
+            4,
+            1,
+            37,
+            34
+          ],
+          "quad_pass": false,
+          "nearest_known": "2dFGRS TGS892Z282 (G)",
+          "nearest_known_arcmin": 385.05,
+          "audit_tag": "FAIL_4QUAD_EDGE_GUARD"
+        }
+      ]
+    },
+    {
+      "tile_index": 102028194,
+      "ra": 66.2506,
+      "dec": -41.5,
+      "gal_b": -44.4,
+      "ckpt_max_sigma": 5.0,
+      "n_stars": 552,
+      "status": "ok",
+      "peaks": []
+    }
+  ]
+}

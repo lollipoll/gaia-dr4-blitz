@@ -1,0 +1,212 @@
+{
+  "utc": "2026-11-29T07:07:35.767549+00:00",
+  "non_benchmark_9_stars": [
+    {
+      "source_id": 2237987199365376,
+      "n_transits": 80,
+      "single_red_chi2": 1.079,
+      "acc_red_chi2": 1.08,
+      "kep_red_chi2": 1.07,
+      "delta_chi2": 13.84,
+      "delta_chi2_vs_acc": 12.3,
+      "period_day": 72.3,
+      "m2_mjup": 2413509.33,
+      "m2_mjup_err": 18513092.887,
+      "passes_dchi2_and_acc_gate": false
+    },
+    {
+      "source_id": 2309425390592896,
+      "n_transits": 68,
+      "single_red_chi2": 0.995,
+      "acc_red_chi2": 0.998,
+      "kep_red_chi2": 0.99,
+      "delta_chi2": 9.71,
+      "delta_chi2_vs_acc": 9.58,
+      "period_day": 155.0,
+      "m2_mjup": 243.6,
+      "m2_mjup_err": 1820.393,
+      "passes_dchi2_and_acc_gate": false
+    },
+    {
+      "source_id": 10973744521070720,
+      "n_transits": 59,
+      "single_red_chi2": 1.076,
+      "acc_red_chi2": 1.08,
+      "kep_red_chi2": 1.049,
+      "delta_chi2": 21.35,
+      "delta_chi2_vs_acc": 21.17,
+      "period_day": 437.0,
+      "m2_mjup": 500021.5,
+      "m2_mjup_err": 18682126.423,
+      "passes_dchi2_and_acc_gate": false
+    },
+    {
+      "source_id": 20694084440761600,
+      "n_transits": 65,
+      "single_red_chi2": 1.032,
+      "acc_red_chi2": 1.036,
+      "kep_red_chi2": 1.017,
+      "delta_chi2": 15.9,
+      "delta_chi2_vs_acc": 15.78,
+      "period_day": 425.1,
+      "m2_mjup": 10.13,
+      "m2_mjup_err": 6.003,
+      "passes_dchi2_and_acc_gate": false
+    },
+    {
+      "source_id": 60730287810150016,
+      "n_transits": 70,
+      "single_red_chi2": 1.006,
+      "acc_red_chi2": 1.002,
+      "kep_red_chi2": 0.989,
+      "delta_chi2": 16.85,
+      "delta_chi2_vs_acc": 12.72,
+      "period_day": 62.6,
+      "m2_mjup": 43658041.73,
+      "m2_mjup_err": 693608331.662,
+      "passes_dchi2_and_acc_gate": false
+    },
+    {
+      "source_id": 435469040545191680,
+      "n_transits": 74,
+      "single_red_chi2": 1.079,
+      "acc_red_chi2": 1.08,
+      "kep_red_chi2": 1.069,
+      "delta_chi2": 14.01,
+      "delta_chi2_vs_acc": 11.89,
+      "period_day": 67.9,
+      "m2_mjup": 389.8,
+      "m2_mjup_err": 3088.717,
+      "passes_dchi2_and_acc_gate": false
+    },
+    {
+      "source_id": 1663617687609809280,
+      "n_transits": 89,
+      "single_red_chi2": 1.082,
+      "acc_red_chi2": 1.082,
+      "kep_red_chi2": 1.069,
+      "delta_chi2": 17.58,
+      "delta_chi2_vs_acc": 15.84,
+      "period_day": 171.0,
+      "m2_mjup": 15.36,
+      "m2_mjup_err": 22.557,
+      "passes_dchi2_and_acc_gate": false
+    },
+    {
+      "source_id": 3926186255616949504,
+      "n_transits": 54,
+      "single_red_chi2": 1.039,
+      "acc_red_chi2": 1.041,
+      "kep_red_chi2": 1.028,
+      "delta_chi2": 12.42,
+      "delta_chi2_vs_acc": 11.06,
+      "period_day": 420.2,
+      "m2_mjup": 9040.09,
+      "m2_mjup_err": 133148.505,
+      "passes_dchi2_and_acc_gate": false
+    },
+    {
+      "source_id": 4181040337841125632,
+      "n_transits": 72,
+      "single_red_chi2": 0.951,
+      "acc_red_chi2": 0.944,
+      "kep_red_chi2": 0.944,
+      "delta_chi2": 10.91,
+      "delta_chi2_vs_acc": 4.81,
+      "period_day": 412.7,
+      "m2_mjup": 113.51,
+      "m2_mjup_err": 230.058,
+      "passes_dchi2_and_acc_gate": false
+    }
+  ],
+  "injections_and_adversarial": {
+    "null_0mj_20pc": {
+      "injected_mass_mj": 0.0,
+      "injected_period_d": null,
+      "recovered_period_d": 412.67,
+      "period_err_d": 21.295,
+      "recovered_mass_mj": 2.19,
+      "mass_err_mj": 3.472,
+      "delta_chi2": 10.9,
+      "delta_chi2_vs_acc": 4.8,
+      "clears_signal_gate": false
+    },
+    "planet_1mj_2au_20pc": {
+      "injected_mass_mj": 1.0,
+      "injected_period_d": 1032.59,
+      "recovered_period_d": 1046.62,
+      "period_err_d": 27.838,
+      "recovered_mass_mj": 1.04,
+      "mass_err_mj": 0.096,
+      "delta_chi2": 168.8,
+      "delta_chi2_vs_acc": 136.1,
+      "clears_signal_gate": true
+    },
+    "planet_3mj_2au_20pc": {
+      "injected_mass_mj": 3.0,
+      "injected_period_d": 1031.61,
+      "recovered_period_d": 1034.43,
+      "period_err_d": 8.917,
+      "recovered_mass_mj": 3.03,
+      "mass_err_mj": 0.122,
+      "delta_chi2": 1512.1,
+      "delta_chi2_vs_acc": 1331.4,
+      "clears_signal_gate": true
+    },
+    "planet_5mj_2p5au_50pc": {
+      "injected_mass_mj": 5.0,
+      "injected_period_d": 1440.34,
+      "recovered_period_d": 1464.8,
+      "period_err_d": 36.742,
+      "recovered_mass_mj": 4.96,
+      "mass_err_mj": 0.225,
+      "delta_chi2": 926.8,
+      "delta_chi2_vs_acc": 539.6,
+      "clears_signal_gate": true
+    },
+    "adversarial_pure_quadratic_drift": {
+      "delta_chi2_vs_single": 1406.8,
+      "delta_chi2_vs_acc": 0.9,
+      "blocked_by_acc_gate": true
+    },
+    "adversarial_equal_mass_twin_sed": {
+      "cmd_overluminosity_mag": 0.76,
+      "verdict": "SUBTELLAR_WARNING_CMD_OVERLUMINOUS_TWIN_RISK",
+      "flagged_twin_risk": true
+    }
+  },
+  "gaia4_4inst_joint_rehearsal": {
+    "status": "PASS",
+    "published_m2_mjup": "10.70 +/- 0.32",
+    "recovered_m2_mjup": "10.76 +/- 0.27",
+    "z_vs_published": 0.153,
+    "period_day": "575.70 +/- 0.78",
+    "ecc": "0.325 +/- 0.009",
+    "inc_deg": "120.22 +/- 1.51",
+    "instrument_gammas_kms": {
+      "FIES": 0.08411,
+      "NEID": -0.01861,
+      "harpsn": 0.22718,
+      "hpf": -0.03996
+    },
+    "instrument_jitter_ms": {
+      "FIES": 0.0,
+      "NEID": 15.39,
+      "harpsn": 9.08,
+      "hpf": 14.76
+    },
+    "bic_no_trend": -3184.08,
+    "bic_with_trend": -3183.16,
+    "trend_preferred": false
+  },
+  "packager_and_offline_replay": {
+    "status": "PASS",
+    "two_companions_same_star_nicknames": [
+      "Big Wilma",
+      "Wilma's Playground"
+    ],
+    "resolved_next_letter": "Gaia-4 c",
+    "zip_entries": 9,
+    "offline_replay_stdout": "Cold-start offline replay PASSED for 1/1 companion(s)."
+  }
+}

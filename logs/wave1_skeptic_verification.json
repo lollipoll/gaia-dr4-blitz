@@ -1,0 +1,205 @@
+{
+  "audits": [
+    {
+      "name": "Gaia BH3",
+      "source_id": 4318465066420528000,
+      "ra_deg": 294.8278492445009,
+      "dec_deg": 14.930918387643473,
+      "day1_blocklisted": false,
+      "simbad": {
+        "status": "error",
+        "error": "HTTP Error 400: 400"
+      },
+      "exoplanet_archive": {
+        "status": "ok",
+        "n_planets": 0,
+        "planets": []
+      },
+      "sed_companion_test": {
+        "dist_pc": 602.48,
+        "M_G_observed": 2.331,
+        "M_G_if_M2_single_MS": -5.953,
+        "M_G_if_M2_equal_binary_triple": -5.444,
+        "predicted_flux_ratio_single_vs_obs": 2059.5547,
+        "predicted_flux_ratio_triple_vs_obs": 1288.6065,
+        "verdict": "LUMINOUS_SINGLE_AND_TRIPLE_STRONGLY_DISFAVORED"
+      },
+      "crowding_blends": {
+        "gaia": {
+          "mirror": "ari_heidelberg",
+          "n_total_within_6as": 4,
+          "n_neighbors_0p3_to_6as": 3,
+          "closest_neighbor_arcsec": 3.200174042099996,
+          "target_ipd_frac_multi_peak": 0.0
+        },
+        "panstarrs_dr2": {
+          "n_sources_within_6as": 14
+        }
+      },
+      "scan_geometry": {
+        "n_ccd_obs": 558,
+        "n_unique_transits": 63,
+        "baseline_yr": 5.095,
+        "axial_scan_rayleigh_R2": 0.1301,
+        "scan_geometry_flag": "GOOD_2D_COVERAGE",
+        "frac_blended_obs": 0.0,
+        "frac_multipeak_obs": 0.0
+      },
+      "jackknife_5fold": {
+        "n_folds": 5,
+        "m2_msun_min": 34.79408867954405,
+        "m2_msun_max": 35.46318471440811,
+        "period_day_min": 4250.913176056926,
+        "period_day_max": 4531.08426214575,
+        "a0_mas_min": 27.402411627709093,
+        "a0_mas_max": 28.923571612494857
+      }
+    },
+    {
+      "name": "Gaia-4b",
+      "source_id": 1457486023639239296,
+      "ra_deg": 209.5063268875399,
+      "dec_deg": 31.695499700479004,
+      "day1_blocklisted": false,
+      "simbad": {
+        "status": "error",
+        "error": "HTTP Error 400: 400"
+      },
+      "exoplanet_archive": {
+        "status": "ok",
+        "n_planets": 1,
+        "planets": [
+          {
+            "pl_name": "Gaia-4 b",
+            "hostname": "Gaia-4",
+            "discoverymethod": "Astrometry",
+            "pl_orbper": 588.58,
+            "pl_bmassj": 11.41,
+            "sy_dist": 73.4829
+          }
+        ]
+      },
+      "sed_companion_test": {
+        "dist_pc": 73.4,
+        "M_G_observed": 7.58,
+        "M_G_if_M2_single_MS": 18.0,
+        "M_G_if_M2_equal_binary_triple": 17.247,
+        "predicted_flux_ratio_single_vs_obs": 0.0001,
+        "predicted_flux_ratio_triple_vs_obs": 0.0001,
+        "verdict": "SUBTELLAR_REGIME_DARK_EXPECTED"
+      },
+      "crowding_blends": {
+        "gaia": {
+          "mirror": "ari_heidelberg",
+          "n_total_within_6as": 1,
+          "n_neighbors_0p3_to_6as": 0,
+          "closest_neighbor_arcsec": null,
+          "target_ipd_frac_multi_peak": 0.0
+        },
+        "panstarrs_dr2": {
+          "n_sources_within_6as": 15
+        }
+      },
+      "scan_geometry": {
+        "n_ccd_obs": 824,
+        "n_unique_transits": 93,
+        "baseline_yr": 4.941,
+        "axial_scan_rayleigh_R2": 0.1882,
+        "scan_geometry_flag": "GOOD_2D_COVERAGE",
+        "frac_blended_obs": 0.0,
+        "frac_multipeak_obs": 0.0
+      },
+      "jackknife_5fold": {
+        "n_folds": 5,
+        "m2_msun_min": 0.010335825188398142,
+        "m2_msun_max": 0.010887209029393517,
+        "period_day_min": 572.2559515489494,
+        "period_day_max": 583.149652569099,
+        "a0_mas_min": 0.2525687748168432,
+        "a0_mas_max": 0.26644744414171756
+      }
+    },
+    {
+      "name": "HD 114762",
+      "source_id": 3937211745905473024,
+      "ra_deg": 198.0792922757309,
+      "dec_deg": 17.517123799636206,
+      "day1_blocklisted": false,
+      "simbad": {
+        "status": "error",
+        "error": "HTTP Error 400: 400"
+      },
+      "exoplanet_archive": {
+        "status": "ok",
+        "n_planets": 0,
+        "planets": []
+      },
+      "sed_companion_test": {
+        "dist_pc": 39.51,
+        "M_G_observed": 4.168,
+        "M_G_if_M2_single_MS": 11.217,
+        "M_G_if_M2_equal_binary_triple": 12.447,
+        "predicted_flux_ratio_single_vs_obs": 0.0015,
+        "predicted_flux_ratio_triple_vs_obs": 0.0005,
+        "verdict": "LUMINOUS_MS_COMPANION_POSSIBLE"
+      },
+      "crowding_blends": {
+        "gaia": {
+          "mirror": "ari_heidelberg",
+          "n_total_within_6as": 1,
+          "n_neighbors_0p3_to_6as": 1,
+          "closest_neighbor_arcsec": 0.8742904305909441,
+          "target_ipd_frac_multi_peak": 0.0
+        },
+        "panstarrs_dr2": {
+          "n_sources_within_6as": 15
+        }
+      },
+      "scan_geometry": {
+        "n_ccd_obs": 558,
+        "n_unique_transits": 63,
+        "baseline_yr": 4.922,
+        "axial_scan_rayleigh_R2": 0.3342,
+        "scan_geometry_flag": "GOOD_2D_COVERAGE",
+        "frac_blended_obs": 0.0,
+        "frac_multipeak_obs": 0.0
+      },
+      "jackknife_5fold": {
+        "n_folds": 5,
+        "m2_msun_min": 0.2010028399018261,
+        "m2_msun_max": 0.20927393005336078,
+        "period_day_min": 83.71068412489478,
+        "period_day_max": 83.895755129647,
+        "a0_mas_min": 1.8685018861900071,
+        "a0_mas_max": 1.9341364410094108
+      }
+    }
+  ],
+  "joint_rv_test": {
+    "chi2_total": 1695.3421081662732,
+    "chi2_al": 1669.2048057034624,
+    "chi2_rv": 26.137302462810858,
+    "period_day": 4094.3734699082556,
+    "period_yr": 11.20978362740111,
+    "ecc": 0.7228237886097444,
+    "tp_day": 241.62033313536276,
+    "a0_mas": 26.616418564917698,
+    "inc_deg": 110.66824241841896,
+    "omega_deg": 258.044014083808,
+    "Omega_deg": 316.26605374441283,
+    "gamma_kms": -357.1742961864763,
+    "plx_mas": 1.662671505330283,
+    "pmra_mas_yr": -28.425624828161013,
+    "pmdec_mas_yr": -155.05808096764565,
+    "rms_al_mas": 0.1464845930966407,
+    "rms_rv_kms": 0.5422588429031122,
+    "dark_mass": {
+      "a_au": 16.008224402468755,
+      "mass_function_msun": 32.64637996751892,
+      "m2_msun": 34.117057756074736,
+      "m2_mjup": 35739.85266677131
+    },
+    "dof_total": 553,
+    "red_chi2_total": 3.065718097949861
+  }
+}

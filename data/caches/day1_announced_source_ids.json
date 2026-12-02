@@ -1,0 +1,311 @@
+{
+  "utc": "2026-11-27T15:44:49.910996+00:00",
+  "elapsed_s": 1.12,
+  "n_papers": 99,
+  "n_unique_source_ids": 1,
+  "source_ids": [
+    1010268155897156864
+  ],
+  "papers": [
+    {
+      "arxiv_id": "http://arxiv.org/abs/2611.34753v1",
+      "published": "2026-11-25T17:26:24Z",
+      "title": "periapsis: A Comprehensive Orbital Fitting Package",
+      "extracted_source_ids": []
+    },
+    {
+      "arxiv_id": "http://arxiv.org/abs/2611.33660v1",
+      "published": "2026-11-25T02:25:35Z",
+      "title": "Towards three-dimensional dark matter mapping in the extended solar neighbourhood with Gaia Data Release 3 and deep learning",
+      "extracted_source_ids": []
+    },
+    {
+      "arxiv_id": "http://arxiv.org/abs/2611.31419v1",
+      "published": "2026-11-23T19:09:39Z",
+      "title": "A New Population of Jovian Exoplanets Suitable For Direct Imaging with the Habitable Worlds Observatory, the Roman Coronagraph, and ELTs Identified from HARPS Radial-Velocity Data and Hipparcos-Gaia Astrometry",
+      "extracted_source_ids": []
+    },
+    {
+      "arxiv_id": "http://arxiv.org/abs/2611.31357v1",
+      "published": "2026-11-23T18:55:16Z",
+      "title": "orbitize! v4: Joint Orbit Fitting with Gaia DR4 Astrometry and Flexible Analytic Linear Marginalization",
+      "extracted_source_ids": []
+    },
+    {
+      "arxiv_id": "http://arxiv.org/abs/2611.31057v1",
+      "published": "2026-11-23T17:19:01Z",
+      "title": "Dawn of the Gaia Era: Revisiting Cold Jupiters Orbiting M Dwarfs with Astrometry+Doppler Data Joint Analysis",
+      "extracted_source_ids": []
+    },
+    {
+      "arxiv_id": "http://arxiv.org/abs/2611.29702v1",
+      "published": "2026-11-22T19:05:49Z",
+      "title": "Unresolved binaries from Gaia XP to SPHEREx",
+      "extracted_source_ids": []
+    },
+    {
+      "arxiv_id": "http://arxiv.org/abs/2611.29181v1",
+      "published": "2026-11-22T03:20:01Z",
+      "title": "Identifying Distant and Highly Reddened Star Clusters: 486 Open Clusters and Candidates in the Dusty Galactic Disk",
+      "extracted_source_ids": []
+    },
+    {
+      "arxiv_id": "http://arxiv.org/abs/2611.25120v2",
+      "published": "2026-11-18T20:01:03Z",
+      "title": "On the High Eccentricity Orbit of 51 Eri b and Constraints on Interactions with a Second Companion",
+      "extracted_source_ids": []
+    },
+    {
+      "arxiv_id": "http://arxiv.org/abs/2611.25039v1",
+      "published": "2026-11-18T19:00:06Z",
+      "title": "Twisted resonant orbits: Quantifying the deceleration of the Galactic bar",
+      "extracted_source_ids": []
+    },
+    {
+      "arxiv_id": "http://arxiv.org/abs/2611.24561v1",
+      "published": "2026-11-18T14:59:50Z",
+      "title": "Gaia Science Alerts microlensing events with mass estimates verifiable in Gaia Data Release 4",
+      "extracted_source_ids": []
+    },
+    {
+      "arxiv_id": "http://arxiv.org/abs/2611.22454v1",
+      "published": "2026-11-17T09:18:52Z",
+      "title": "Unveiling the mutual inclination distribution in astrometric surveys",
+      "extracted_source_ids": []
+    },
+    {
+      "arxiv_id": "http://arxiv.org/abs/2611.21510v1",
+      "published": "2026-11-16T18:08:14Z",
+      "title": "Gaia as a 0.1 arcsec point-source survey across the sky: dynamical scene reconstruction from one-dimensional scans",
+      "extracted_source_ids": []
+    },
+    {
+      "arxiv_id": "http://arxiv.org/abs/2611.18481v1",
+      "published": "2026-11-13T17:52:47Z",
+      "title": "TOI-1699A: a sub-Neptune and a super-Jovian in an S-type planetary system",
+      "extracted_source_ids": []
+    },
+    {
+      "arxiv_id": "http://arxiv.org/abs/2611.16782v1",
+      "published": "2026-11-12T13:27:03Z",
+      "title": "Combining TTVs, RVs, and astrometry to characterize distant giant companions of transiting hot Jupiters: Application to WASP-4",
+      "extracted_source_ids": []
+    },
+    {
+      "arxiv_id": "http://arxiv.org/abs/2611.15913v1",
+      "published": "2026-11-11T19:14:15Z",
+      "title": "Swept by the Galactic Tide: How Galactic Tides and Stellar Encounters Drive the Evolution of Wide Binaries and Their Giant Planets",
+      "extracted_source_ids": []
+    },
+    {
+      "arxiv_id": "http://arxiv.org/abs/2611.15537v1",
+      "published": "2026-11-11T14:20:57Z",
+      "title": "A Joint Study of Epoch Astrometry and Radial Velocities of Gaia-4b",
+      "extracted_source_ids": []
+    },
+    {
+      "arxiv_id": "http://arxiv.org/abs/2611.14714v1",
+      "published": "2026-11-10T20:21:38Z",
+      "title": "The Closest Super-Eccentric Giant Planet: Dynamical History and Orbital Future of Gaia-3b",
+      "extracted_source_ids": []
+    },
+    {
+      "arxiv_id": "http://arxiv.org/abs/2611.14690v1",
+      "published": "2026-11-10T19:49:54Z",
+      "title": "Astrometric modeling of unresolved variable binary systems",
+      "extracted_source_ids": []
+    },
+    {
+      "arxiv_id": "http://arxiv.org/abs/2611.13770v1",
+      "published": "2026-11-10T09:09:59Z",
+      "title": "ExoPlanetLab: Bayesian orbit fitting of Gaia-DR4 epoch astrometry, radial velocities and relative astrometry",
+      "extracted_source_ids": []
+    },
+    {
+      "arxiv_id": "http://arxiv.org/abs/2611.12841v1",
+      "published": "2026-11-09T18:38:15Z",
+      "title": "Joint Gaia-Hipparcos astrometry, RV, and Imaging posteriors from the G23H Hipparcos sample",
+      "extracted_source_ids": []
+    },
+    {
+      "arxiv_id": "http://arxiv.org/abs/2611.08282v1",
+      "published": "2026-11-05T16:47:38Z",
+      "title": "Mitigating scanning-induced systematics in Hipparcos and implications for Gaia astrometry",
+      "extracted_source_ids": []
+    },
+    {
+      "arxiv_id": "http://arxiv.org/abs/2611.06915v1",
+      "published": "2026-11-04T18:59:05Z",
+      "title": "Preparing for the Gaia DR4 Epochalypse: Simulated Epoch Astrometry for Substellar Companion Orbit-Modeling Benchmarks",
+      "extracted_source_ids": []
+    },
+    {
+      "arxiv_id": "http://arxiv.org/abs/2610.34715v1",
+      "published": "2026-10-26T02:05:27Z",
+      "title": "Gaia DR3 Compact Binary Candidates Constrained by Radial Velocity Measurements",
+      "extracted_source_ids": []
+    },
+    {
+      "arxiv_id": "http://arxiv.org/abs/2610.32537v1",
+      "published": "2026-10-23T12:17:33Z",
+      "title": "The Galactic rotation curve from the ALS III catalogue of OB Stars",
+      "extracted_source_ids": []
+    },
+    {
+      "arxiv_id": "http://arxiv.org/abs/2610.22804v2",
+      "published": "2026-10-16T01:29:53Z",
+      "title": "Gaia in Technicolor. I. A Simple Variability-Encoded Color-Magnitude Diagram",
+      "extracted_source_ids": []
+    },
+    {
+      "arxiv_id": "http://arxiv.org/abs/2610.18601v1",
+      "published": "2026-10-13T15:56:27Z",
+      "title": "Dynamical formation of dormant black holes: Predictions for Gaia DR4",
+      "extracted_source_ids": []
+    },
+    {
+      "arxiv_id": "http://arxiv.org/abs/2610.07152v1",
+      "published": "2026-10-05T18:00:02Z",
+      "title": "Uncovering the Physical Origins of Black Holes in the Milky Way for Astronomical Surveys",
+      "extracted_source_ids": []
+    },
+    {
+      "arxiv_id": "http://arxiv.org/abs/2610.02783v1",
+      "published": "2026-10-02T04:17:23Z",
+      "title": "Joint RV-Astrometric Analysis of two-planet system HD 65216: Prospects for Gaia DR4",
+      "extracted_source_ids": []
+    },
+    {
+      "arxiv_id": "http://arxiv.org/abs/2610.00454v1",
+      "published": "2026-09-30T18:00:00Z",
+      "title": "Gaia neutron stars: demographics, birth rates, and connections to other neutron star populations",
+      "extracted_source_ids": []
+    },
+    {
+      "arxiv_id": "http://arxiv.org/abs/2609.37160v1",
+      "published": "2026-09-29T09:49:38Z",
+      "title": "Astrometric Evidence for Outer Giant Planets in Known Exoplanet Systems",
+      "extracted_source_ids": []
+    },
+    {
+      "arxiv_id": "http://arxiv.org/abs/2609.35999v1",
+      "published": "2026-09-28T18:00:06Z",
+      "title": "Beyond what's observed: hierarchical inference of Gaia astrometric compact-object binaries",
+      "extracted_source_ids": []
+    },
+    {
+      "arxiv_id": "http://arxiv.org/abs/2609.24321v1",
+      "published": "2026-09-21T09:24:07Z",
+      "title": "Companion masses of Gaia DR3 AstroSpectroSB1 binaries: a Bayesian forward-modelling framework",
+      "extracted_source_ids": []
+    },
+    {
+      "arxiv_id": "http://arxiv.org/abs/2609.10705v1",
+      "published": "2026-09-09T18:01:33Z",
+      "title": "Predictions for astrometric microlensing in Gaia",
+      "extracted_source_ids": []
+    },
+    {
+      "arxiv_id": "http://arxiv.org/abs/2609.09734v1",
+      "published": "2026-09-09T05:21:45Z",
+      "title": "Automated Detection of Double-Lined Spectroscopic Binaries in High-Resolution Spectra and a Probabilistic Analysis of Stellar Multiplicity",
+      "extracted_source_ids": []
+    },
+    {
+      "arxiv_id": "http://arxiv.org/abs/2609.09026v2",
+      "published": "2026-09-08T16:56:27Z",
+      "title": "Open Clusters as Laboratories for Cool Star Evolution: Highlights from the Cool Stars 23 Splinter Session",
+      "extracted_source_ids": []
+    },
+    {
+      "arxiv_id": "http://arxiv.org/abs/2609.01377v1",
+      "published": "2026-09-01T15:12:25Z",
+      "title": "Transiting Planetary Systems with Distant Giant Companions Remain Moderately Coplanar",
+      "extracted_source_ids": []
+    },
+    {
+      "arxiv_id": "http://arxiv.org/abs/2608.30641v1",
+      "published": "2026-08-31T11:47:24Z",
+      "title": "Astrometric modeling of unresolved variable binary systems. II. Application to Gaia epoch astrometry of nearby pulsating and convective red giants",
+      "extracted_source_ids": []
+    },
+    {
+      "arxiv_id": "http://arxiv.org/abs/2608.24998v2",
+      "published": "2026-08-25T18:00:03Z",
+      "title": "Black hole astrometric binaries in the Roman Galactic Bulge Time Domain Survey",
+      "extracted_source_ids": []
+    },
+    {
+      "arxiv_id": "http://arxiv.org/abs/2608.24556v1",
+      "published": "2026-08-25T13:42:21Z",
+      "title": "Estimator forensics for the wide-binary gravity test: the eccentricity-triple coupling manufactures a pseudo-signal, and a pre-registered protocol for Gaia DR4",
+      "extracted_source_ids": []
+    },
+    {
+      "arxiv_id": "http://arxiv.org/abs/2608.10077v1",
+      "published": "2026-08-10T18:00:05Z",
+      "title": "Filling the Gap: Calibrating Gyrochronology at 1.3 Gyr with the Benchmark Cluster NGC-752",
+      "extracted_source_ids": []
+    },
+    {
+      "arxiv_id": "http://arxiv.org/abs/2608.06453v2",
+      "published": "2026-08-06T18:00:00Z",
+      "title": "Spectroscopic follow-up of compact object binary candidates from Gaia DR3: White dwarfs, neutron stars, black holes, and the parallax zeropoint",
+      "extracted_source_ids": []
+    },
+    {
+      "arxiv_id": "http://arxiv.org/abs/2608.05297v1",
+      "published": "2026-08-05T18:00:17Z",
+      "title": "Expanding stellar associations as Galactic accelerometers",
+      "extracted_source_ids": []
+    },
+    {
+      "arxiv_id": "http://arxiv.org/abs/2608.02814v1",
+      "published": "2026-08-03T19:09:39Z",
+      "title": "The Bimodal Mass Ratio Distribution of the Hyades",
+      "extracted_source_ids": []
+    },
+    {
+      "arxiv_id": "http://arxiv.org/abs/2607.22814v1",
+      "published": "2026-07-24T18:00:01Z",
+      "title": "Charting the Galactic Underworld I: Comprehensive simulations of the kinematics, rates, and demographics of Milky Way black holes",
+      "extracted_source_ids": []
+    },
+    {
+      "arxiv_id": "http://arxiv.org/abs/2607.20725v1",
+      "published": "2026-07-22T20:53:45Z",
+      "title": "Hierarchical Bayesian inference with compositional score modeling for stellar streams",
+      "extracted_source_ids": []
+    },
+    {
+      "arxiv_id": "http://arxiv.org/abs/2607.20643v1",
+      "published": "2026-07-22T18:13:32Z",
+      "title": "Evidence for a giant companion orbiting Tabby's star",
+      "extracted_source_ids": []
+    },
+    {
+      "arxiv_id": "http://arxiv.org/abs/2607.19584v1",
+      "published": "2026-07-21T21:24:10Z",
+      "title": "Systematic Effects in Gaia CRF Photometry Related to Scanning Geometry and BP/RP excess factor",
+      "extracted_source_ids": []
+    },
+    {
+      "arxiv_id": "http://arxiv.org/abs/2607.16775v1",
+      "published": "2026-07-18T11:21:09Z",
+      "title": "Determination of [Fe/H] in Fundamental mode Classical Cepheids from Gaia DR3 light curve Fourier parameters",
+      "extracted_source_ids": []
+    },
+    {
+      "arxiv_id": "http://arxiv.org/abs/2607.13711v2",
+      "published": "2026-07-15T11:26:18Z",
+      "title": "The different methods to calculate cluster membership probabilities",
+      "extracted_source_ids": []
+    },
+    {
+      "arxiv_id": "http://arxiv.org/abs/2607.13557v1",
+      "published": "2026-07-15T08:01:13Z",
+      "title": "Improving reddening estimates for RR Lyrae stars in the Gaia bands: a machine learning approach to the PAC(Z) relation",
+      "extracted_source_ids": []
+    }
+  ]
+}

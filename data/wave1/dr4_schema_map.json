@@ -1,0 +1,51 @@
+{
+  "tables": {
+    "gaia_source": "gaiadr4.gaia_source",
+    "nss_two_body_orbit": "gaiadr4.nss_two_body_orbit",
+    "nss_acceleration": "gaiadr4.nss_acceleration_astro",
+    "dr3_neighbourhood": "gaiadr4.dr3_neighbourhood",
+    "gaia_exoplanet_candidates": "gaiadr4.gaia_exoplanet_candidates"
+  },
+  "columns": {
+    "gaia_source": {
+      "source_id": "source_id",
+      "ra": "ra",
+      "dec": "dec",
+      "parallax": "parallax",
+      "parallax_error": "parallax_error",
+      "parallax_over_error": "parallax_over_error",
+      "pmra": "pmra",
+      "pmra_error": "pmra_error",
+      "pmdec": "pmdec",
+      "pmdec_error": "pmdec_error",
+      "phot_g_mean_mag": "phot_g_mean_mag",
+      "bp_rp": "bp_rp",
+      "ruwe": "ruwe",
+      "ipd_frac_multi_peak": "ipd_frac_multi_peak",
+      "non_single_star": "non_single_star",
+      "radial_velocity": "radial_velocity",
+      "radial_velocity_error": "radial_velocity_error",
+      "rv_nb_transits": "rv_nb_transits"
+    },
+    "nss_two_body_orbit": {
+      "source_id": "source_id",
+      "period": "period",
+      "eccentricity": "eccentricity",
+      "a_thiele_innes": "a_thiele_innes",
+      "b_thiele_innes": "b_thiele_innes",
+      "f_thiele_innes": "f_thiele_innes",
+      "g_thiele_innes": "g_thiele_innes",
+      "significance": "significance"
+    }
+  },
+  "datalink": {
+    "data_url": "https://gea.esac.esa.int/data-server/data",
+    "links_url": "https://gea.esac.esa.int/data-server/datalink/links",
+    "release": "Gaia DR4",
+    "id_prefix": "Gaia DR4 ",
+    "retrieval_type": "EPOCH_ASTROMETRY",
+    "data_structure": "DATAMODEL_GAIA",
+    "format": "votable",
+    "batch_size": 25
+  }
+}

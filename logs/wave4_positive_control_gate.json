@@ -1,0 +1,110 @@
+{
+  "utc": "2026-11-27T16:51:34.286131+00:00",
+  "base_source_id": 4181040337841125632,
+  "gate_pass": true,
+  "cases": [
+    {
+      "name": "Control 4A: Isolated Rogue Black Hole (~7 M_sun)",
+      "injected": {
+        "t0": 580.4595546712899,
+        "te": 110.0,
+        "u0": 0.4,
+        "theta_e_true": 3.5,
+        "phi_true": 62.0
+      },
+      "recovered": {
+        "u0_sign": 1.0,
+        "t0_day": 580.4595546712899,
+        "t_e_day": 110.0,
+        "u0": 0.4,
+        "theta_e_mas": 3.4585,
+        "theta_e_err_mas": 0.0409,
+        "theta_e_snr": 84.56,
+        "phi_rel_deg": 61.31,
+        "chi2": 598.08,
+        "dof": 630,
+        "red_chi2": 0.949,
+        "rms_mas": 0.1113,
+        "delta_chi2_vs_single": 7946.9,
+        "plx_mas": 1.0029,
+        "single_star_chi2": 8544.98,
+        "single_star_rms_mas": 0.3701
+      },
+      "mass_estimate": {
+        "theta_e_mas": 3.4585,
+        "fiducial_dl_kpc": 2.0,
+        "fiducial_ds_kpc": 8.0,
+        "mass_fiducial_msun": 3.917
+      }
+    },
+    {
+      "name": "Control 4B: Isolated Lone Neutron Star (~1.5 M_sun)",
+      "injected": {
+        "t0": 360.4595546712899,
+        "te": 55.0,
+        "u0": 0.3,
+        "theta_e_true": 1.2,
+        "phi_true": 145.0
+      },
+      "recovered": {
+        "u0_sign": 1.0,
+        "t0_day": 360.4595546712899,
+        "t_e_day": 55.0,
+        "u0": 0.3,
+        "theta_e_mas": 1.2058,
+        "theta_e_err_mas": 0.0384,
+        "theta_e_snr": 31.43,
+        "phi_rel_deg": 145.67,
+        "chi2": 600.69,
+        "dof": 630,
+        "red_chi2": 0.953,
+        "rms_mas": 0.1113,
+        "delta_chi2_vs_single": 1050.96,
+        "plx_mas": 1.0008,
+        "single_star_chi2": 1651.65,
+        "single_star_rms_mas": 0.1711
+      },
+      "mass_estimate": {
+        "theta_e_mas": 1.2058,
+        "fiducial_dl_kpc": 2.0,
+        "fiducial_ds_kpc": 8.0,
+        "mass_fiducial_msun": 0.476
+      }
+    },
+    {
+      "name": "Control 4C: Null Control (No Lens, theta_E = 0)",
+      "injected": {
+        "t0": 580.4595546712899,
+        "te": 110.0,
+        "u0": 0.4,
+        "theta_e_true": 0.0,
+        "phi_true": 0.0
+      },
+      "recovered": {
+        "u0_sign": 1.0,
+        "t0_day": 580.4595546712899,
+        "t_e_day": 110.0,
+        "u0": 0.4,
+        "theta_e_mas": 0.0589,
+        "theta_e_err_mas": 0.0391,
+        "theta_e_snr": 1.51,
+        "phi_rel_deg": 286.95,
+        "chi2": 598.08,
+        "dof": 630,
+        "red_chi2": 0.949,
+        "rms_mas": 0.1113,
+        "delta_chi2_vs_single": 2.76,
+        "plx_mas": 1.0029,
+        "single_star_chi2": 600.84,
+        "single_star_rms_mas": 0.1114
+      },
+      "mass_estimate": {
+        "theta_e_mas": 0.0589,
+        "fiducial_dl_kpc": 2.0,
+        "fiducial_ds_kpc": 8.0,
+        "mass_fiducial_msun": 0.001
+      }
+    }
+  ],
+  "figure": "/home/seth/Astronomy/gaia-dr4-blitz/figures/wave4_positive_controls.png"
+}

@@ -1,0 +1,1211 @@
+[
+  {
+    "utc": "2026-11-27T18:43:28.660365+00:00",
+    "label": "W2C_003",
+    "ra": 56.09489,
+    "dec": -43.525,
+    "r_on_arcmin": 2.0,
+    "n_on_star": 199,
+    "n_off_star": 224,
+    "excess_stars": 187.6,
+    "star_li_ma_sigma": 25.36,
+    "star_li_ma_sigma_r20": 25.36,
+    "star_li_ma_sigma_r35": 24.24,
+    "n_on_gal": 319,
+    "n_off_gal": 6487,
+    "galaxy_li_ma_sigma": -0.57,
+    "galaxy_li_ma_sigma_r20": -0.57,
+    "galaxy_li_ma_sigma_r35": 1.33,
+    "galaxy_cluster_veto_pass": true,
+    "galaxy_cluster_veto_pass_any_ap": true,
+    "gaia_core_halo_stars": 39,
+    "simbad_cluster_or_galaxy_hits_8arcmin": [
+      {
+        "main_id": "NAME Eridanus II Cluster",
+        "otype": "Cl*",
+        "ra": 56.0925,
+        "dec": -43.53311111111111,
+        "sep_arcmin": 0.497648387005547
+      },
+      {
+        "main_id": "NAME Eridanus II",
+        "otype": "G",
+        "ra": 56.0878,
+        "dec": -43.5332,
+        "sep_arcmin": 0.5806808802425285
+      },
+      {
+        "main_id": "LEDA  547769",
+        "otype": "G",
+        "ra": 56.0475,
+        "dec": -43.521388888888886,
+        "sep_arcmin": 2.0730903717636973
+      },
+      {
+        "main_id": "LEDA  548195",
+        "otype": "G",
+        "ra": 56.05875,
+        "dec": -43.486666666666665,
+        "sep_arcmin": 2.786313261502474
+      },
+      {
+        "main_id": "WISE J034440.86-432819.4",
+        "otype": "G",
+        "ra": 56.17029516626625,
+        "dec": -43.47210270548389,
+        "sep_arcmin": 4.5655329931513915
+      },
+      {
+        "main_id": "LEDA  548823",
+        "otype": "G",
+        "ra": 56.06541666666667,
+        "dec": -43.43222222222222,
+        "sep_arcmin": 5.712652187575216
+      },
+      {
+        "main_id": "LEDA  547644",
+        "otype": "G",
+        "ra": 56.235,
+        "dec": -43.5325,
+        "sep_arcmin": 6.111616336820277
+      },
+      {
+        "main_id": "LEDA  130286",
+        "otype": "G",
+        "ra": 56.04423898786,
+        "dec": -43.40984622664,
+        "sep_arcmin": 7.252742710527201
+      }
+    ],
+    "figure": "/home/seth/Astronomy/gaia-dr4-blitz/candidates/W2C_003/W2C_003_skeptic_audit.png",
+    "scrub_status": "KNOWN_STELLAR_SYSTEM",
+    "sweep_sigma": 23.61,
+    "sweep_tier": "primary_ge6sigma"
+  },
+  {
+    "utc": "2026-11-27T18:43:58.410783+00:00",
+    "label": "W2C_007",
+    "ra": 72.20534,
+    "dec": -64.55,
+    "r_on_arcmin": 3.5,
+    "n_on_star": 1624,
+    "n_off_star": 6381,
+    "excess_stars": 631.4,
+    "star_li_ma_sigma": 16.84,
+    "star_li_ma_sigma_r20": 10.66,
+    "star_li_ma_sigma_r35": 16.84,
+    "n_on_gal": 1217,
+    "n_off_gal": 4763,
+    "galaxy_li_ma_sigma": 14.69,
+    "galaxy_li_ma_sigma_r20": 10.46,
+    "galaxy_li_ma_sigma_r35": 14.69,
+    "galaxy_cluster_veto_pass": false,
+    "galaxy_cluster_veto_pass_any_ap": false,
+    "gaia_core_halo_stars": 320,
+    "simbad_cluster_or_galaxy_hits_8arcmin": [
+      {
+        "main_id": "LEDA  321578",
+        "otype": "G",
+        "ra": 72.16,
+        "dec": -64.54805555555555,
+        "sep_arcmin": 1.1748678279120002
+      },
+      {
+        "main_id": "LEDA 3095703",
+        "otype": "G",
+        "ra": 72.41916666666667,
+        "dec": -64.60333333333332,
+        "sep_arcmin": 6.369901143854295
+      }
+    ],
+    "figure": "/home/seth/Astronomy/gaia-dr4-blitz/candidates/W2C_007/W2C_007_skeptic_audit.png",
+    "scrub_status": "LMC_OUTER_PERIPHERY",
+    "sweep_sigma": 15.45,
+    "sweep_tier": "primary_ge6sigma"
+  },
+  {
+    "utc": "2026-11-27T18:43:56.833865+00:00",
+    "label": "W2C_010",
+    "ra": 70.62433,
+    "dec": -65.45,
+    "r_on_arcmin": 3.5,
+    "n_on_star": 1457,
+    "n_off_star": 6793,
+    "excess_stars": 400.3,
+    "star_li_ma_sigma": 10.74,
+    "star_li_ma_sigma_r20": 4.38,
+    "star_li_ma_sigma_r35": 10.74,
+    "n_on_gal": 1498,
+    "n_off_gal": 6581,
+    "galaxy_li_ma_sigma": 12.77,
+    "galaxy_li_ma_sigma_r20": 9.71,
+    "galaxy_li_ma_sigma_r35": 12.77,
+    "galaxy_cluster_veto_pass": false,
+    "galaxy_cluster_veto_pass_any_ap": false,
+    "gaia_core_halo_stars": 327,
+    "simbad_cluster_or_galaxy_hits_8arcmin": [
+      {
+        "main_id": "WISE J044200.19-653147.2",
+        "otype": "G",
+        "ra": 70.50081480286458,
+        "dec": -65.52979456646916,
+        "sep_arcmin": 5.689815643105219
+      },
+      {
+        "main_id": "LEDA  313599",
+        "otype": "G",
+        "ra": 70.4,
+        "dec": -65.40916666666668,
+        "sep_arcmin": 6.109493184126038
+      }
+    ],
+    "figure": "/home/seth/Astronomy/gaia-dr4-blitz/candidates/W2C_010/W2C_010_skeptic_audit.png",
+    "scrub_status": "LMC_OUTER_PERIPHERY",
+    "sweep_sigma": 12.77,
+    "sweep_tier": "primary_ge6sigma"
+  },
+  {
+    "utc": "2026-11-27T18:44:49.011034+00:00",
+    "label": "W2C_011",
+    "ra": 70.3,
+    "dec": -65.95,
+    "r_on_arcmin": 3.5,
+    "n_on_star": 1825,
+    "n_off_star": 7527,
+    "excess_stars": 654.1,
+    "star_li_ma_sigma": 16.24,
+    "star_li_ma_sigma_r20": 8.82,
+    "star_li_ma_sigma_r35": 16.24,
+    "n_on_gal": 1415,
+    "n_off_gal": 7287,
+    "galaxy_li_ma_sigma": 7.44,
+    "galaxy_li_ma_sigma_r20": 4.1,
+    "galaxy_li_ma_sigma_r35": 7.44,
+    "galaxy_cluster_veto_pass": true,
+    "galaxy_cluster_veto_pass_any_ap": true,
+    "gaia_core_halo_stars": 392,
+    "simbad_cluster_or_galaxy_hits_8arcmin": [],
+    "figure": "/home/seth/Astronomy/gaia-dr4-blitz/candidates/W2C_011/W2C_011_skeptic_audit.png",
+    "scrub_status": "LMC_OUTER_PERIPHERY",
+    "sweep_sigma": 11.14,
+    "sweep_tier": "primary_ge6sigma"
+  },
+  {
+    "utc": "2026-11-27T18:45:03.905096+00:00",
+    "label": "W2C_014",
+    "ra": 66.25663,
+    "dec": -66.65,
+    "r_on_arcmin": 3.5,
+    "n_on_star": 836,
+    "n_off_star": 3003,
+    "excess_stars": 368.9,
+    "star_li_ma_sigma": 14.05,
+    "star_li_ma_sigma_r20": 10.63,
+    "star_li_ma_sigma_r35": 14.05,
+    "n_on_gal": 1097,
+    "n_off_gal": 4970,
+    "galaxy_li_ma_sigma": 10.1,
+    "galaxy_li_ma_sigma_r20": 5.58,
+    "galaxy_li_ma_sigma_r35": 10.1,
+    "galaxy_cluster_veto_pass": true,
+    "galaxy_cluster_veto_pass_any_ap": true,
+    "gaia_core_halo_stars": 128,
+    "simbad_cluster_or_galaxy_hits_8arcmin": [
+      {
+        "main_id": "LEDA  302879",
+        "otype": "G",
+        "ra": 66.245,
+        "dec": -66.67472222222223,
+        "sep_arcmin": 1.5088713478180855
+      },
+      {
+        "main_id": "WISE J042536.60-663943.2",
+        "otype": "G",
+        "ra": 66.40262423733958,
+        "dec": -66.66201524094278,
+        "sep_arcmin": 3.545092081261969
+      },
+      {
+        "main_id": "LEDA  302899",
+        "otype": "G",
+        "ra": 66.42833333333333,
+        "dec": -66.67277777777778,
+        "sep_arcmin": 4.304102487712364
+      },
+      {
+        "main_id": "LEDA  303600",
+        "otype": "G",
+        "ra": 66.45208333333333,
+        "dec": -66.58222222222221,
+        "sep_arcmin": 6.180713055718476
+      }
+    ],
+    "figure": "/home/seth/Astronomy/gaia-dr4-blitz/candidates/W2C_014/W2C_014_skeptic_audit.png",
+    "scrub_status": "LMC_OUTER_PERIPHERY",
+    "sweep_sigma": 9.98,
+    "sweep_tier": "primary_ge6sigma"
+  },
+  {
+    "utc": "2026-11-27T18:45:12.801454+00:00",
+    "label": "W2C_015",
+    "ra": 71.88816,
+    "dec": -63.925,
+    "r_on_arcmin": 3.5,
+    "n_on_star": 969,
+    "n_off_star": 4342,
+    "excess_stars": 293.6,
+    "star_li_ma_sigma": 9.77,
+    "star_li_ma_sigma_r20": 6.44,
+    "star_li_ma_sigma_r35": 9.77,
+    "n_on_gal": 1107,
+    "n_off_gal": 5073,
+    "galaxy_li_ma_sigma": 9.83,
+    "galaxy_li_ma_sigma_r20": 6.17,
+    "galaxy_li_ma_sigma_r35": 9.83,
+    "galaxy_cluster_veto_pass": false,
+    "galaxy_cluster_veto_pass_any_ap": false,
+    "gaia_core_halo_stars": 216,
+    "simbad_cluster_or_galaxy_hits_8arcmin": [
+      {
+        "main_id": "2MASX J04475741-6351477",
+        "otype": "G",
+        "ra": 71.98900897549541,
+        "dec": -63.86326625294666,
+        "sep_arcmin": 4.56171400816144
+      }
+    ],
+    "figure": "/home/seth/Astronomy/gaia-dr4-blitz/candidates/W2C_015/W2C_015_skeptic_audit.png",
+    "scrub_status": "LMC_OUTER_PERIPHERY",
+    "sweep_sigma": 9.44,
+    "sweep_tier": "primary_ge6sigma"
+  },
+  {
+    "utc": "2026-11-27T18:45:51.323378+00:00",
+    "label": "W2C_018",
+    "ra": 82.19225,
+    "dec": -61.55,
+    "r_on_arcmin": 2.0,
+    "n_on_star": 391,
+    "n_off_star": 4409,
+    "excess_stars": 167.1,
+    "star_li_ma_sigma": 9.78,
+    "star_li_ma_sigma_r20": 9.78,
+    "star_li_ma_sigma_r35": 13.53,
+    "n_on_gal": 366,
+    "n_off_gal": 5867,
+    "galaxy_li_ma_sigma": 3.7,
+    "galaxy_li_ma_sigma_r20": 3.7,
+    "galaxy_li_ma_sigma_r35": 6.42,
+    "galaxy_cluster_veto_pass": true,
+    "galaxy_cluster_veto_pass_any_ap": true,
+    "gaia_core_halo_stars": 214,
+    "simbad_cluster_or_galaxy_hits_8arcmin": [
+      {
+        "main_id": "LEDA  353643",
+        "otype": "G",
+        "ra": 82.23791666666666,
+        "dec": -61.64277777777778,
+        "sep_arcmin": 5.717213189215022
+      },
+      {
+        "main_id": "LEDA  147562",
+        "otype": "G",
+        "ra": 82.39374999999998,
+        "dec": -61.52916666666667,
+        "sep_arcmin": 5.8955441394693295
+      },
+      {
+        "main_id": "LEDA  354367",
+        "otype": "G",
+        "ra": 81.98166666666667,
+        "dec": -61.55361111111111,
+        "sep_arcmin": 6.02275450613314
+      },
+      {
+        "main_id": "LEDA  354396",
+        "otype": "G",
+        "ra": 82.425,
+        "dec": -61.54944444444444,
+        "sep_arcmin": 6.6529491134553025
+      },
+      {
+        "main_id": "WISE J052941.51-612836.9",
+        "otype": "G",
+        "ra": 82.42291733563583,
+        "dec": -61.476896066524716,
+        "sep_arcmin": 7.925446534546424
+      }
+    ],
+    "figure": "/home/seth/Astronomy/gaia-dr4-blitz/candidates/W2C_018/W2C_018_skeptic_audit.png",
+    "scrub_status": "LMC_OUTER_PERIPHERY",
+    "sweep_sigma": 8.69,
+    "sweep_tier": "primary_ge6sigma"
+  },
+  {
+    "utc": "2026-11-27T18:46:01.121121+00:00",
+    "label": "W2C_019",
+    "ra": 70.16466,
+    "dec": -65.55,
+    "r_on_arcmin": 3.5,
+    "n_on_star": 1594,
+    "n_off_star": 7912,
+    "excess_stars": 363.2,
+    "star_li_ma_sigma": 9.15,
+    "star_li_ma_sigma_r20": 7.11,
+    "star_li_ma_sigma_r35": 9.15,
+    "n_on_gal": 1143,
+    "n_off_gal": 8298,
+    "galaxy_li_ma_sigma": -3.91,
+    "galaxy_li_ma_sigma_r20": -0.4,
+    "galaxy_li_ma_sigma_r35": -3.91,
+    "galaxy_cluster_veto_pass": true,
+    "galaxy_cluster_veto_pass_any_ap": true,
+    "gaia_core_halo_stars": 319,
+    "simbad_cluster_or_galaxy_hits_8arcmin": [
+      {
+        "main_id": "WISE J044056.14-652817.5",
+        "otype": "G",
+        "ra": 70.23379656265084,
+        "dec": -65.47156835981278,
+        "sep_arcmin": 5.010210831694906
+      }
+    ],
+    "figure": "/home/seth/Astronomy/gaia-dr4-blitz/candidates/W2C_019/W2C_019_skeptic_audit.png",
+    "scrub_status": "LMC_OUTER_PERIPHERY",
+    "sweep_sigma": 8.08,
+    "sweep_tier": "primary_ge6sigma"
+  },
+  {
+    "utc": "2026-11-27T18:45:54.014734+00:00",
+    "label": "W2C_020",
+    "ra": 80.79692,
+    "dec": -60.6,
+    "r_on_arcmin": 3.5,
+    "n_on_star": 421,
+    "n_off_star": 1589,
+    "excess_stars": 173.8,
+    "star_li_ma_sigma": 9.21,
+    "star_li_ma_sigma_r20": 5.52,
+    "star_li_ma_sigma_r35": 9.21,
+    "n_on_gal": 1100,
+    "n_off_gal": 4675,
+    "galaxy_li_ma_sigma": 11.82,
+    "galaxy_li_ma_sigma_r20": 5.0,
+    "galaxy_li_ma_sigma_r35": 11.82,
+    "galaxy_cluster_veto_pass": false,
+    "galaxy_cluster_veto_pass_any_ap": false,
+    "gaia_core_halo_stars": 85,
+    "simbad_cluster_or_galaxy_hits_8arcmin": [
+      {
+        "main_id": "LEDA  361507",
+        "otype": "G",
+        "ra": 80.88666666666666,
+        "dec": -60.665,
+        "sep_arcmin": 4.709945737888357
+      },
+      {
+        "main_id": "LEDA  147426",
+        "otype": "G",
+        "ra": 80.99166666666666,
+        "dec": -60.66166666666666,
+        "sep_arcmin": 6.821297400055307
+      }
+    ],
+    "figure": "/home/seth/Astronomy/gaia-dr4-blitz/candidates/W2C_020/W2C_020_skeptic_audit.png",
+    "scrub_status": "LMC_OUTER_PERIPHERY",
+    "sweep_sigma": 7.95,
+    "sweep_tier": "primary_ge6sigma"
+  },
+  {
+    "utc": "2026-11-27T18:47:10.671287+00:00",
+    "label": "W2C_021",
+    "ra": 71.06476,
+    "dec": -64.55,
+    "r_on_arcmin": 3.5,
+    "n_on_star": 1102,
+    "n_off_star": 5279,
+    "excess_stars": 280.8,
+    "star_li_ma_sigma": 8.6,
+    "star_li_ma_sigma_r20": 3.77,
+    "star_li_ma_sigma_r35": 8.6,
+    "n_on_gal": 1141,
+    "n_off_gal": 6421,
+    "galaxy_li_ma_sigma": 4.08,
+    "galaxy_li_ma_sigma_r20": 2.78,
+    "galaxy_li_ma_sigma_r35": 4.08,
+    "galaxy_cluster_veto_pass": true,
+    "galaxy_cluster_veto_pass_any_ap": true,
+    "gaia_core_halo_stars": 205,
+    "simbad_cluster_or_galaxy_hits_8arcmin": [
+      {
+        "main_id": "WISE J044357.94-643220.4",
+        "otype": "G",
+        "ra": 70.99144608365958,
+        "dec": -64.53899082410666,
+        "sep_arcmin": 2.0027317602246932
+      },
+      {
+        "main_id": "LEDA  320573",
+        "otype": "G",
+        "ra": 70.9775,
+        "dec": -64.64666666666668,
+        "sep_arcmin": 6.21963952017013
+      },
+      {
+        "main_id": "LEDA  321973",
+        "otype": "G",
+        "ra": 71.29458333333334,
+        "dec": -64.5125,
+        "sep_arcmin": 6.342222967313362
+      }
+    ],
+    "figure": "/home/seth/Astronomy/gaia-dr4-blitz/candidates/W2C_021/W2C_021_skeptic_audit.png",
+    "scrub_status": "LMC_OUTER_PERIPHERY",
+    "sweep_sigma": 7.9,
+    "sweep_tier": "primary_ge6sigma"
+  },
+  {
+    "utc": "2026-11-27T18:47:08.103310+00:00",
+    "label": "W2C_022",
+    "ra": 67.67401,
+    "dec": -66.65,
+    "r_on_arcmin": 3.5,
+    "n_on_star": 1100,
+    "n_off_star": 4885,
+    "excess_stars": 340.1,
+    "star_li_ma_sigma": 10.65,
+    "star_li_ma_sigma_r20": 4.42,
+    "star_li_ma_sigma_r35": 10.65,
+    "n_on_gal": 1117,
+    "n_off_gal": 6027,
+    "galaxy_li_ma_sigma": 5.27,
+    "galaxy_li_ma_sigma_r20": 2.76,
+    "galaxy_li_ma_sigma_r35": 5.27,
+    "galaxy_cluster_veto_pass": true,
+    "galaxy_cluster_veto_pass_any_ap": true,
+    "gaia_core_halo_stars": 204,
+    "simbad_cluster_or_galaxy_hits_8arcmin": [
+      {
+        "main_id": "WISE J043110.60-664003.4",
+        "otype": "G",
+        "ra": 67.79423981933834,
+        "dec": -66.66754038065639,
+        "sep_arcmin": 3.0457519109167532
+      },
+      {
+        "main_id": "WISE J043004.49-663559.8",
+        "otype": "G",
+        "ra": 67.51871801853959,
+        "dec": -66.59988987782916,
+        "sep_arcmin": 4.765010824703562
+      },
+      {
+        "main_id": "Str 0430-668",
+        "otype": "ClG",
+        "ra": 67.5,
+        "dec": -66.7,
+        "sep_arcmin": 5.107761943502381
+      },
+      {
+        "main_id": "LEDA  146331",
+        "otype": "G",
+        "ra": 67.425,
+        "dec": -66.67194444444445,
+        "sep_arcmin": 6.063704012692722
+      },
+      {
+        "main_id": "LEDA  303175",
+        "otype": "G",
+        "ra": 67.39416666666666,
+        "dec": -66.63805555555557,
+        "sep_arcmin": 6.694970886398064
+      }
+    ],
+    "figure": "/home/seth/Astronomy/gaia-dr4-blitz/candidates/W2C_022/W2C_022_skeptic_audit.png",
+    "scrub_status": "LMC_OUTER_PERIPHERY",
+    "sweep_sigma": 7.04,
+    "sweep_tier": "primary_ge6sigma"
+  },
+  {
+    "utc": "2026-11-27T18:47:29.461420+00:00",
+    "label": "W2C_023",
+    "ra": 69.99267,
+    "dec": -66.15,
+    "r_on_arcmin": 2.0,
+    "n_on_star": 656,
+    "n_off_star": 8083,
+    "excess_stars": 245.4,
+    "star_li_ma_sigma": 10.81,
+    "star_li_ma_sigma_r20": 10.81,
+    "star_li_ma_sigma_r35": 15.23,
+    "n_on_gal": 418,
+    "n_off_gal": 7100,
+    "galaxy_li_ma_sigma": 2.87,
+    "galaxy_li_ma_sigma_r20": 2.87,
+    "galaxy_li_ma_sigma_r35": 7.87,
+    "galaxy_cluster_veto_pass": true,
+    "galaxy_cluster_veto_pass_any_ap": true,
+    "gaia_core_halo_stars": 379,
+    "simbad_cluster_or_galaxy_hits_8arcmin": [
+      {
+        "main_id": "WISE J044009.07-660913.6",
+        "otype": "G",
+        "ra": 70.0378925990196,
+        "dec": -66.15379983476001,
+        "sep_arcmin": 1.1204860190021815
+      },
+      {
+        "main_id": "LEDA  306977",
+        "otype": "G",
+        "ra": 69.90375,
+        "dec": -66.16166666666668,
+        "sep_arcmin": 2.2675097190765676
+      },
+      {
+        "main_id": "WISE J044008.28-660602.2",
+        "otype": "G",
+        "ra": 70.0345073192625,
+        "dec": -66.1006253066086,
+        "sep_arcmin": 3.1318570110610953
+      },
+      {
+        "main_id": "2MASX J04404017-6606350",
+        "otype": "G",
+        "ra": 70.16734470694375,
+        "dec": -66.10983187775695,
+        "sep_arcmin": 4.87803450123048
+      },
+      {
+        "main_id": "2MASX J04385478-6610080",
+        "otype": "G",
+        "ra": 69.72817021889,
+        "dec": -66.16894981147,
+        "sep_arcmin": 6.514509565391973
+      },
+      {
+        "main_id": "2MASX J04405875-6604549",
+        "otype": "G",
+        "ra": 70.24451626918584,
+        "dec": -66.08183377114695,
+        "sep_arcmin": 7.3593284125825615
+      }
+    ],
+    "figure": "/home/seth/Astronomy/gaia-dr4-blitz/candidates/W2C_023/W2C_023_skeptic_audit.png",
+    "scrub_status": "LMC_OUTER_PERIPHERY",
+    "sweep_sigma": 7.01,
+    "sweep_tier": "primary_ge6sigma"
+  },
+  {
+    "utc": "2026-11-27T18:48:23.954025+00:00",
+    "label": "W2C_024",
+    "ra": 68.84843,
+    "dec": -66.1496,
+    "r_on_arcmin": 3.5,
+    "n_on_star": 1442,
+    "n_off_star": 8334,
+    "excess_stars": 145.6,
+    "star_li_ma_sigma": 3.69,
+    "star_li_ma_sigma_r20": 1.25,
+    "star_li_ma_sigma_r35": 3.69,
+    "n_on_gal": 1136,
+    "n_off_gal": 7756,
+    "galaxy_li_ma_sigma": -1.91,
+    "galaxy_li_ma_sigma_r20": -0.69,
+    "galaxy_li_ma_sigma_r35": -1.91,
+    "galaxy_cluster_veto_pass": false,
+    "galaxy_cluster_veto_pass_any_ap": false,
+    "gaia_core_halo_stars": 260,
+    "simbad_cluster_or_galaxy_hits_8arcmin": [
+      {
+        "main_id": "LEDA  306983",
+        "otype": "G",
+        "ra": 69.03291666666667,
+        "dec": -66.16083333333334,
+        "sep_arcmin": 4.525310891304262
+      },
+      {
+        "main_id": "LEDA 3097356",
+        "otype": "G",
+        "ra": 68.72625,
+        "dec": -66.2125,
+        "sep_arcmin": 4.796643138848607
+      },
+      {
+        "main_id": "LEDA  306949",
+        "otype": "G",
+        "ra": 69.04749999999999,
+        "dec": -66.16416666666667,
+        "sep_arcmin": 4.9067133910034535
+      },
+      {
+        "main_id": "LEDA  307785",
+        "otype": "G",
+        "ra": 68.84333333333333,
+        "dec": -66.06361111111111,
+        "sep_arcmin": 5.160819868298388
+      },
+      {
+        "main_id": "WISE J043617.34-660735.8",
+        "otype": "G",
+        "ra": 69.07230212953831,
+        "dec": -66.12659809486611,
+        "sep_arcmin": 5.606349758383144
+      },
+      {
+        "main_id": "WISE J043536.42-661436.6",
+        "otype": "G",
+        "ra": 68.90177473135665,
+        "dec": -66.24350411088223,
+        "sep_arcmin": 5.780438478205161
+      },
+      {
+        "main_id": "2MFGC 3730",
+        "otype": "G",
+        "ra": 68.71595,
+        "dec": -66.23426111111111,
+        "sep_arcmin": 6.0082356576713405
+      },
+      {
+        "main_id": "[HS66]  12",
+        "otype": "OpC",
+        "ra": 68.89999999999999,
+        "dec": -66.05,
+        "sep_arcmin": 6.106069099980224
+      },
+      {
+        "main_id": "WISE J043514.40-660251.3",
+        "otype": "G",
+        "ra": 68.81014442884124,
+        "dec": -66.04760619677222,
+        "sep_arcmin": 6.189998176685876
+      },
+      {
+        "main_id": "LEDA  307703",
+        "otype": "G",
+        "ra": 68.63583333333332,
+        "dec": -66.07388888888889,
+        "sep_arcmin": 6.8788277568268335
+      }
+    ],
+    "figure": "/home/seth/Astronomy/gaia-dr4-blitz/candidates/W2C_024/W2C_024_skeptic_audit.png",
+    "scrub_status": "LMC_OUTER_PERIPHERY",
+    "sweep_sigma": 6.58,
+    "sweep_tier": "primary_ge6sigma"
+  },
+  {
+    "utc": "2026-11-27T18:47:38.871167+00:00",
+    "label": "W2C_025",
+    "ra": 49.11703,
+    "dec": -50.025,
+    "r_on_arcmin": 3.5,
+    "n_on_star": 77,
+    "n_off_star": 208,
+    "excess_stars": 44.6,
+    "star_li_ma_sigma": 6.03,
+    "star_li_ma_sigma_r20": 4.49,
+    "star_li_ma_sigma_r35": 6.03,
+    "n_on_gal": 994,
+    "n_off_gal": 5872,
+    "galaxy_li_ma_sigma": 2.44,
+    "galaxy_li_ma_sigma_r20": 0.6,
+    "galaxy_li_ma_sigma_r35": 2.44,
+    "galaxy_cluster_veto_pass": true,
+    "galaxy_cluster_veto_pass_any_ap": true,
+    "gaia_core_halo_stars": 25,
+    "simbad_cluster_or_galaxy_hits_8arcmin": [
+      {
+        "main_id": "NAME Horologium II",
+        "otype": "G",
+        "ra": 49.133750000000006,
+        "dec": -50.018055555555556,
+        "sep_arcmin": 0.7675045309209585
+      },
+      {
+        "main_id": "LEDA  470210",
+        "otype": "G",
+        "ra": 49.07666666666666,
+        "dec": -50.06944444444445,
+        "sep_arcmin": 3.08701716037242
+      },
+      {
+        "main_id": "WISE J031707.71-495919.1",
+        "otype": "G",
+        "ra": 49.2821340807325,
+        "dec": -49.98863716133307,
+        "sep_arcmin": 6.730161417871605
+      }
+    ],
+    "figure": "/home/seth/Astronomy/gaia-dr4-blitz/candidates/W2C_025/W2C_025_skeptic_audit.png",
+    "scrub_status": "KNOWN_DWARF_OR_GC",
+    "sweep_sigma": 5.92,
+    "sweep_tier": "bonus_5to6sigma"
+  },
+  {
+    "utc": "2026-11-27T18:48:08.659436+00:00",
+    "label": "W2C_026",
+    "ra": 86.68429,
+    "dec": -61.65,
+    "r_on_arcmin": 2.0,
+    "n_on_star": 276,
+    "n_off_star": 3399,
+    "excess_stars": 103.4,
+    "star_li_ma_sigma": 7.02,
+    "star_li_ma_sigma_r20": 7.02,
+    "star_li_ma_sigma_r35": 11.15,
+    "n_on_gal": 325,
+    "n_off_gal": 4542,
+    "galaxy_li_ma_sigma": 5.68,
+    "galaxy_li_ma_sigma_r20": 5.68,
+    "galaxy_li_ma_sigma_r35": 10.03,
+    "galaxy_cluster_veto_pass": false,
+    "galaxy_cluster_veto_pass_any_ap": false,
+    "gaia_core_halo_stars": 150,
+    "simbad_cluster_or_galaxy_hits_8arcmin": [
+      {
+        "main_id": "LEDA  147953",
+        "otype": "G",
+        "ra": 86.73370944037,
+        "dec": -61.61438670901,
+        "sep_arcmin": 2.5594394577356816
+      },
+      {
+        "main_id": "LEDA  354060",
+        "otype": "G",
+        "ra": 86.63958333333332,
+        "dec": -61.59444444444445,
+        "sep_arcmin": 3.568820166412244
+      },
+      {
+        "main_id": "LEDA  354195",
+        "otype": "G",
+        "ra": 86.76541666666667,
+        "dec": -61.57694444444445,
+        "sep_arcmin": 4.956697823712829
+      },
+      {
+        "main_id": "WISE J054733.88-613435.4",
+        "otype": "G",
+        "ra": 86.89120991102583,
+        "dec": -61.57648338152584,
+        "sep_arcmin": 7.368557923771299
+      }
+    ],
+    "figure": "/home/seth/Astronomy/gaia-dr4-blitz/candidates/W2C_026/W2C_026_skeptic_audit.png",
+    "scrub_status": "LMC_OUTER_PERIPHERY",
+    "sweep_sigma": 5.75,
+    "sweep_tier": "bonus_5to6sigma"
+  },
+  {
+    "utc": "2026-11-27T18:48:03.771542+00:00",
+    "label": "W2C_027",
+    "ra": 66.97094,
+    "dec": -62.8678,
+    "r_on_arcmin": 3.5,
+    "n_on_star": 154,
+    "n_off_star": 671,
+    "excess_stars": 49.6,
+    "star_li_ma_sigma": 4.18,
+    "star_li_ma_sigma_r20": 0.96,
+    "star_li_ma_sigma_r35": 4.18,
+    "n_on_gal": 1078,
+    "n_off_gal": 4621,
+    "galaxy_li_ma_sigma": 11.48,
+    "galaxy_li_ma_sigma_r20": 7.8,
+    "galaxy_li_ma_sigma_r35": 11.48,
+    "galaxy_cluster_veto_pass": false,
+    "galaxy_cluster_veto_pass_any_ap": false,
+    "gaia_core_halo_stars": 45,
+    "simbad_cluster_or_galaxy_hits_8arcmin": [
+      {
+        "main_id": "LEDA  177251",
+        "otype": "G",
+        "ra": 67.0025,
+        "dec": -62.84527777777778,
+        "sep_arcmin": 1.603877131499027
+      },
+      {
+        "main_id": "SGC 042638-6255.1",
+        "otype": "G",
+        "ra": 66.80041666666666,
+        "dec": -62.80833333333333,
+        "sep_arcmin": 5.87759050223442
+      },
+      {
+        "main_id": "SG 0427-629",
+        "otype": "GrG",
+        "ra": 66.85000000000001,
+        "dec": -62.78333333333333,
+        "sep_arcmin": 6.055346924489515
+      },
+      {
+        "main_id": "LEDA  338239",
+        "otype": "G",
+        "ra": 66.7475,
+        "dec": -62.90555555555555,
+        "sep_arcmin": 6.516416484187233
+      },
+      {
+        "main_id": "LEDA  338618",
+        "otype": "G",
+        "ra": 66.72416666666666,
+        "dec": -62.87722222222222,
+        "sep_arcmin": 6.774927209915261
+      },
+      {
+        "main_id": "MCXC J0427.0-6247",
+        "otype": "ClG",
+        "ra": 66.77,
+        "dec": -62.79200000000001,
+        "sep_arcmin": 7.140952313720403
+      },
+      {
+        "main_id": "[T2015] nest 200445",
+        "otype": "GrG",
+        "ra": 67.1185,
+        "dec": -62.9669,
+        "sep_arcmin": 7.183481950744144
+      },
+      {
+        "main_id": "LEDA  339180",
+        "otype": "G",
+        "ra": 67.22916666666666,
+        "dec": -62.833333333333336,
+        "sep_arcmin": 7.366167124738794
+      },
+      {
+        "main_id": "SGC 042639-6252.4",
+        "otype": "G",
+        "ra": 66.80541666666667,
+        "dec": -62.76361111111111,
+        "sep_arcmin": 7.72433031966456
+      }
+    ],
+    "figure": "/home/seth/Astronomy/gaia-dr4-blitz/candidates/W2C_027/W2C_027_skeptic_audit.png",
+    "scrub_status": "LMC_OUTER_PERIPHERY",
+    "sweep_sigma": 5.64,
+    "sweep_tier": "bonus_5to6sigma"
+  },
+  {
+    "utc": "2026-11-27T18:48:35.479850+00:00",
+    "label": "W2C_028",
+    "ra": 11.25917,
+    "dec": -65.025,
+    "r_on_arcmin": 3.5,
+    "n_on_star": 114,
+    "n_off_star": 355,
+    "excess_stars": 58.8,
+    "star_li_ma_sigma": 6.3,
+    "star_li_ma_sigma_r20": 5.31,
+    "star_li_ma_sigma_r35": 6.3,
+    "n_on_gal": 909,
+    "n_off_gal": 4196,
+    "galaxy_li_ma_sigma": 8.73,
+    "galaxy_li_ma_sigma_r20": 5.21,
+    "galaxy_li_ma_sigma_r35": 8.73,
+    "galaxy_cluster_veto_pass": false,
+    "galaxy_cluster_veto_pass_any_ap": false,
+    "gaia_core_halo_stars": 32,
+    "simbad_cluster_or_galaxy_hits_8arcmin": [
+      {
+        "main_id": "LEDA  317014",
+        "otype": "G",
+        "ra": 11.007916666666667,
+        "dec": -65.02027777777778,
+        "sep_arcmin": 6.371954050180772
+      },
+      {
+        "main_id": "LEDA  318097",
+        "otype": "G",
+        "ra": 11.265416666666667,
+        "dec": -64.89861111111112,
+        "sep_arcmin": 7.584992141154508
+      },
+      {
+        "main_id": "WISE J004440.96-650902.2",
+        "otype": "G",
+        "ra": 11.17063823093375,
+        "dec": -65.15063587003472,
+        "sep_arcmin": 7.863220420386348
+      }
+    ],
+    "figure": "/home/seth/Astronomy/gaia-dr4-blitz/candidates/W2C_028/W2C_028_skeptic_audit.png",
+    "scrub_status": "UNMATCHED_SURVIVOR",
+    "sweep_sigma": 5.55,
+    "sweep_tier": "bonus_5to6sigma"
+  },
+  {
+    "utc": "2026-11-27T18:48:39.052283+00:00",
+    "label": "W2C_029",
+    "ra": 69.9524,
+    "dec": -24.05,
+    "r_on_arcmin": 3.5,
+    "n_on_star": 40,
+    "n_off_star": 100,
+    "excess_stars": 24.4,
+    "star_li_ma_sigma": 4.67,
+    "star_li_ma_sigma_r20": 3.13,
+    "star_li_ma_sigma_r35": 4.67,
+    "n_on_gal": 837,
+    "n_off_gal": 5277,
+    "galaxy_li_ma_sigma": 0.52,
+    "galaxy_li_ma_sigma_r20": 0.12,
+    "galaxy_li_ma_sigma_r35": 0.52,
+    "galaxy_cluster_veto_pass": false,
+    "galaxy_cluster_veto_pass_any_ap": false,
+    "gaia_core_halo_stars": 30,
+    "simbad_cluster_or_galaxy_hits_8arcmin": [
+      {
+        "main_id": "LEDA  794252",
+        "otype": "G",
+        "ra": 69.91250000000001,
+        "dec": -24.0425,
+        "sep_arcmin": 2.2320730566387876
+      },
+      {
+        "main_id": "WISE J043926.68-235718.0",
+        "otype": "G",
+        "ra": 69.86124711375543,
+        "dec": -23.955026487146107,
+        "sep_arcmin": 7.57854186200507
+      }
+    ],
+    "figure": "/home/seth/Astronomy/gaia-dr4-blitz/candidates/W2C_029/W2C_029_skeptic_audit.png",
+    "scrub_status": "UNMATCHED_SURVIVOR",
+    "sweep_sigma": 5.19,
+    "sweep_tier": "bonus_5to6sigma"
+  },
+  {
+    "utc": "2026-11-27T18:48:53.520728+00:00",
+    "label": "W2C_030",
+    "ra": 88.44173,
+    "dec": -60.85,
+    "r_on_arcmin": 2.0,
+    "n_on_star": 125,
+    "n_off_star": 1360,
+    "excess_stars": 55.9,
+    "star_li_ma_sigma": 5.85,
+    "star_li_ma_sigma_r20": 5.85,
+    "star_li_ma_sigma_r35": 8.4,
+    "n_on_gal": 275,
+    "n_off_gal": 4467,
+    "galaxy_li_ma_sigma": 3.01,
+    "galaxy_li_ma_sigma_r20": 3.01,
+    "galaxy_li_ma_sigma_r35": 7.55,
+    "galaxy_cluster_veto_pass": false,
+    "galaxy_cluster_veto_pass_any_ap": false,
+    "gaia_core_halo_stars": 81,
+    "simbad_cluster_or_galaxy_hits_8arcmin": [
+      {
+        "main_id": "DES J055440.87-605255.1",
+        "otype": "GiC",
+        "ra": 88.670311,
+        "dec": -60.881981,
+        "sep_arcmin": 6.947379427628776
+      },
+      {
+        "main_id": "DES J055432.41-605504.2",
+        "otype": "GiC",
+        "ra": 88.635066,
+        "dec": -60.917845,
+        "sep_arcmin": 6.959161204963009
+      },
+      {
+        "main_id": "DES J055443.55-605231.7",
+        "otype": "GiC",
+        "ra": 88.681491,
+        "dec": -60.875477,
+        "sep_arcmin": 7.1692841314880145
+      },
+      {
+        "main_id": "DES J055444.26-605231.8",
+        "otype": "GiC",
+        "ra": 88.68445702675,
+        "dec": -60.87547158774,
+        "sep_arcmin": 7.253897255339141
+      },
+      {
+        "main_id": "DES J055441.55-605359.1",
+        "otype": "GiC",
+        "ra": 88.673153,
+        "dec": -60.899753,
+        "sep_arcmin": 7.388196513180023
+      },
+      {
+        "main_id": "LEDA  359017",
+        "otype": "G",
+        "ra": 88.38416666666666,
+        "dec": -60.97,
+        "sep_arcmin": 7.393215058244038
+      },
+      {
+        "main_id": "DES J055441.51-605407.9",
+        "otype": "GiC",
+        "ra": 88.672979,
+        "dec": -60.902215,
+        "sep_arcmin": 7.444261823155727
+      },
+      {
+        "main_id": "DES J055446.71-605248.9",
+        "otype": "G",
+        "ra": 88.694639,
+        "dec": -60.880289000000005,
+        "sep_arcmin": 7.608212526507561
+      },
+      {
+        "main_id": "DES J055447.97-605206.0",
+        "otype": "GiC",
+        "ra": 88.699902,
+        "dec": -60.868352,
+        "sep_arcmin": 7.623072643340173
+      },
+      {
+        "main_id": "DES J055446.31-605304.5",
+        "otype": "GiC",
+        "ra": 88.692981,
+        "dec": -60.884589,
+        "sep_arcmin": 7.626837372816183
+      }
+    ],
+    "figure": "/home/seth/Astronomy/gaia-dr4-blitz/candidates/W2C_030/W2C_030_skeptic_audit.png",
+    "scrub_status": "LMC_OUTER_PERIPHERY",
+    "sweep_sigma": 5.17,
+    "sweep_tier": "bonus_5to6sigma"
+  },
+  {
+    "utc": "2026-11-27T18:48:47.981083+00:00",
+    "label": "W2C_031",
+    "ra": 254.14255,
+    "dec": 58.15,
+    "r_on_arcmin": 2.0,
+    "n_on_star": 29,
+    "n_off_star": 209,
+    "excess_stars": 18.4,
+    "star_li_ma_sigma": 4.47,
+    "star_li_ma_sigma_r20": 4.47,
+    "star_li_ma_sigma_r35": 3.68,
+    "n_on_gal": 292,
+    "n_off_gal": 4333,
+    "galaxy_li_ma_sigma": 4.49,
+    "galaxy_li_ma_sigma_r20": 4.49,
+    "galaxy_li_ma_sigma_r35": 10.32,
+    "galaxy_cluster_veto_pass": false,
+    "galaxy_cluster_veto_pass_any_ap": false,
+    "gaia_core_halo_stars": 33,
+    "simbad_cluster_or_galaxy_hits_8arcmin": [
+      {
+        "main_id": "WISE J165655.26+581012.5",
+        "otype": "G",
+        "ra": 254.23023803332455,
+        "dec": 58.17015222208499,
+        "sep_arcmin": 3.027513110682342
+      },
+      {
+        "main_id": "WISE J165656.02+580459.6",
+        "otype": "G",
+        "ra": 254.23343527543875,
+        "dec": 58.08322870993584,
+        "sep_arcmin": 4.934200880461149
+      },
+      {
+        "main_id": "WISE J165640.58+581455.8",
+        "otype": "G",
+        "ra": 254.16907814677168,
+        "dec": 58.24885999360028,
+        "sep_arcmin": 5.9906089836748615
+      },
+      {
+        "main_id": "Z 299-36",
+        "otype": "G",
+        "ra": 254.14652116986002,
+        "dec": 58.028687728680005,
+        "sep_arcmin": 7.279825880552584
+      }
+    ],
+    "figure": "/home/seth/Astronomy/gaia-dr4-blitz/candidates/W2C_031/W2C_031_skeptic_audit.png",
+    "scrub_status": "UNMATCHED_SURVIVOR",
+    "sweep_sigma": 5.09,
+    "sweep_tier": "bonus_5to6sigma"
+  },
+  {
+    "utc": "2026-11-27T18:48:57.982348+00:00",
+    "label": "W2C_032",
+    "ra": 77.73568,
+    "dec": -22.625,
+    "r_on_arcmin": 3.5,
+    "n_on_star": 56,
+    "n_off_star": 151,
+    "excess_stars": 32.5,
+    "star_li_ma_sigma": 5.15,
+    "star_li_ma_sigma_r20": 4.06,
+    "star_li_ma_sigma_r35": 5.15,
+    "n_on_gal": 906,
+    "n_off_gal": 4239,
+    "galaxy_li_ma_sigma": 8.38,
+    "galaxy_li_ma_sigma_r20": 5.94,
+    "galaxy_li_ma_sigma_r35": 8.38,
+    "galaxy_cluster_veto_pass": false,
+    "galaxy_cluster_veto_pass_any_ap": false,
+    "gaia_core_halo_stars": 37,
+    "simbad_cluster_or_galaxy_hits_8arcmin": [
+      {
+        "main_id": "LEDA  812154",
+        "otype": "G",
+        "ra": 77.68375,
+        "dec": -22.572777777777777,
+        "sep_arcmin": 4.253514258186554
+      },
+      {
+        "main_id": "LEDA  810722",
+        "otype": "G",
+        "ra": 77.64166666666667,
+        "dec": -22.662499999999998,
+        "sep_arcmin": 5.671402188709812
+      },
+      {
+        "main_id": "LEDA  812634",
+        "otype": "G",
+        "ra": 77.78958333333334,
+        "dec": -22.540000000000003,
+        "sep_arcmin": 5.9099528698121055
+      }
+    ],
+    "figure": "/home/seth/Astronomy/gaia-dr4-blitz/candidates/W2C_032/W2C_032_skeptic_audit.png",
+    "scrub_status": "UNMATCHED_SURVIVOR",
+    "sweep_sigma": 5.06,
+    "sweep_tier": "bonus_5to6sigma"
+  },
+  {
+    "utc": "2026-11-27T18:49:17.253857+00:00",
+    "label": "W2C_034",
+    "ra": 65.27809,
+    "dec": -66.65,
+    "r_on_arcmin": 3.5,
+    "n_on_star": 558,
+    "n_off_star": 2417,
+    "excess_stars": 182.0,
+    "star_li_ma_sigma": 8.06,
+    "star_li_ma_sigma_r20": 3.36,
+    "star_li_ma_sigma_r35": 8.06,
+    "n_on_gal": 943,
+    "n_off_gal": 4870,
+    "galaxy_li_ma_sigma": 6.0,
+    "galaxy_li_ma_sigma_r20": 3.67,
+    "galaxy_li_ma_sigma_r35": 6.0,
+    "galaxy_cluster_veto_pass": false,
+    "galaxy_cluster_veto_pass_any_ap": false,
+    "gaia_core_halo_stars": 110,
+    "simbad_cluster_or_galaxy_hits_8arcmin": [
+      {
+        "main_id": "LEDA  303612",
+        "otype": "G",
+        "ra": 65.14458333333333,
+        "dec": -66.58138888888888,
+        "sep_arcmin": 5.201429222235382
+      }
+    ],
+    "figure": "/home/seth/Astronomy/gaia-dr4-blitz/candidates/W2C_034/W2C_034_skeptic_audit.png",
+    "scrub_status": "LMC_OUTER_PERIPHERY",
+    "sweep_sigma": 5.0,
+    "sweep_tier": "bonus_5to6sigma"
+  }
+]

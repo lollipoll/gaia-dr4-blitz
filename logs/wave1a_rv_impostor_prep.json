@@ -1,0 +1,160 @@
+{
+  "utc": "2026-11-29T06:42:31.521051+00:00",
+  "n_rv_msini_total": 507,
+  "n_dr4_true_mass_measurable": 112,
+  "n_dr4_impostor_testable": 499,
+  "n_already_high_ruwe_dr3": 34,
+  "file": "/home/seth/Astronomy/gaia-dr4-blitz/data/caches/wave1a_rv_msini_watchlist.parquet",
+  "top_15": [
+    {
+      "pl_name": "iot Dra c",
+      "sy_dist": 31.32832,
+      "pl_orbper": 25000.0,
+      "pl_bmassj": 15.6,
+      "a0_if_edge_on_mas": 5.926151315866366,
+      "a0_if_0p15msun_star_mas": 56.46719383828992,
+      "ruwe": 2.676171064376831,
+      "non_single_star": 0.0
+    },
+    {
+      "pl_name": "RR Cae b",
+      "sy_dist": 21.1916,
+      "pl_orbper": 4343.5,
+      "pl_bmassj": 4.2,
+      "a0_if_edge_on_mas": 1.693594291206574,
+      "a0_if_0p15msun_star_mas": 52.423486896441105,
+      "ruwe": 1.8419373035430908,
+      "non_single_star": 0.0
+    },
+    {
+      "pl_name": "HD 22781 b",
+      "sy_dist": 32.6034,
+      "pl_orbper": 528.07,
+      "pl_bmassj": 13.65,
+      "a0_if_edge_on_mas": 0.6119673661239994,
+      "a0_if_0p15msun_star_mas": 6.310554782334814,
+      "ruwe": 1.8400698900222778,
+      "non_single_star": 0.0
+    },
+    {
+      "pl_name": "iot Dra b",
+      "sy_dist": 31.32832,
+      "pl_orbper": 510.8544,
+      "pl_bmassj": 11.82,
+      "a0_if_edge_on_mas": 0.3361318868990742,
+      "a0_if_0p15msun_star_mas": 4.220536160868545,
+      "ruwe": 2.676171064376831,
+      "non_single_star": 0.0
+    },
+    {
+      "pl_name": "GJ 9066 c",
+      "sy_dist": 4.471,
+      "pl_orbper": 771.36,
+      "pl_bmassj": 0.21,
+      "a0_if_edge_on_mas": 0.2611943909213834,
+      "a0_if_0p15msun_star_mas": 123.2301600096591,
+      "ruwe": 1.8699314594268799,
+      "non_single_star": 0.0
+    },
+    {
+      "pl_name": "HD 112300 b",
+      "sy_dist": 62.07324,
+      "pl_orbper": 466.63,
+      "pl_bmassj": 15.83,
+      "a0_if_edge_on_mas": 0.22739969788942896,
+      "a0_if_0p15msun_star_mas": 2.1243235659773765,
+      "ruwe": 2.7638447284698486,
+      "non_single_star": 0.0
+    },
+    {
+      "pl_name": "gam Lib c",
+      "sy_dist": 47.4017,
+      "pl_orbper": 966.49,
+      "pl_bmassj": 5.231,
+      "a0_if_edge_on_mas": 0.1369588032721293,
+      "a0_if_0p15msun_star_mas": 3.90538537765928,
+      "ruwe": 2.622225761413574,
+      "non_single_star": 0.0
+    },
+    {
+      "pl_name": "eps Tau b",
+      "sy_dist": 47.52852,
+      "pl_orbper": 585.82,
+      "pl_bmassj": 7.19,
+      "a0_if_edge_on_mas": 0.10527254264723783,
+      "a0_if_0p15msun_star_mas": 2.2192540035946617,
+      "ruwe": 2.4488062858581543,
+      "non_single_star": 0.0
+    },
+    {
+      "pl_name": "HD 60532 c",
+      "sy_dist": 25.9716,
+      "pl_orbper": 600.1,
+      "pl_bmassj": 2.51,
+      "a0_if_edge_on_mas": 0.09792490188763962,
+      "a0_if_0p15msun_star_mas": 5.759156216223157,
+      "ruwe": 2.1229422092437744,
+      "non_single_star": 0.0
+    },
+    {
+      "pl_name": "HD 66141 b",
+      "sy_dist": 68.1509,
+      "pl_orbper": 480.5,
+      "pl_bmassj": 6.0,
+      "a0_if_edge_on_mas": 0.09436301782688676,
+      "a0_if_0p15msun_star_mas": 2.2772730144878954,
+      "ruwe": 2.2120139598846436,
+      "non_single_star": 0.0
+    },
+    {
+      "pl_name": "bet Cnc b",
+      "sy_dist": 89.0472,
+      "pl_orbper": 605.2,
+      "pl_bmassj": 7.8,
+      "a0_if_edge_on_mas": 0.08195981830242884,
+      "a0_if_0p15msun_star_mas": 1.5651728356248815,
+      "ruwe": 2.950052261352539,
+      "non_single_star": 0.0
+    },
+    {
+      "pl_name": "HD 27442 b",
+      "sy_dist": 18.2704,
+      "pl_orbper": 428.1,
+      "pl_bmassj": 1.56,
+      "a0_if_edge_on_mas": 0.078863907938614,
+      "a0_if_0p15msun_star_mas": 7.363096313419656,
+      "ruwe": 2.782782793045044,
+      "non_single_star": 0.0
+    },
+    {
+      "pl_name": "4 UMa b",
+      "sy_dist": 73.4603,
+      "pl_orbper": 270.27,
+      "pl_bmassj": 7.902,
+      "a0_if_edge_on_mas": 0.0727221975329964,
+      "a0_if_0p15msun_star_mas": 1.345094858762727,
+      "ruwe": 1.7901530265808105,
+      "non_single_star": 0.0
+    },
+    {
+      "pl_name": "HD 168443 b",
+      "sy_dist": 39.6245,
+      "pl_orbper": 58.11187,
+      "pl_bmassj": 7.628,
+      "a0_if_edge_on_mas": 0.054419524708340904,
+      "a0_if_0p15msun_star_mas": 1.0245305646574263,
+      "ruwe": 1.4246537685394287,
+      "non_single_star": 0.0
+    },
+    {
+      "pl_name": "mu Leo b",
+      "sy_dist": 32.6081,
+      "pl_orbper": 357.8,
+      "pl_bmassj": 2.4,
+      "a0_if_edge_on_mas": 0.05283259217823966,
+      "a0_if_0p15msun_star_mas": 3.2494501324632723,
+      "ruwe": 1.7943602800369263,
+      "non_single_star": 0.0
+    }
+  ]
+}

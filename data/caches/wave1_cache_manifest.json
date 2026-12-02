@@ -1,0 +1,73 @@
+{
+  "utc": "2026-11-27T16:03:47.943242+00:00",
+  "caches": {
+    "exoplanet_hosts_150pc": {
+      "rows": 2059,
+      "file": "/home/seth/Astronomy/gaia-dr4-blitz/data/caches/exoplanet_hosts_150pc.parquet",
+      "size_mb": 0.204
+    },
+    "tess_toi_nearby": {
+      "rows": 3525,
+      "file": "/home/seth/Astronomy/gaia-dr4-blitz/data/caches/tess_toi_nearby.parquet",
+      "size_mb": 0.319
+    },
+    "gaia_dr3_nearby_high_ruwe_100pc": {
+      "rows": 44115,
+      "file": "/home/seth/Astronomy/gaia-dr4-blitz/data/caches/gaia_dr3_nearby_high_ruwe_100pc.parquet",
+      "size_mb": 4.482
+    },
+    "gaia_dr3_rv_trends": {
+      "rows": 56808,
+      "file": "/home/seth/Astronomy/gaia-dr4-blitz/data/caches/gaia_dr3_rv_trends.parquet",
+      "size_mb": 2.365,
+      "cols": [
+        "source_id",
+        "nss_solution_type",
+        "rv_n_obs_primary",
+        "rv_n_good_obs_primary",
+        "mean_velocity",
+        "first_deriv_velocity",
+        "second_deriv_velocity",
+        "goodness_of_fit"
+      ],
+      "mirror": "ari_heidelberg"
+    },
+    "gaia_dr3_nss_baseline": {
+      "rows": 100000,
+      "file": "/home/seth/Astronomy/gaia-dr4-blitz/data/caches/gaia_dr3_nss_baseline.parquet",
+      "size_mb": 6.422,
+      "cols": [
+        "source_id",
+        "nss_solution_type",
+        "period",
+        "eccentricity",
+        "semi_amplitude_primary",
+        "a_thiele_innes",
+        "b_thiele_innes",
+        "f_thiele_innes",
+        "g_thiele_innes",
+        "significance",
+        "goodness_of_fit"
+      ],
+      "mirror": "ari_heidelberg"
+    },
+    "gaia_dr3_nss_accelerations": {
+      "rows": 100000,
+      "file": "/home/seth/Astronomy/gaia-dr4-blitz/data/caches/gaia_dr3_nss_accelerations.parquet",
+      "size_mb": 6.907,
+      "cols": [
+        "source_id",
+        "nss_solution_type",
+        "ra",
+        "dec",
+        "parallax",
+        "accel_ra",
+        "accel_dec",
+        "significance",
+        "goodness_of_fit"
+      ],
+      "mirror": "ari_heidelberg"
+    }
+  },
+  "total_project_disk_mb": 23.74
+}

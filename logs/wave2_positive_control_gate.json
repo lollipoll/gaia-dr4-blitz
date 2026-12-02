@@ -1,0 +1,104 @@
+{
+  "utc": "2026-11-27T16:11:24.955843+00:00",
+  "n_euclid_vis_tiles": 14064,
+  "prong_2a_controls": [
+    {
+      "name": "Reticulum II (30 kpc UFD)",
+      "ra": 53.925,
+      "dec": -54.049,
+      "n_euclid_point_sources": 18934,
+      "n_cmd_selected": 1472,
+      "n_on_r4arcmin": 429,
+      "n_off_annulus": 504,
+      "expected_bg_in_r4": 80.6,
+      "excess_stars": 348.4,
+      "li_ma_sigma": 23.71,
+      "gaia_inner_halo_stars": 63,
+      "gaia_inner_median_pm_mas_yr": [
+        2.414,
+        -1.309
+      ]
+    },
+    {
+      "name": "Horologium I (79 kpc UFD)",
+      "ra": 43.882,
+      "dec": -54.119,
+      "n_euclid_point_sources": 16138,
+      "n_cmd_selected": 788,
+      "n_on_r4arcmin": 170,
+      "n_off_annulus": 367,
+      "expected_bg_in_r4": 45.0,
+      "excess_stars": 125.0,
+      "li_ma_sigma": 12.94,
+      "gaia_inner_halo_stars": 41,
+      "gaia_inner_median_pm_mas_yr": [
+        2.377,
+        -0.602
+      ]
+    },
+    {
+      "name": "Null Control Field (1.5 deg off Ret II)",
+      "ra": 56.4,
+      "dec": -54.049,
+      "n_euclid_point_sources": 14811,
+      "n_cmd_selected": 609,
+      "n_on_r4arcmin": 53,
+      "n_off_annulus": 368,
+      "expected_bg_in_r4": 58.9,
+      "excess_stars": -5.9,
+      "li_ma_sigma": -0.73,
+      "gaia_inner_halo_stars": 32,
+      "gaia_inner_median_pm_mas_yr": [
+        3.625,
+        0.022
+      ]
+    }
+  ],
+  "prong_2a_gate_pass": true,
+  "prong_2b_controls": {
+    "n_overlap_checked": 25,
+    "verified_euclid_lenses": [
+      {
+        "main_id": "[HHT2016] 80.1",
+        "otype": "LeI",
+        "ra": 64.044641,
+        "dec": -24.064573,
+        "n_euclid_components_within_4p3as": 1,
+        "brightest_mag_vis": 25.22,
+        "max_ellipticity": 0.154,
+        "has_gaia_id": false
+      },
+      {
+        "main_id": "[ASK2018] DES J0405-3308 source",
+        "otype": "LeQ",
+        "ra": 61.49916666666665,
+        "dec": -33.14761111111112,
+        "n_euclid_components_within_4p3as": 5,
+        "brightest_mag_vis": 20.36,
+        "max_ellipticity": 0.525,
+        "has_gaia_id": true
+      },
+      {
+        "main_id": "[MAC2016] M0416cl    866",
+        "otype": "LeI",
+        "ra": 64.04081,
+        "dec": -24.080076,
+        "n_euclid_components_within_4p3as": 2,
+        "brightest_mag_vis": 25.26,
+        "max_ellipticity": 0.682,
+        "has_gaia_id": false
+      },
+      {
+        "main_id": "[KIS2018] MACS J0416 88.2",
+        "otype": "LeI",
+        "ra": 64.039936,
+        "dec": -24.066618,
+        "n_euclid_components_within_4p3as": 2,
+        "brightest_mag_vis": 22.97,
+        "max_ellipticity": 0.341,
+        "has_gaia_id": false
+      }
+    ]
+  },
+  "figure": "/home/seth/Astronomy/gaia-dr4-blitz/figures/wave2_positive_controls.png"
+}

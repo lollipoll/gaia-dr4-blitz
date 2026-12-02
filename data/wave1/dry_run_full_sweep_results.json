@@ -1,0 +1,292 @@
+[
+  {
+    "source_id": 1457486023639239296,
+    "dr3_source_id": 1457486023639239296,
+    "prong": "1A_PLANET",
+    "is_sniper_vip": false,
+    "tier": "KNOWN_PLANET_RECOVERY",
+    "tier_reasons": [
+      "Matches known confirmed planet Gaia-4 b (direct_period_match (rel_diff=0.016))"
+    ],
+    "label": "PRERELEASE_GAIA4_TEST",
+    "ra_deg": 209.5063268875399,
+    "dec_deg": 31.695499700479004,
+    "g_mag": 11.908777236938477,
+    "bp_rp": null,
+    "m1_msun": 0.644,
+    "delta_chi2": 1733.9,
+    "delta_chi2_vs_acc": 1639.2,
+    "substellar_boundary_13_20mj": false,
+    "single_star_red_chi2": 3.5,
+    "keplerian_red_chi2": 1.4,
+    "keplerian": {
+      "dof": 812,
+      "chi2": 1133.2955637747878,
+      "red_chi2": 1.3956841918408716,
+      "rms_mas": 0.10090713777586567,
+      "period_day": 578.9575664015771,
+      "period_yr": 1.5850994288886435,
+      "ecc": 0.41474773575010415,
+      "tp_day": 51.26599326218938,
+      "astrometry": {
+        "d_ra_mas": -0.08562172641318415,
+        "d_dec_mas": 0.1457450356951835,
+        "plx_mas": 13.62349315449343,
+        "pmra_mas_yr": -75.53227600745967,
+        "pmdec_mas_yr": 17.965619058968844
+      },
+      "thiele_innes": {
+        "A": 0.2046100165854159,
+        "B": -0.0926463227086689,
+        "F": -0.15085485440920487,
+        "G": -0.09513533576403232
+      },
+      "campbell": {
+        "a0_mas": 0.2550871342731928,
+        "inc_deg": 120.92662841195265,
+        "omega_deg": 33.54447739524839,
+        "Omega_deg": 354.4554456443023
+      },
+      "dark_mass": {
+        "a_au": 0.018724062278334067,
+        "mass_function_msun": 2.612685962671262e-06,
+        "m2_msun": 0.010381249649825569,
+        "m2_mjup": 10.875038980044346
+      }
+    },
+    "acceleration": {
+      "dof": 817,
+      "chi2": 2772.5454422361954,
+      "red_chi2": 3.393568472749321,
+      "rms_mas": 0.1510287297047542,
+      "acc_ra_mas_yr2": -0.019137668839134037,
+      "acc_dec_mas_yr2": -0.04157745451227046
+    },
+    "skeptic_audit": {
+      "name": "PRERELEASE_GAIA4_TEST",
+      "source_id": 1457486023639239296,
+      "dr3_source_id": 1457486023639239296,
+      "ra_deg": 209.5063268875399,
+      "dec_deg": 31.695499700479004,
+      "day1_blocklisted": false,
+      "simbad": {
+        "status": "error",
+        "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+      },
+      "exoplanet_archive": {
+        "status": "error",
+        "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+      },
+      "companion_novelty": {
+        "status": "KNOWN_CONFIRMED_PLANET",
+        "eligible_for_new_planet_discovery": false,
+        "live_checks_complete": false,
+        "matched_prior": [
+          {
+            "pl_name": "Gaia-4 b",
+            "hostname": "Gaia-4",
+            "discoverymethod": "Astrometry",
+            "pl_orbper": 588.58,
+            "pl_bmassj": 11.41,
+            "source": "local_nasa_cache",
+            "match_reason": "direct_period_match (rel_diff=0.016)"
+          }
+        ],
+        "host_other_companions": [],
+        "reason": "Matches known confirmed planet Gaia-4 b (direct_period_match (rel_diff=0.016))"
+      },
+      "sed_companion_test": {
+        "dist_pc": 73.4,
+        "M_G_observed": 7.58,
+        "M_G_if_M2_single_MS": 18.0,
+        "M_G_if_M2_equal_binary_triple": 17.247,
+        "predicted_flux_ratio_single_vs_obs": 0.0001,
+        "predicted_flux_ratio_triple_vs_obs": 0.0001,
+        "cmd_overluminosity_mag": null,
+        "verdict": "SUBTELLAR_REGIME_DARK_EXPECTED"
+      },
+      "crowding_blends": {
+        "gaia": {
+          "status": "error",
+          "error": "All Gaia sync-df mirrors failed: gaia_aip: ConnectionError: HTTPSConnectionPool(host='gaia.aip.de', port=443): Max retries exceeded with url: /tap/sync (Caused by NameResolutionError(\"HTTPSConnection(host='gaia.aip.de', port=443): Failed to resolve 'gaia.aip.de' ([Errno -3] Temporary failure in name resolution)\")) | ari_heidelberg: ConnectionError: HTTPSConnectionPool(host='gaia.ari.uni-heidelberg.de', port=443): Max retries exceeded with url: /tap/sync (Caused by NameResolutionError(\"HTTPSConnection(host='gaia.ari.uni-heidelberg.de', port=443): Failed to resolve 'gaia.ari.uni-heidelberg.de' ([Errno -3] Temporary failure in name resolution)\"))"
+        },
+        "panstarrs_dr2": {
+          "status": "error",
+          "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+        }
+      },
+      "scan_geometry": {
+        "n_ccd_obs": 824,
+        "n_unique_transits": 93,
+        "baseline_yr": 4.941,
+        "axial_scan_rayleigh_R2": 0.1882,
+        "scan_geometry_flag": "GOOD_2D_COVERAGE",
+        "frac_blended_obs": 0.0,
+        "frac_multipeak_obs": 0.0
+      },
+      "jackknife_5fold": {
+        "n_folds": 5,
+        "m2_msun_min": 0.01033582700438075,
+        "m2_msun_max": 0.010887207930461114,
+        "period_day_min": 572.2531885827528,
+        "period_day_max": 583.1439070671196,
+        "a0_mas_min": 0.25256827447262226,
+        "a0_mas_max": 0.2664474402115148
+      }
+    },
+    "archival_rvs": {
+      "source_id": 1457486023639239296,
+      "ra_deg": 209.5063268875399,
+      "dec_deg": 31.695499700479004,
+      "sources": {
+        "gaia_dr3_rv": {
+          "error": "All Gaia sync-df mirrors failed: gaia_aip: ConnectionError: HTTPSConnectionPool(host='gaia.aip.de', port=443): Max retries exceeded with url: /tap/sync (Caused by NameResolutionErr"
+        },
+        "simbad_rv": {
+          "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+        }
+      }
+    },
+    "xml_path": "/home/seth/Astronomy/gaia-dr4-blitz/data/prerelease/gaia-dr4-prerelease-epoch-astrometry_2026-06-26/GAIA_DR4_PRERELEASE_EPOCH_ASTROMETRY_RAW.xml"
+  },
+  {
+    "source_id": 4318465066420528000,
+    "dr3_source_id": 4318465066420528000,
+    "prong": "1B_BH",
+    "is_sniper_vip": false,
+    "tier": "PENDING_VERIFICATION",
+    "tier_reasons": [
+      "Fail-closed: SIMBAD lookup failed"
+    ],
+    "label": "PRERELEASE_BH3_TEST",
+    "ra_deg": 294.8278492445009,
+    "dec_deg": 14.930918387643473,
+    "g_mag": 11.231087684631348,
+    "bp_rp": null,
+    "m1_msun": 0.76,
+    "delta_chi2": 3677291.5,
+    "delta_chi2_vs_acc": 983687.4,
+    "substellar_boundary_13_20mj": false,
+    "single_star_red_chi2": 6652.72,
+    "keplerian_red_chi2": 3.05,
+    "keplerian": {
+      "dof": 546,
+      "chi2": 1663.5108504263899,
+      "red_chi2": 3.0467231692791024,
+      "rms_mas": 0.14616083144092148,
+      "period_day": 4183.652187075025,
+      "period_yr": 11.454215433470294,
+      "ecc": 0.7278149212588942,
+      "tp_day": 241.86748804827147,
+      "astrometry": {
+        "d_ra_mas": 3.430455864629907,
+        "d_dec_mas": 2.5298268857984176,
+        "plx_mas": 1.6597977043225642,
+        "pmra_mas_yr": -28.34350350581947,
+        "pmdec_mas_yr": -155.17039064877224
+      },
+      "thiele_innes": {
+        "A": 2.4221491899222416,
+        "B": 10.560160014882655,
+        "F": 20.546578131092062,
+        "G": -16.909263980233735
+      },
+      "campbell": {
+        "a0_mas": 27.10990317007576,
+        "inc_deg": 110.54562517420457,
+        "omega_deg": 258.2193801099042,
+        "Omega_deg": 316.360321770938
+      },
+      "dark_mass": {
+        "a_au": 16.333257420150783,
+        "mass_function_msun": 33.21144150868346,
+        "m2_msun": 34.682901053282215,
+        "m2_mjup": 36332.610583332105
+      }
+    },
+    "acceleration": {
+      "dof": 551,
+      "chi2": 985350.901450138,
+      "red_chi2": 1788.295646914951,
+      "rms_mas": 3.5043941153004963,
+      "acc_ra_mas_yr2": -7.532614640154971,
+      "acc_dec_mas_yr2": 3.799444151348082
+    },
+    "skeptic_audit": {
+      "name": "PRERELEASE_BH3_TEST",
+      "source_id": 4318465066420528000,
+      "dr3_source_id": 4318465066420528000,
+      "ra_deg": 294.8278492445009,
+      "dec_deg": 14.930918387643473,
+      "day1_blocklisted": false,
+      "simbad": {
+        "status": "error",
+        "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+      },
+      "exoplanet_archive": {
+        "status": "error",
+        "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+      },
+      "companion_novelty": {
+        "status": "PENDING_VERIFICATION",
+        "eligible_for_new_planet_discovery": false,
+        "live_checks_complete": false,
+        "matched_prior": [],
+        "host_other_companions": [],
+        "reason": "Fail-closed: live archive lookup incomplete (nasa_exoplanet_archive=error, simbad=error)"
+      },
+      "sed_companion_test": {
+        "dist_pc": 602.48,
+        "M_G_observed": 2.331,
+        "M_G_if_M2_single_MS": -5.953,
+        "M_G_if_M2_equal_binary_triple": -5.444,
+        "predicted_flux_ratio_single_vs_obs": 2059.554,
+        "predicted_flux_ratio_triple_vs_obs": 1288.606,
+        "cmd_overluminosity_mag": null,
+        "verdict": "LUMINOUS_SINGLE_AND_TRIPLE_STRONGLY_DISFAVORED"
+      },
+      "crowding_blends": {
+        "gaia": {
+          "status": "error",
+          "error": "All Gaia sync-df mirrors failed: gaia_aip: ConnectionError: HTTPSConnectionPool(host='gaia.aip.de', port=443): Max retries exceeded with url: /tap/sync (Caused by NameResolutionError(\"HTTPSConnection(host='gaia.aip.de', port=443): Failed to resolve 'gaia.aip.de' ([Errno -3] Temporary failure in name resolution)\")) | ari_heidelberg: ConnectionError: HTTPSConnectionPool(host='gaia.ari.uni-heidelberg.de', port=443): Max retries exceeded with url: /tap/sync (Caused by NameResolutionError(\"HTTPSConnection(host='gaia.ari.uni-heidelberg.de', port=443): Failed to resolve 'gaia.ari.uni-heidelberg.de' ([Errno -3] Temporary failure in name resolution)\"))"
+        },
+        "panstarrs_dr2": {
+          "status": "error",
+          "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+        }
+      },
+      "scan_geometry": {
+        "n_ccd_obs": 558,
+        "n_unique_transits": 63,
+        "baseline_yr": 5.095,
+        "axial_scan_rayleigh_R2": 0.1301,
+        "scan_geometry_flag": "GOOD_2D_COVERAGE",
+        "frac_blended_obs": 0.0,
+        "frac_multipeak_obs": 0.0
+      },
+      "jackknife_5fold": {
+        "n_folds": 5,
+        "m2_msun_min": 34.79407734261296,
+        "m2_msun_max": 35.46317082597042,
+        "period_day_min": 4250.910435908452,
+        "period_day_max": 4531.081319085092,
+        "a0_mas_min": 27.402398269400386,
+        "a0_mas_max": 28.923558179152177
+      }
+    },
+    "archival_rvs": {
+      "source_id": 4318465066420528000,
+      "ra_deg": 294.8278492445009,
+      "dec_deg": 14.930918387643473,
+      "sources": {
+        "gaia_dr3_rv": {
+          "error": "All Gaia sync-df mirrors failed: gaia_aip: ConnectionError: HTTPSConnectionPool(host='gaia.aip.de', port=443): Max retries exceeded with url: /tap/sync (Caused by NameResolutionErr"
+        },
+        "simbad_rv": {
+          "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+        }
+      }
+    },
+    "xml_path": "/home/seth/Astronomy/gaia-dr4-blitz/data/prerelease/gaia-dr4-prerelease-epoch-astrometry_2026-06-26/GAIA_DR4_PRERELEASE_EPOCH_ASTROMETRY_RAW.xml"
+  }
+]

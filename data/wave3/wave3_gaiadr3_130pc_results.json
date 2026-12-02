@@ -1,0 +1,110 @@
+{
+  "utc": "2026-11-27T17:05:10.233851+00:00",
+  "schema": "gaiadr3",
+  "d_max_pc": 130.0,
+  "n_stars": 523549,
+  "n_raw_binaries": 15910,
+  "n_shifted_sky_chance": 12,
+  "n_3d_rv_vetoed": 291,
+  "n_clean_binaries": 4602,
+  "newtonian_null_control": {
+    "thermal": {
+      "n_core": 2230,
+      "median_vtilde_obs": 0.5214,
+      "median_vtilde_newton": 0.5501,
+      "median_ratio": 0.9478,
+      "gamma_g_mle": 1.025,
+      "gamma_g_1sigma": 0.005,
+      "frac_high_tail_gt1p4": 0.0062
+    },
+    "hwang2022": {
+      "n_core": 2230,
+      "median_vtilde_obs": 0.5214,
+      "median_vtilde_newton": 0.5543,
+      "median_ratio": 0.9406,
+      "gamma_g_mle": 1.025,
+      "gamma_g_1sigma": 0.005,
+      "frac_high_tail_gt1p4": 0.0062
+    },
+    "joint_2d": {
+      "n_core": 2230,
+      "gamma_g_best": 1.03,
+      "ecc_alpha_best": 1.15
+    }
+  },
+  "separation_profile": [
+    {
+      "s_lo_au": 200,
+      "s_hi_au": 500,
+      "s_mid_au": 316.2,
+      "n_core": 1067,
+      "alpha_hwang22": 0.85,
+      "gamma_g_thermal": 1.005,
+      "gamma_g_hwang22": 1.005,
+      "gamma_g_1sigma": 0.0075,
+      "mond_efe_pred": 1.0,
+      "max_persp_vel_kms": 0.0013
+    },
+    {
+      "s_lo_au": 500,
+      "s_hi_au": 1000,
+      "s_mid_au": 707.1,
+      "n_core": 1163,
+      "alpha_hwang22": 0.97,
+      "gamma_g_thermal": 1.035,
+      "gamma_g_hwang22": 1.04,
+      "gamma_g_1sigma": 0.0125,
+      "mond_efe_pred": 1.0,
+      "max_persp_vel_kms": 0.0025
+    },
+    {
+      "s_lo_au": 1000,
+      "s_hi_au": 2000,
+      "s_mid_au": 1414.2,
+      "n_core": 888,
+      "alpha_hwang22": 1.07,
+      "gamma_g_thermal": 1.005,
+      "gamma_g_hwang22": 1.005,
+      "gamma_g_1sigma": 0.005,
+      "mond_efe_pred": 1.001,
+      "max_persp_vel_kms": 0.0054
+    },
+    {
+      "s_lo_au": 2000,
+      "s_hi_au": 4000,
+      "s_mid_au": 2828.4,
+      "n_core": 640,
+      "alpha_hwang22": 1.16,
+      "gamma_g_thermal": 1.065,
+      "gamma_g_hwang22": 1.065,
+      "gamma_g_1sigma": 0.005,
+      "mond_efe_pred": 1.013,
+      "max_persp_vel_kms": 0.0108
+    },
+    {
+      "s_lo_au": 4000,
+      "s_hi_au": 10000,
+      "s_mid_au": 6324.6,
+      "n_core": 463,
+      "alpha_hwang22": 1.24,
+      "gamma_g_thermal": 1.115,
+      "gamma_g_hwang22": 1.12,
+      "gamma_g_1sigma": 0.01,
+      "mond_efe_pred": 1.111,
+      "max_persp_vel_kms": 0.0235
+    },
+    {
+      "s_lo_au": 10000,
+      "s_hi_au": 25000,
+      "s_mid_au": 15811.4,
+      "n_core": 177,
+      "alpha_hwang22": 1.3,
+      "gamma_g_thermal": 1.14,
+      "gamma_g_hwang22": 1.16,
+      "gamma_g_1sigma": 0.0225,
+      "mond_efe_pred": 1.176,
+      "max_persp_vel_kms": 0.0563
+    }
+  ],
+  "figure": "/home/seth/Astronomy/gaia-dr4-blitz/figures/wave3_referee_gaiadr3_130pc.png"
+}
