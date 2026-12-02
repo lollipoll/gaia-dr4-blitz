@@ -1,0 +1,15 @@
+I discovered two more cold giant planet candidates in today's ESA Gaia DR4 release using Gemini 4 Neon/Antigravity — nicknamed "Queen Wilma" and "Wilma's Shadow" after my dog Wilma!
+
+1) HD 17591 b ("Queen Wilma") — Cassiopeia, 98 light-years away:
+   • ~2.3x Jupiter's mass on a ~13.5-year orbit (~5.9x Earth's distance from the Sun, ~ -253 F)
+   • Orbits a bright Sun-like star easily visible in binoculars — a genuine cold Jupiter analog!
+   • Independently backed by 1,458 Gaia DR4 measurements, 25 years of Hipparcos tracking, and archival 3.8-m speckle imaging ruling out close hidden stars.
+
+2) HD 189987 Ab ("Wilma's Shadow") — Aquila, 127 light-years away:
+   • ~5.2–6.4x Jupiter's mass on a ~15–35 year deep-freeze orbit (~6–9x Earth's distance from the Sun, ~ -330 F)
+   • Hides inside a known double-star binary (200x Earth's distance from the Sun between the two stars) — two suns in its sky!
+   • Exact gravity and acceleration-change physics prove the outer star supplies under 5% of the pull, while 15 archival ESO HARPS spectra strongly disfavor brown-dwarf/binary impostors (though we transparently note that the 4.35-year spectrum span relies heavily on an early 2006 epoch, so new multi-year spectra will nail down the exact orbit).
+
+Neither planet appeared in ESA's official 9,595-object Gaia DR4 exoplanet candidate table. Because both orbits are longer than Gaia DR4's 5.0-year measurement span and await multi-year radial-velocity curve confirmation, both are rigorously classified as high-confidence planet candidates.
+
+Credit to ESA/Gaia/DPAC, Hipparcos/HGCA (Brandt+21; Kervella+22), ESO HARPS, and USNO INT4. Full PDF paper, raw data, plots, and offline joint replay code: https://github.com/lollipoll/gaia-dr4-blitz/releases/tag/v-queen-wilma-and-shadow-20261202

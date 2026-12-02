@@ -22,6 +22,7 @@ import hashlib
 import json
 import math
 import os
+import re
 import shutil
 import subprocess
 import textwrap
@@ -54,9 +55,27 @@ def latex_escape(text: str) -> str:
         "}": r"\}",
         "~": r"\textasciitilde{}",
         "^": r"\textasciicircum{}",
+        "<": r"\textless{}",
+        ">": r"\textgreater{}",
+        "|": r"\textbar{}",
     }
     out = str(text)
-    for k, v in repls.items():
+    # Apply single-pass replacement so newly introduced braces/backslashes are never re-escaped
+    out = "".join(repls.get(ch, ch) for ch in out)
+    # Cleanly map common math/typographic Unicode glyphs if present
+    uni_map = {
+        "±": r"$\pm$",
+        "≤": r"$\le$",
+        "≥": r"$\ge$",
+        "σ": r"$\sigma$",
+        "Δ": r"$\Delta$",
+        "χ": r"$\chi$",
+        "×": r"$\times$",
+        "°": r"$^\circ$",
+        "–": "--",
+        "—": "---",
+    }
+    for k, v in uni_map.items():
         out = out.replace(k, v)
     return out
 
@@ -149,27 +168,29 @@ def build_social_hero_card(spec: dict[str, Any], main_fig_path: Path, out_png: P
 
 def _build_latex_table(spec: dict[str, Any]) -> str:
     """Build either a full-width multi-object catalog table* or a single-object parameter table."""
-    objects = spec.get("objects")
+    objects = spec.get("objects") or spec.get("table_rows")
     if objects:
-        cols = spec.get("object_columns") or list(objects[0].keys())
+        cols = spec.get("object_columns") or spec.get("table_columns") or list(objects[0].keys())
         col_spec = "l" * len(cols)
         header = " & ".join(f"\\textbf{{{latex_escape(c)}}}" for c in cols) + r" \\"
         rows = "\n".join(
             " & ".join(latex_escape(str(obj.get(c, ""))) for c in cols) + r" \\"
             for obj in objects
         )
-        cap = latex_escape(spec.get("table_caption", "Catalog of Verified Gaia DR4 Discoveries"))
+        cap = latex_escape(spec.get("table_caption", "Summary of Verified Gaia DR4 Parameters"))
         return rf"""\begin{{table*}}[t]
 \centering
-\small
+\footnotesize
 \caption{{{cap}}}
+\resizebox{{\textwidth}}{{!}}{{%
 \begin{{tabular}}{{{col_spec}}}
 \toprule
 {header}
 \midrule
 {rows}
 \bottomrule
-\end{{tabular}}
+\end{{tabular}}%
+}}
 \end{{table*}}"""
 
     table_rows = "\n".join(
@@ -204,7 +225,10 @@ def write_latex_and_compile_pdf(spec: dict[str, Any], main_fig_path: Path, out_d
     date_str = datetime.now(timezone.utc).strftime("%B %d, %Y")
 
     tex = rf"""\documentclass[10pt,twocolumn]{{article}}
-\usepackage[margin=0.72in]{{geometry}}
+\usepackage[T1]{{fontenc}}
+\usepackage{{lmodern}}
+\usepackage[utf8]{{inputenc}}
+\usepackage[margin=0.66in]{{geometry}}
 \usepackage{{graphicx}}
 \usepackage{{amsmath,amssymb}}
 \usepackage{{booktabs}}
@@ -236,13 +260,15 @@ def write_latex_and_compile_pdf(spec: dict[str, Any], main_fig_path: Path, out_d
 
 \begin{{figure*}}[t]
 \centering
-\includegraphics[width=0.94\textwidth]{{{fig_local_name}}}
+\includegraphics[width=0.92\textwidth]{{{fig_local_name}}}
 \caption{{{latex_escape(spec.get('figure_caption', 'Primary diagnostic and verification figure.'))}}}
 \end{{figure*}}
 
 \section{{Independent Skeptic Verification and Systematics}}
 All findings passed our self-contained archival proof protocol prior to release:
 \begin{{itemize}}
+\setlength{{\itemsep}}{{2pt}}
+\setlength{{\parskip}}{{0pt}}
 {skeptic_items}
 \end{{itemize}}
 
@@ -261,7 +287,10 @@ This work was produced through an iterative human--AI research workflow utilizin
     # Concise <=1,500-word Research Note of the AAS (RNAAS) template
     rnaas_tex = rf"""% Research Notes of the AAS (RNAAS) Concise Draft (<= 1,500 words, 1 figure/table)
 \documentclass[twocolumn]{{article}}
-\usepackage[margin=0.75in]{{geometry}}
+\usepackage[T1]{{fontenc}}
+\usepackage{{lmodern}}
+\usepackage[utf8]{{inputenc}}
+\usepackage[margin=0.72in]{{geometry}}
 \usepackage{{graphicx,booktabs,amsmath}}
 \title{{{latex_escape(spec['paper_title'])}}}
 \author{{{author} (with {models})}}
@@ -313,22 +342,49 @@ def write_twitter_and_upload_checklist(spec: dict[str, Any], out_dir: Path) -> t
     paths = []
     summary_lines = [f"# X / Twitter Thread Kit: {spec['release_id']}\n"]
 
-    # Copy & re-encode assigned Wilma photo via Pillow so EXIF/GPS metadata is guaranteed stripped
-    wilma_dest: Path | None = None
-    wilma_src_str = str(spec.get("wilma_photo", "")).strip()
-    if wilma_src_str and Path(wilma_src_str).exists():
-        wsrc = Path(wilma_src_str)
-        ext = wsrc.suffix.lower()
-        wilma_dest = out_dir / f"wilma_photo{ext}"
-        try:
-            with Image.open(wsrc) as im:
-                clean_im = im.convert("RGB") if ext in (".jpg", ".jpeg") else im.copy()
-                if ext in (".jpg", ".jpeg"):
-                    clean_im.save(wilma_dest, format="JPEG", quality=92, optimize=True)
-                else:
-                    clean_im.save(wilma_dest)
-        except Exception:
-            shutil.copy2(wsrc, wilma_dest)
+    # Copy & re-encode assigned Wilma photo(s) via Pillow so EXIF/GPS metadata is guaranteed stripped
+    wilma_dests: list[Path] = []
+    raw_wilma_list = spec.get("wilma_photos") or []
+    if raw_wilma_list:
+        for item in raw_wilma_list:
+            if isinstance(item, dict):
+                wsrc = Path(str(item["src"]))
+                out_name = str(item.get("filename") or wsrc.name)
+            else:
+                wsrc = Path(str(item))
+                out_name = wsrc.name
+            if not wsrc.exists():
+                continue
+            wdest = out_dir / out_name
+            ext = wsrc.suffix.lower()
+            try:
+                from PIL import ImageOps
+                with Image.open(wsrc) as im:
+                    clean_im = ImageOps.exif_transpose(im).convert("RGB") if ext in (".jpg", ".jpeg") else ImageOps.exif_transpose(im).copy()
+                    if ext in (".jpg", ".jpeg"):
+                        clean_im.save(wdest, format="JPEG", quality=92, optimize=True)
+                    else:
+                        clean_im.save(wdest)
+            except Exception:
+                shutil.copy2(wsrc, wdest)
+            wilma_dests.append(wdest)
+    else:
+        wilma_src_str = str(spec.get("wilma_photo", "")).strip()
+        if wilma_src_str and Path(wilma_src_str).exists():
+            wsrc = Path(wilma_src_str)
+            ext = wsrc.suffix.lower()
+            wdest = out_dir / f"wilma_photo{ext}"
+            try:
+                from PIL import ImageOps
+                with Image.open(wsrc) as im:
+                    clean_im = ImageOps.exif_transpose(im).convert("RGB") if ext in (".jpg", ".jpeg") else ImageOps.exif_transpose(im).copy()
+                    if ext in (".jpg", ".jpeg"):
+                        clean_im.save(wdest, format="JPEG", quality=92, optimize=True)
+                    else:
+                        clean_im.save(wdest)
+            except Exception:
+                shutil.copy2(wsrc, wdest)
+            wilma_dests.append(wdest)
 
     # Save single combined long_post.txt for X Premium users
     long_post = str(spec.get("long_post", "")).strip()
@@ -349,7 +405,8 @@ def write_twitter_and_upload_checklist(spec: dict[str, Any], out_dir: Path) -> t
     tco_dummy = "https://t.co/1234567890"  # 23 chars (standard X t.co URL length)
     for i, tw in enumerate(tweets, 1):
         tw_clean = tw.strip()
-        rendered_len = len(tw_clean.replace("[LINK]", tco_dummy))
+        rendered_text = re.sub(r"https?://\S+", tco_dummy, tw_clean.replace("[LINK]", tco_dummy))
+        rendered_len = len(rendered_text)
         p = out_dir / f"tweet_{i}.txt"
         p.write_text(tw_clean + "\n", encoding="utf-8")
         paths.append(p)
@@ -377,12 +434,14 @@ def write_twitter_and_upload_checklist(spec: dict[str, Any], out_dir: Path) -> t
         spec.get("abstract", ""),
         "",
     ]
-    if spec.get("objects") and spec.get("object_columns"):
-        cols = spec["object_columns"]
-        gh_lines.append("## Objects Included")
+    tbl_rows = spec.get("objects") or spec.get("table_rows")
+    tbl_cols = spec.get("object_columns") or spec.get("table_columns")
+    if tbl_rows and tbl_cols:
+        cols = tbl_cols
+        gh_lines.append("## Summary Parameter Table")
         gh_lines.append("| " + " | ".join(cols) + " |")
         gh_lines.append("| " + " | ".join(["---"] * len(cols)) + " |")
-        for row in spec["objects"]:
+        for row in tbl_rows:
             gh_lines.append("| " + " | ".join(str(row.get(c, "—")) for c in cols) + " |")
         gh_lines.append("")
     if spec.get("claim_mode") == "candidate" and spec.get("planet_entries"):
@@ -411,11 +470,11 @@ def write_twitter_and_upload_checklist(spec: dict[str, Any], out_dir: Path) -> t
     gh_notes_path.write_text("\n".join(gh_lines) + "\n", encoding="utf-8")
 
     keywords = ", ".join(spec.get("keywords", ["Gaia DR4", "Exoplanets", "Astrometry", "Astrophysics", "AI-assisted science"]))
-    wilma_line = (
-        f"- **Attach Wilma Photo to Tweet 1:** `{wilma_dest}` (auto-selected unused photo from `publishing/wilma_photos/`)\n"
-        if wilma_dest
-        else "- **Attach Wilma Photo to Tweet 1:** *(Drop unused Wilma photos into `publishing/wilma_photos/` to auto-attach for confirmed discoveries!)*\n"
-    )
+    if wilma_dests:
+        wilma_paths_str = ", ".join(f"`{p}`" for p in wilma_dests)
+        wilma_line = f"- **Attach Wilma Photo(s) / Combined Hero Card to Tweet 1:** {wilma_paths_str} (EXIF-stripped) or combined card `{out_dir / 'social_hero_card.png'}`\n"
+    else:
+        wilma_line = "- **Attach Wilma Photo to Tweet 1:** *(Drop unused Wilma photos into `publishing/wilma_photos/` to auto-attach for confirmed discoveries!)*\n"
     long_line = f"- **Or Copy Single Combined Post (X Premium):** `clip.exe < {long_post_path}`\n" if long_post_path else ""
     checklist = f"""# 60-Second Human Sign-Off & Upload Checklist: `{spec['release_id']}`
 
@@ -578,6 +637,7 @@ def create_reproducibility_zip(
     include_code: bool = True,
     expected_labels: list[str] | None = None,
     strict: bool = False,
+    custom_replay_source: str | None = None,
 ) -> Path:
     zpath = out_dir / "reproducibility_bundle.zip"
     manifest: dict[str, str] = {}
@@ -635,7 +695,7 @@ def create_reproducibility_zip(
                     zf.write(cp, arcname=arc)
                     manifest[arc] = hashlib.sha256(cp.read_bytes()).hexdigest()
                     used_arcnames.add(arc)
-            replay_src = _build_replay_script_source().encode("utf-8")
+            replay_src = (custom_replay_source if custom_replay_source is not None else _build_replay_script_source()).encode("utf-8")
             zf.writestr("replay.py", replay_src)
             manifest["replay.py"] = hashlib.sha256(replay_src).hexdigest()
             req_bytes = _pinned_requirements_text().encode("utf-8")
@@ -684,8 +744,15 @@ def _sanitize_spec_for_disk(spec: dict[str, Any]) -> dict[str, Any]:
             ]
         elif k == "panel_figures":
             clean[k] = [Path(str(p)).name for p in (v or [])]
-        elif k in ("wilma_photo", "main_figure") and isinstance(v, str) and v:
+        elif k in ("wilma_photo", "main_figure", "custom_social_hero_card") and isinstance(v, str) and v:
             clean[k] = Path(v).name
+        elif k == "wilma_photos" and isinstance(v, list):
+            clean[k] = [
+                (item.get("filename") or Path(str(item["src"])).name) if isinstance(item, dict) else Path(str(item)).name
+                for item in v
+            ]
+        elif k == "custom_replay_script":
+            clean[k] = "<custom_replay.py>"
         elif isinstance(v, str) and root_str in v:
             clean[k] = v.replace(root_str + "/", "")
         else:
@@ -715,14 +782,24 @@ def compile_release(spec: dict[str, Any]) -> dict[str, Any]:
             f"Release '{rid}' has neither valid panel_figures nor an existing main_figure!"
         )
 
-    hero = build_social_hero_card(spec, main_fig_path, out_dir / "social_hero_card.png")
+    custom_hero = spec.get("custom_social_hero_card")
+    if custom_hero and Path(str(custom_hero)).exists():
+        hero = out_dir / "social_hero_card.png"
+        if Path(str(custom_hero)).resolve() != hero.resolve():
+            shutil.copy2(str(custom_hero), hero)
+    else:
+        hero = build_social_hero_card(spec, main_fig_path, out_dir / "social_hero_card.png")
     tex_path, pdf_path, rnaas_path = write_latex_and_compile_pdf(spec, main_fig_path, out_dir)
     tweet_paths, chk_path = write_twitter_and_upload_checklist(spec, out_dir)
+    custom_replay_src = spec.get("custom_replay_script")
+    if isinstance(custom_replay_src, str) and len(custom_replay_src) < 300 and Path(custom_replay_src).exists():
+        custom_replay_src = Path(custom_replay_src).read_text(encoding="utf-8")
     zpath = create_reproducibility_zip(
         out_dir,
         spec.get("bundle_files", []),
         expected_labels=spec.get("expected_labels"),
         strict=bool(spec.get("strict_bundle", False)),
+        custom_replay_source=custom_replay_src,
     )
 
     replay_output: str | None = None

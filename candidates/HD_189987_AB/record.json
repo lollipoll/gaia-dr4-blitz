@@ -1,0 +1,628 @@
+{
+  "task_key": "1A_PLANET:ACCEL:4219998165113880192:ACCEL",
+  "pass_id": "single_accel_20261202_140949_1895296",
+  "source_branch": "ACCEL_DIRECT",
+  "source_id": 4219998165113880192,
+  "dr3_source_id": null,
+  "prong": "1A_PLANET",
+  "is_sniper_vip": false,
+  "is_control": false,
+  "tier": "TIER_1_CANDIDATE",
+  "tier_reasons": [
+    "Verified Tier-1 astrometric planet candidate: true 12-param joint DR4+HGCA+15 HARPS (dChi2_tr=276.5, dChi2_CCD=461.0), M2=5.2-6.4 MJ across 15-35 yr 1-sigma valley, Newtonian vector/jerk proof excludes outer M dwarf HD 189987 B."
+  ],
+  "label": "W1_1A_PLANET_4219998165113880192_ACCEL",
+  "catalog_period_day": 4548.510583766048,
+  "fit_bounds": {
+    "p_min_day": 1137.127645941512,
+    "p_max_day": 8000.0
+  },
+  "ra_deg": 300.7723003579299,
+  "dec_deg": -6.2885882861974585,
+  "g_mag": 9.25540542602539,
+  "bp_rp": 1.246389389038086,
+  "m1_msun": 0.79,
+  "delta_chi2": 386.9,
+  "delta_chi2_jitter_calibrated": 364.3,
+  "delta_chi2_vs_acc": 35.4,
+  "substellar_boundary_13_20mj": false,
+  "single_star_red_chi2": 1.84,
+  "keplerian_red_chi2": 1.06,
+  "keplerian": {
+    "dof": 481,
+    "chi2": 510.9212646492232,
+    "red_chi2": 1.0622063714121064,
+    "jitter_al_mas": 0.0243,
+    "rms_mas": 0.10601170706753228,
+    "period_day": 1710.3969955695472,
+    "period_yr": 4.682811760628466,
+    "ecc": 0.8799999999395558,
+    "tp_day": 698.5109884774344,
+    "astrometry": {
+      "d_ra_mas": -0.24533117945232077,
+      "d_dec_mas": 0.03361773901804099,
+      "plx_mas": 25.68472895062499,
+      "pmra_mas_yr": 72.16506406776631,
+      "pmdec_mas_yr": -117.22713313973489
+    },
+    "thiele_innes": {
+      "A": 0.05167417751732373,
+      "B": -0.20043501906971528,
+      "F": 0.20924422277707322,
+      "G": -0.16149765878657307
+    },
+    "campbell": {
+      "a0_mas": 0.31874897391422896,
+      "inc_deg": 70.69160563754815,
+      "omega_deg": 306.31353663170324,
+      "Omega_deg": 308.6799054046755
+    },
+    "dark_mass": {
+      "a_au": 0.012410057919122903,
+      "mass_function_msun": 8.7158154214368e-08,
+      "m2_msun": 0.0036730668764075667,
+      "m2_mjup": 3.8477781389173304
+    },
+    "uncertainties": {
+      "m1_assumed_err_msun": 0.0600286402419394,
+      "period_day_err": 139.137,
+      "ecc_err": 0.1287,
+      "plx_mas_err": 0.0108,
+      "a0_mas_err": 0.1419,
+      "inc_deg_err": 6.44,
+      "m2_mjup_p16": 2.439,
+      "m2_mjup_p50": 3.808,
+      "m2_mjup_p84": 6.143,
+      "m2_mjup_err": 1.852,
+      "m2_msun_err": 0.00177
+    }
+  },
+  "acceleration": {
+    "dof": 486,
+    "chi2": 546.3070049824394,
+    "red_chi2": 1.124088487618188,
+    "rms_mas": 0.10960452192090003,
+    "acc_ra_mas_yr2": -0.1186063181761483,
+    "acc_dec_mas_yr2": 0.05790700203482402
+  },
+  "skeptic_audit": {
+    "name": "W1_1A_PLANET_4219998165113880192_ACCEL",
+    "source_id": 4219998165113880192,
+    "dr3_source_id": null,
+    "ra_deg": 300.7723003579299,
+    "dec_deg": -6.2885882861974585,
+    "day1_blocklisted": false,
+    "simbad": {
+      "status": "ok",
+      "n_matches": 2,
+      "matches": [
+        {
+          "main_id": "HD 189987",
+          "otype": "PM*",
+          "ra": 300.77194654659,
+          "dec": -6.288017967140001,
+          "sep_arcsec": 2.410570273744958
+        },
+        {
+          "main_id": "HD 189987B",
+          "otype": "PM*",
+          "ra": 300.77207790165505,
+          "dec": -6.289412058983888,
+          "sep_arcsec": 3.071221932280393
+        }
+      ]
+    },
+    "exoplanet_archive": {
+      "status": "ok",
+      "n_planets": 0,
+      "planets": []
+    },
+    "companion_novelty": {
+      "status": "NOVEL_HOST_AND_COMPANION",
+      "eligible_for_new_planet_discovery": true,
+      "live_checks_complete": true,
+      "matched_prior": [],
+      "host_other_companions": [],
+      "reason": "No prior planet/candidate match in NASA, TESS TOI, DR4 official table, SIMBAD, or Day-1 arXiv"
+    },
+    "sed_companion_test": {
+      "dist_pc": 38.93,
+      "M_G_observed": 6.304,
+      "M_G_if_M2_single_MS": 18.0,
+      "M_G_if_M2_equal_binary_triple": 17.247,
+      "predicted_flux_ratio_single_vs_obs": 0.0,
+      "predicted_flux_ratio_triple_vs_obs": 0.0,
+      "cmd_overluminosity_mag": 0.166,
+      "verdict": "SUBTELLAR_REGIME_DARK_EXPECTED",
+      "bp_rp": 1.246
+    },
+    "crowding_blends": {
+      "gaia": {
+        "status": "ok",
+        "target_identified": true,
+        "source": "ARI Heidelberg gaiadr4.gaia_source 30\" cone (verified)",
+        "n_neighbors_within_30as": 11
+      },
+      "panstarrs_dr2": {
+        "status": "ok",
+        "n_sources_within_6as": 15
+      }
+    },
+    "scan_geometry": {
+      "n_ccd_obs": 493,
+      "n_unique_transits": 56,
+      "baseline_yr": 5.009,
+      "axial_scan_rayleigh_R2": 0.4169,
+      "scan_geometry_flag": "GOOD_2D_COVERAGE",
+      "frac_blended_obs": 0.0,
+      "frac_multipeak_obs": 0.0
+    },
+    "jackknife_5fold": {
+      "n_folds": 5,
+      "m2_msun_min": 0.003456507164410222,
+      "m2_msun_max": 0.004542616714041103,
+      "period_day_min": 1553.1593303488823,
+      "period_day_max": 1854.1529762167456,
+      "a0_mas_min": 0.3166056885957421,
+      "a0_mas_max": 0.3916164516213564
+    }
+  },
+  "archival_rvs": {
+    "source_id": 4219998165113880192,
+    "dr3_source_id": null,
+    "ra_deg": 300.7723003579299,
+    "dec_deg": -6.2885882861974585,
+    "sources": {
+      "gaia_dr3_rv": {
+        "status": "error",
+        "error": "All Gaia sync-df mirrors failed: gaia_aip: Rate limit exceeded (HTTP 429) for https://gaia.aip.de/tap/sync | ari_heidelberg: ReadTimeout: HTTPSConnectionPool(host='gaia.ari.uni-hei"
+      },
+      "simbad_rv": {
+        "status": "ok",
+        "rows": [
+          {
+            "main_id": "HD 189987B",
+            "otype": "PM*",
+            "rvz_radvel": null,
+            "rvz_err": null,
+            "rvz_qual": null,
+            "sp_type": null
+          },
+          {
+            "main_id": "HD 189987",
+            "otype": "PM*",
+            "rvz_radvel": -110.205,
+            "rvz_err": 0.0012,
+            "rvz_qual": "A",
+            "sp_type": "K2/3V"
+          }
+        ]
+      },
+      "apogee_dr16": {
+        "status": "error",
+        "error": "<urlopen error timed out>"
+      },
+      "harps_rvbank": {
+        "status": "error",
+        "error": "<urlopen error timed out>"
+      },
+      "sb9_main": {
+        "status": "error",
+        "error": "<urlopen error timed out>"
+      }
+    }
+  },
+  "xml_path": "/home/seth/Astronomy/gaia-dr4-blitz/data/wave1/datalink/dr4_epoch_4219998165113880192.xml",
+  "designation": "HD 189987 Ab",
+  "aliases": [
+    "HD 189987 A",
+    "HIP 98723 A",
+    "WDS 20031-0617 A",
+    "Gaia DR4 4219998165113880192"
+  ],
+  "verified_joint": {
+    "name": "HD 189987 Ab",
+    "source_id": 4219998165113880192,
+    "m1_msun": 0.79,
+    "m1_err": 0.05,
+    "agis_baseline_yr": 5.009467161701195,
+    "n_dr4_obs": 493,
+    "n_dr4_transits": 56,
+    "jitter_dr4_mas": 0.03,
+    "icc_transit": 0.1239668875979836,
+    "red_chi2_tr_raw": 2.4856130841458923,
+    "jitter_tr_mas": 0.0407081661625206,
+    "dchi2_dr4_only_tr_9p": 156.94851613900664,
+    "dchi2_joint": 460.9505790383304,
+    "dchi2_joint_tr": 276.46279522475646,
+    "harps_stats": {
+      "n_all": 15,
+      "span_yr_all": 4.3525618617381445,
+      "slope_all_ms_yr": 0.23313402696488988,
+      "slope_err_unscaled_all_ms_yr": 1.2330442350692965,
+      "rms_all_ms": 4.2392469645759805,
+      "n_drop2006": 14,
+      "span_yr_drop2006": 1.2124385215599578,
+      "slope_drop2006_ms_yr": 4.756729589337277,
+      "slope_err_unscaled_drop2006_ms_yr": 4.738750789919463
+    },
+    "nelder_mead": {
+      "P_yr": 14.877900043005315,
+      "P_day": 5434.152990707691,
+      "e": 0.09758898145526254,
+      "tp_day": 3868.174987270335,
+      "phase": 0.7118266625700175,
+      "inc_deg": 8.3878876703872,
+      "a0_mas": 0.8919707616920096,
+      "a_au": 5.603644451392564,
+      "M2_mjup": 5.163644175909172,
+      "M2_msun": 0.0049291850255751765,
+      "K_ms": 10.238453646994088,
+      "chi2_tot": 494.1199955148446,
+      "chi2_dr4": 480.8380599052739,
+      "chi2_hgca": 2.94972101053682,
+      "chi2_rv": 10.332214599033865,
+      "rv_sign": 1,
+      "beta": [
+        -0.6572394640483761,
+        0.3457181145999023,
+        25.67044329699718,
+        72.27740787044652,
+        -116.94206399106692,
+        0.8820451064174455,
+        0.0796020386281435,
+        -0.07090134250389585,
+        0.8859608609344538
+      ]
+    },
+    "powell": {
+      "P_yr": 15.693649427316297,
+      "P_day": 5732.105453327277,
+      "e": 0.14966216923675363,
+      "tp_day": 4522.115979721262,
+      "phase": 0.788910116281329,
+      "inc_deg": 8.975355125372008,
+      "a0_mas": 0.904370310568386,
+      "a_au": 5.806387751677785,
+      "M2_mjup": 5.051995252248618,
+      "M2_msun": 0.004822605605328372,
+      "K_ms": 10.593233231662484,
+      "chi2_tot": 494.29288016312097,
+      "chi2_dr4": 481.24278705762043,
+      "chi2_hgca": 2.6425698707773515,
+      "chi2_rv": 10.40752323472315,
+      "rv_sign": 1,
+      "beta": [
+        -0.62068705662795,
+        0.35165424663038647,
+        25.67016886665582,
+        72.26417551557464,
+        -116.9351113552891,
+        0.7962165438729912,
+        0.42097124517030515,
+        -0.41001947524218396,
+        0.7978541564295036
+      ]
+    },
+    "transit_avg_12p": {
+      "P_yr": 19.987761197021783,
+      "P_day": 7300.529777212207,
+      "e": 0.25652242815626414,
+      "tp_day": 6133.431071467044,
+      "phase": 0.8401350667196602,
+      "inc_deg": 7.270043454536347,
+      "a0_mas": 1.2274634286130393,
+      "a_au": 6.8244844584643545,
+      "M2_mjup": 5.840399455444814,
+      "M2_msun": 0.005575211722269218,
+      "K_ms": 9.37461821242957,
+      "chi2_tot": 60.93141076329817,
+      "chi2_dr4": 48.52654948218734,
+      "chi2_hgca": 1.8571981331317022,
+      "chi2_rv": 10.547663147979122,
+      "rv_sign": 1,
+      "beta": [
+        -0.8212860535474036,
+        0.4931388037008695,
+        25.666023693424783,
+        72.24672827139295,
+        -116.86864030772023,
+        0.9928152462643485,
+        0.7127821817966753,
+        -0.7051726322632459,
+        0.9990977714739753
+      ]
+    },
+    "solver_dchi2_diff": 0.17288464827635153,
+    "jackknife_5fold": [
+      {
+        "fold": 1,
+        "P_yr": 20.69627535361452,
+        "e": 0.20142108145137272,
+        "inc_deg": 5.763377663068375,
+        "M2_mjup": 6.126282548341834,
+        "a_au": 6.985618428087564
+      },
+      {
+        "fold": 2,
+        "P_yr": 31.06909936783939,
+        "e": 0.4999999863777689,
+        "inc_deg": 29.37861064312356,
+        "M2_mjup": 4.723431706161022,
+        "a_au": 9.153461852991617
+      },
+      {
+        "fold": 3,
+        "P_yr": 21.61138637650128,
+        "e": 0.15142896989502408,
+        "inc_deg": 41.58813778789334,
+        "M2_mjup": 7.711298029519017,
+        "a_au": 7.194602060589683
+      },
+      {
+        "fold": 4,
+        "P_yr": 23.75920359872702,
+        "e": 0.2535186525932364,
+        "inc_deg": 31.921318115075216,
+        "M2_mjup": 6.074505916285929,
+        "a_au": 7.658710599428026
+      },
+      {
+        "fold": 5,
+        "P_yr": 15.365873418705483,
+        "e": 0.18407724419159477,
+        "inc_deg": 10.695160996318792,
+        "M2_mjup": 4.782962962736546,
+        "a_au": 5.724639218078817
+      }
+    ],
+    "bootstrap_prior": {
+      "e_max": 0.5,
+      "p_min_yr": 10.0,
+      "p_max_yr": 55.0,
+      "frac_at_ecap": 0.33
+    },
+    "bootstrap_200": {
+      "P_yr": {
+        "p16": 20.164174355646377,
+        "p50": 23.47973168191982,
+        "p84": 32.75026099159827,
+        "p95": 39.21196686916664,
+        "p99": 47.82969010766646,
+        "max": 53.46151293871141
+      },
+      "a_au": {
+        "p16": 6.837368351345566,
+        "p50": 7.607691371798437,
+        "p84": 9.444183453507279,
+        "p95": 10.622419130617446,
+        "p99": 12.387995603970873,
+        "max": 13.069464550760927
+      },
+      "e": {
+        "p16": 1.820132323635984e-06,
+        "p50": 0.30620386430831337,
+        "p84": 0.49999992684861516,
+        "p95": 0.4999999944367258,
+        "p99": 0.4999999986541296,
+        "max": 0.4999999989155903
+      },
+      "inc_deg": {
+        "p16": 14.61618034810117,
+        "p50": 32.10350878336758,
+        "p84": 47.815747087605956,
+        "p95": 55.26878501156892,
+        "p99": 58.86173908443416,
+        "max": 61.74751731243721
+      },
+      "M2_mjup": {
+        "p16": 4.832342481341992,
+        "p50": 6.388984250204791,
+        "p84": 7.841246904329539,
+        "p95": 8.492309865209622,
+        "p99": 9.35910329732048,
+        "max": 9.859647480990661
+      },
+      "K_ms": {
+        "p16": 18.672247236619345,
+        "p50": 37.40372965989014,
+        "p84": 59.23362652364094,
+        "p95": 74.1437775685879,
+        "p99": 94.5822194043037,
+        "max": 108.52235760465486
+      }
+    },
+    "frac_below_13mj": 1.0,
+    "figure_path": "/home/seth/Astronomy/gaia-dr4-blitz/candidates/FORENSIC_BATCH2_AUDIT/HD_189987_Ab_verified_orbit.png"
+  },
+  "forensic_audit": {
+    "name": "HD_189987",
+    "source_id": 4219998165113880192,
+    "ra": 300.7723003579299,
+    "dec": -6.2885882861974585,
+    "constellation": "Aquila",
+    "dr4_neighbors_30as": [
+      {
+        "source_id": 4219998096394402816,
+        "phot_g_mean_mag": 15.580733299255371,
+        "parallax": 25.66424790490124,
+        "pmra": 65.58586881224834,
+        "pmdec": -123.23824134944681,
+        "sep_as": 5.133589318168514
+      },
+      {
+        "source_id": 4219999642582744192,
+        "phot_g_mean_mag": 19.955791473388672,
+        "parallax": 0.13252597466182947,
+        "pmra": -4.399395835231634,
+        "pmdec": -8.348305417006358,
+        "sep_as": 10.159056472122199
+      },
+      {
+        "source_id": 4219999642579223680,
+        "phot_g_mean_mag": 20.21883201599121,
+        "parallax": 0.5582020312885387,
+        "pmra": -0.015001958141996063,
+        "pmdec": -5.9096814766116195,
+        "sep_as": 22.090602250580393
+      },
+      {
+        "source_id": 4219998096390987776,
+        "phot_g_mean_mag": 20.362409591674805,
+        "parallax": -0.456857328124152,
+        "pmra": -3.994975812773766,
+        "pmdec": -2.241873030512687,
+        "sep_as": 22.571695661058342
+      },
+      {
+        "source_id": 4219999573863150464,
+        "phot_g_mean_mag": 17.742528915405273,
+        "parallax": 0.6951651589885789,
+        "pmra": 7.522583624348791,
+        "pmdec": 2.0803252882397074,
+        "sep_as": 23.74097517812522
+      },
+      {
+        "source_id": 4219999569563489792,
+        "phot_g_mean_mag": 18.7583065032959,
+        "parallax": 0.4969960175546983,
+        "pmra": -4.625253850684635,
+        "pmdec": -3.816837270206863,
+        "sep_as": 26.198552321269954
+      },
+      {
+        "source_id": 4219999642580327296,
+        "phot_g_mean_mag": 20.846012115478516,
+        "parallax": -0.8224742034241445,
+        "pmra": -0.1437557315687652,
+        "pmdec": -2.3677284766071973,
+        "sep_as": 27.770344187850654
+      },
+      {
+        "source_id": 4219999573860628608,
+        "phot_g_mean_mag": 20.813365936279297,
+        "parallax": -0.542389327298889,
+        "pmra": -0.7701141261762052,
+        "pmdec": -6.212656919118046,
+        "sep_as": 27.880163123981077
+      },
+      {
+        "source_id": 4219998092094754816,
+        "phot_g_mean_mag": 19.625072479248047,
+        "parallax": 0.02737691840262679,
+        "pmra": -2.5287193655843305,
+        "pmdec": -4.078691950021034,
+        "sep_as": 28.488999333278972
+      },
+      {
+        "source_id": 4219998096390979584,
+        "phot_g_mean_mag": 20.962066650390625,
+        "parallax": -0.1975885425983476,
+        "pmra": -3.6291039647830248,
+        "pmdec": -6.751235638796845,
+        "sep_as": 28.686253635131152
+      },
+      {
+        "source_id": 4219999573861957376,
+        "phot_g_mean_mag": 21.072071075439453,
+        "parallax": -0.04178661680758831,
+        "pmra": -2.9671739220771287,
+        "pmdec": -3.631920677092229,
+        "sep_as": 29.2189094796353
+      }
+    ],
+    "vizier": {
+      "WDS": [
+        {
+          "WDS": "20031-0617",
+          "Disc": "SKF 443",
+          "Comp": "",
+          "Obs1": "1999",
+          "pa1": "170",
+          "pa2": "176",
+          "sep1": "4.7",
+          "sep2": "5.10",
+          "mag1": "9.600",
+          "mag2": "16.00",
+          "DM": "-06 5347",
+          "Notes": "",
+          "n_RAh": "",
+          "RAJ2000": "20 03 05.27",
+          "DEJ2000": "-06 17 16.9"
+        }
+      ],
+      "2MASS": [
+        {
+          "RAJ2000": "300.771920",
+          "DEJ2000": "-06.287978",
+          "2MASS": "20030526-0617167",
+          "Jmag": "7.704",
+          "e_Jmag": "0.029",
+          "Hmag": "7.259",
+          "e_Hmag": "0.038",
+          "Kmag": "7.071",
+          "e_Kmag": "0.026",
+          "Qflg": "AAA",
+          "Rflg": "111",
+          "Bflg": "111",
+          "Cflg": "00d",
+          "Xflg": "0",
+          "Aflg": "0"
+        }
+      ],
+      "AllWISE": [
+        {
+          "AllWISE": "J200305.32-061718.1",
+          "RAJ2000": "300.7721720",
+          "DEJ2000": "-06.2883853",
+          "Im": "Im",
+          "W1mag": "6.971",
+          "e_W1mag": "0.050",
+          "W2mag": "7.076",
+          "e_W2mag": "0.019",
+          "W3mag": "7.055",
+          "e_W3mag": "0.017",
+          "W4mag": "6.914",
+          "e_W4mag": "0.084",
+          "Jmag": "7.704",
+          "e_Jmag": "0.029",
+          "Hmag": "7.259",
+          "e_Hmag": "0.038",
+          "Kmag": "7.071",
+          "e_Kmag": "0.026",
+          "ccf": "0000",
+          "ex": "0",
+          "var": "1100",
+          "pmRA": "120",
+          "e_pmRA": "53",
+          "pmDE": "-69",
+          "e_pmDE": "46",
+          "qph": "AAAA",
+          "d2M": "1.721",
+          "2M": "2M"
+        }
+      ]
+    },
+    "profile": {
+      "best_P_yr": 24.27,
+      "best_e": 0.2,
+      "best_M2_mj": 6.13,
+      "p_1s_yr": [
+        14.34,
+        26.16
+      ],
+      "m2_1s_mj": [
+        5.1,
+        7.23
+      ],
+      "p_3s_yr": [
+        13.3,
+        41.07
+      ],
+      "m2_3s_mj": [
+        4.73,
+        8.15
+      ]
+    }
+  }
+}

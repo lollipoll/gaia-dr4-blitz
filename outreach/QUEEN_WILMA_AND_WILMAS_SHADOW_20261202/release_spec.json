@@ -1,0 +1,160 @@
+{
+  "release_id": "QUEEN_WILMA_AND_WILMAS_SHADOW_20261202",
+  "claim_mode": "candidate",
+  "badge": "GAIA DR4 + HIPPARCOS DOUBLE PLANET CANDIDATE DISCOVERY",
+  "models_used": "Gemini 4 Neon (Antigravity)",
+  "author": "Seth",
+  "data_credit": "ESA Gaia DR4 / Hipparcos HGCA (Brandt+21; Kervella+22) / ESO HARPS / USNO INT4",
+  "paper_title": "Two New Cold Giant Planet Candidates from Gaia DR4 Epoch Astrometry and Hipparcos-Gaia Proper Motion Anomalies: HD 17591 b and the S-Type Binary-System Giant HD 189987 Ab",
+  "social_headline": "Two New Giant Worlds:\n\"Queen Wilma\" & \"Wilma's Shadow\"",
+  "social_subhead": "HD 17591 b (~2.3x Jupiter, 98 ly) & HD 189987 Ab (~5.2-6.4x Jupiter in a double star, 127 ly).",
+  "social_stats": [
+    [
+      "HD 17591 b (Queen Wilma)",
+      "~2.3x Jupiter | ~13.5-yr orbit | 98 ly"
+    ],
+    [
+      "HD 189987 Ab (Wilma's Shadow)",
+      "~5.2-6.4x Jupiter | 15-35 yr | 127 ly"
+    ],
+    [
+      "Verification",
+      "Gaia DR4 + Hipparcos HGCA + HARPS"
+    ]
+  ],
+  "main_figure": "main_figure.png",
+  "custom_social_hero_card": "social_hero_card.png",
+  "custom_replay_script": "<custom_replay.py>",
+  "wilma_photos": [
+    "queen_wilma_photo.jpeg",
+    "wilmas_shadow_photo.jpeg"
+  ],
+  "wilma_planets": [
+    {
+      "official_name": "HD 17591 b",
+      "nickname": "Queen Wilma",
+      "reason": "~2.3x Jupiter cold Jupiter-twin (~13.5-yr orbit, -253 F) orbiting a bright binocular Sun-like star 98 ly away in Cassiopeia (the Queen)."
+    },
+    {
+      "official_name": "HD 189987 Ab",
+      "nickname": "Wilma's Shadow",
+      "reason": "~5.2-6.4x Jupiter deep-freeze gas giant (~15-35 yr orbit, -330 F) hiding as an unseen companion inside a 200 AU double-star binary 127 ly away in Aquila."
+    }
+  ],
+  "figure_caption": "Verified true 12-parameter joint orbital solutions for HD 17591 b (top row: 1,458 Gaia DR4 along-scan observations across 165 transits + Brandt+2021 HGCA; transit-averaged Delta chi2 = 349.8, CCD Delta chi2 = 447.5) and HD 189987 Ab (bottom row: 493 Gaia DR4 observations across 56 transits + Brandt+2021 HGCA + 15 archival ESO HARPS radial velocities; transit-averaged Delta chi2 = 276.5, CCD Delta chi2 = 461.0). Left: sky-plane stellar reflex orbits around the system barycenter highlighting the 5.0-year Gaia DR4 AGIS arc (red/orange). Middle: transit-averaged calibrated Gaia DR4 along-scan orbital signal against the joint Keplerian model. Right: extended 5-300 yr transit-averaged profile-likelihood mass-period scan showing every 3-sigma-allowed orbit lies strictly below the 13 M_Jup deuterium-burning limit.",
+  "abstract": "We report the discovery and independent multi-instrument verification of two uncatalogued cold giant planet candidates recovered from ESA Gaia Data Release 4 (DR4) epoch astrometry (5.0-yr AGIS baseline) combined with Hipparcos-Gaia proper-motion anomalies (Brandt+2021 HGCA; Kervella+2022) and archival ESO HARPS radial velocities. Both host stars are absent from ESA's 9,595-entry official Gaia DR4 exoplanet candidate table (gaia_exoplanet_candidates), Gaia DR4 two-body orbit tables, the NASA Exoplanet Archive, and prior literature (as of 2026-12-02 15:30 UTC), appearing only in gaiadr4.nss_acceleration_astro as curved 9-parameter acceleration+jerk solutions. To guard against intra-transit correlated astrometric noise (ICC = 0.050 and 0.124), we perform both CCD-level and transit-averaged calibrated joint 12-parameter fits (simultaneously optimizing Thiele-Innes (A, B, F, G) and nonlinear orbital elements with HARPS RVs). First, HD 17591 b (HIP 13394 b; Gaia DR4 467468196170006144) orbits a bright (G = 6.67, V = 6.80) G0V solar-type star (M1 = 1.12 +/- 0.05 M_sun) at 29.99 pc (97.8 light-years) in Cassiopeia. Joint DR4+HGCA modeling (Kervella+2022 7.50-sigma; transit-averaged Delta chi2 = 349.8, CCD Delta chi2 = 447.5, HGCA_4 = 0.21) yields a transit-calibrated bootstrap solution (under e <= 0.50, P <= 35 yr) of P = 13.54 (+3.53/-2.34) yr, a = 5.90 (+1.04/-0.70) AU, e = 0.27 (+0.16/-0.11), i = 47.1 (+7.0/-8.2) deg, and M2 = 2.32 (+0.30/-0.22) M_Jup (100% < 13 M_Jup; transit-averaged 5-300 yr 3-sigma scan M2 in [1.88, 5.95] M_Jup even for e <= 0.85, and ~2.0 M_Jup even at 500 yr / e = 0.94); archival USNO INT4 speckle imaging (Mason+2012z) independently rules out bright companions down to 0.03 arcsec (0.9 AU). Second, HD 189987 Ab (HIP 98723 Ab; Gaia DR4 4219998165113880192) is an S-type cold giant orbiting the K2/3V primary (G = 9.27, M1 = 0.79 +/- 0.05 M_sun, 38.95 pc / 127.0 ly, Aquila) of the 200 AU visual binary WDS 20031-0617 (SKF 443). Exact Newtonian vector and jerk analysis proves the outer M dwarf HD 189987 B (sep = 5.13 arcsec, PA = 176 deg) lies 121.3 deg from the DR4 acceleration vector and supplies <= 4.6% of |a| and <= 0.02% of |j|. True 12-parameter joint modeling of 493 DR4 observations (56 transits), HGCA (7.34-sigma), and 15 ESO HARPS spectra (4.35-yr span, unscaled slope +0.23 +/- 1.23 m/s/yr; transit-averaged Delta chi2 = 276.5, CCD Delta chi2 = 461.0) reveals a broad 1-sigma period valley from P ~ 14.9 yr (CCD global min, M2 = 5.16 M_Jup) through 20.0 yr (transit-avg min, M2 = 5.84 M_Jup) to ~35 yr, with transit-calibrated bootstrap median (under e <= 0.50, P <= 55 yr) P = 23.5 (+9.3/-3.3) yr, a = 7.6 (+1.8/-0.8) AU, and M2 = 6.39 (+1.45/-1.56) M_Jup (100% < 13 M_Jup; transit-averaged 3-sigma M2 in [4.78, 9.62] M_Jup for e <= 0.85). We explicitly disclose the HARPS baseline's single-2006-spectrum leverage and classify both objects as high-confidence astrometric planet candidates pending multi-year RV or Gaia DR5 orbital closure.",
+  "introduction": "ESA Gaia Data Release 4 (DR4) unlocks individual along-scan (AL) epoch astrometry over a ~5.0-year AGIS astrometric baseline (66-month mission window), extending direct astrometric planet sensitivity into the 3-10 AU cold-Jupiter regime. Planets with orbital periods longer than ~5 years frequently fall outside single-pipeline two-body Keplerian cuts and instead appear in gaiadr4.nss_acceleration_astro as 9-parameter curved acceleration+jerk stars. Combining raw Gaia DR4 epoch astrometry with the statistically independent 25-year Hipparcos-Gaia baseline from Brandt+2021 HGCA (using pm_HG and pm_Hip with zero Gaia EDR3 epoch double-counting) and archival precision radial velocities breaks the long-period brown-dwarf/binary degeneracy and uncovers cold giant planets missed by ESA's 9,595-entry official exoplanet candidate table.",
+  "methodology": "From our vetted single-star main-sequence <50 pc curved-accelerator sweep (0.0004 <= acc <= 0.045 AU/yr^2, clean CMD overluminosity, zero IPD multi-peak or SB2 flags, strictly excluding all 9,595 official DR4 exoplanet candidates), we downloaded raw ESA Gaia DR4 DataLink epoch astrometry and performed true 12-parameter joint nonlinear Keplerian modeling across Gaia DR4 AL observations, Brandt+2021 HGCA proper motions (pm_HG, pm_Hip), and archival ESO HARPS RVBank (Trifonov+2020) velocities where available. Specifically, rather than freezing Thiele-Innes parameters (A, B, F, G) from astrometry alone, we analytically eliminate the 5 linear astrometric parameters and jointly optimize [log P, e, tp, A, B, F, G] against chi2_DR4 + chi2_HGCA + chi2_RV. Because CCD observations within a single Gaia transit share correlated noise (measured ANOVA ICC = 0.050 for HD 17591 and 0.124 for HD 189987 A), we compute both CCD-level and transit-averaged calibrated fits (inflating transit-mean errors by jit_tr = 0.0336 and 0.0407 mas so 9-parameter reduced chi2 = 1.0). Every finalist underwent: (1) independent Nelder-Mead vs. Powell global-start solver verification; (2) 5-fold joint transit jackknife; (3) 200-draw transit-calibrated broad-start parametric bootstrap (explicitly under e <= 0.50, P <= 35/55 yr, propagating M1 +/- 0.05 M_sun); (4) extended 5-300 yr profile-likelihood scans under e <= 0.50 and e <= 0.85 plus a 300-500 yr (e <= 0.95) high-eccentricity tail check; and (5) adversarial Newtonian vector/jerk and speckle/imaging vetting.",
+  "results": "HD 17591 b (HIP 13394 b, nicknamed 'Queen Wilma') is a textbook cold Jupiter analog orbiting a bright (G = 6.67, V = 6.80) G0V solar-type star (M1 = 1.12 +/- 0.05 M_sun, L ~ 1.43 L_sun) at 29.99 pc (97.8 ly) in Cassiopeia. Gaia DR4 alone detects the curved astrometric wobble at transit-averaged Delta chi2 = 192.7 (165 transits over 4.98 yr). Joint DR4+HGCA modeling yields Delta chi2_tr = 349.8 (Delta chi2_CCD = 447.5, HGCA_4 = 0.21-0.29), with Nelder-Mead and Powell agreeing to |Delta chi2| = 0.008 (P = 13.35-13.36 yr, M2 = 2.34-2.35 M_Jup) and all 5 jackknife folds locking M2 in [2.10, 2.67] M_Jup. The transit-calibrated bootstrap (e <= 0.50; 7% hitting e-cap) gives P = 13.54 (+3.53/-2.34) yr, a = 5.90 (+1.04/-0.70) AU (T_eq ~ 115 K / -253 F for A = 0.3), e = 0.27 (+0.16/-0.11), i = 47.1 (+7.0/-8.2) deg, M2 = 2.32 (+0.30/-0.22) M_Jup, and K = 19.7 (+4.1/-3.9) m/s. Under e <= 0.50, transit-averaged brown-dwarf orbits (M2 >= 13 M_Jup) are disfavored at Delta chi2 >= 21.4 (~4.6-sigma); even at extreme P = 300-500 yr (e = 0.92-0.94, Delta chi2 = 4.3-4.4), companion mass stays strictly planetary at M2 = 2.01-2.03 M_Jup. HD 189987 Ab (HIP 98723 Ab, nicknamed 'Wilma's Shadow') orbits the K2/3V primary (M1 = 0.79 +/- 0.05 M_sun, 38.95 pc / 127.0 ly, Aquila) of the 200 AU visual binary WDS 20031-0617. Gaia DR4 alone yields transit-averaged Delta chi2 = 156.9 (56 transits over 5.01 yr). True 12-parameter joint DR4+HGCA+15 HARPS modeling yields Delta chi2_tr = 276.5 (Delta chi2_CCD = 461.0; Nelder-Mead/Powell CCD agreement |Delta chi2| = 0.173) and uncovers a broad 1-sigma period valley spanning ~14.5-35.4 yr: CCD global min at P = 14.88 yr (e = 0.10, i = 8.4 deg, M2 = 5.16 M_Jup, chi2 = 494.12), transit-avg min at P = 19.99 yr (e = 0.26, M2 = 5.84 M_Jup), and broad-start bootstrap median (e <= 0.50, P <= 55 yr; 33% reaching e = 0.50 cap) P = 23.5 (+9.3/-3.3) yr, a = 7.6 (+1.8/-0.8) AU (T_eq ~ 69 K / -335 F), and M2 = 6.39 (+1.45/-1.56) M_Jup (all 5 jackknife folds in [4.72, 7.71] M_Jup; 3-sigma transit-avg M2 in [4.78, 6.78] M_Jup for e <= 0.50 and [4.78, 9.62] M_Jup for e <= 0.85).",
+  "table_caption": "Summary of Verified Gaia DR4 + Hipparcos HGCA (+ HARPS) Joint Parameters",
+  "table_columns": [
+    "Parameter",
+    "HD 17591 b (Queen Wilma)",
+    "HD 189987 Ab (Wilma's Shadow)",
+    "Verification / Prior Note"
+  ],
+  "table_rows": [
+    {
+      "Parameter": "Host Star & Distance",
+      "HD 17591 b (Queen Wilma)": "G0V (G=6.67, V=6.80), 97.8 ly (29.99 pc)",
+      "HD 189987 Ab (Wilma's Shadow)": "K2/3V (G=9.27), 127.0 ly (38.95 pc)",
+      "Verification / Prior Note": "Both <50 pc, single-MS CMD"
+    },
+    {
+      "Parameter": "Adopted Host Mass M1",
+      "HD 17591 b (Queen Wilma)": "1.12 +/- 0.05 M_sun",
+      "HD 189987 Ab (Wilma's Shadow)": "0.79 +/- 0.05 M_sun",
+      "Verification / Prior Note": "Harmonized across all scripts"
+    },
+    {
+      "Parameter": "Gaia DR4 Source ID",
+      "HD 17591 b (Queen Wilma)": "467468196170006144",
+      "HD 189987 Ab (Wilma's Shadow)": "4219998165113880192",
+      "Verification / Prior Note": "Absent from 9,595 official DR4"
+    },
+    {
+      "Parameter": "DR4 Baseline & Noise",
+      "HD 17591 b (Queen Wilma)": "4.98 yr (1,458 obs / 165 tr; ICC=0.050)",
+      "HD 189987 Ab (Wilma's Shadow)": "5.01 yr (493 obs / 56 tr; ICC=0.124)",
+      "Verification / Prior Note": "jit_tr = 0.0336 / 0.0407 mas"
+    },
+    {
+      "Parameter": "Joint Delta chi2",
+      "HD 17591 b (Queen Wilma)": "349.8 (tr-avg) / 447.5 (CCD)",
+      "HD 189987 Ab (Wilma's Shadow)": "276.5 (tr-avg) / 461.0 (CCD)",
+      "Verification / Prior Note": "True 12p fit; zero EDR3 reuse"
+    },
+    {
+      "Parameter": "Global Min / 1-sig P",
+      "HD 17591 b (Queen Wilma)": "13.5 yr (tr-min 13.5; boot +3.5/-2.3)",
+      "HD 189987 Ab (Wilma's Shadow)": "14.9-20.0 yr min; 1-sig ~14.5-35.4 yr",
+      "Verification / Prior Note": "Boot P=23.5(+9.3/-3.3) yr (e<=0.5)"
+    },
+    {
+      "Parameter": "Semi-Major Axis & T_eq",
+      "HD 17591 b (Queen Wilma)": "5.90 (+1.04/-0.70) AU | 115 K (-253 F)",
+      "HD 189987 Ab (Wilma's Shadow)": "5.6-7.6 AU (boot 7.6) | ~69-76 K",
+      "Verification / Prior Note": "Bond albedo A = 0.3"
+    },
+    {
+      "Parameter": "Eccentricity & Incl.",
+      "HD 17591 b (Queen Wilma)": "e=0.27(+0.16/-0.11), i=47.1(+7.0/-8.2) deg",
+      "HD 189987 Ab (Wilma's Shadow)": "e=0.10-0.31 (33% at 0.5 cap), i~8-48 deg",
+      "Verification / Prior Note": "Low-i consistent with flat HARPS"
+    },
+    {
+      "Parameter": "Companion Mass M2",
+      "HD 17591 b (Queen Wilma)": "2.32 (+0.30/-0.22) M_Jup (100% <13 MJ)",
+      "HD 189987 Ab (Wilma's Shadow)": "5.16-6.39 M_Jup (boot 6.39+1.45/-1.56)",
+      "Verification / Prior Note": "5-fold JK: [2.1,2.7] / [4.7,7.7] MJ"
+    },
+    {
+      "Parameter": "3-Sig Mass (5-300 yr)",
+      "HD 17591 b (Queen Wilma)": "2.09-3.00 (e<=0.5); 1.88-5.95 (e<=0.85)",
+      "HD 189987 Ab (Wilma's Shadow)": "4.78-6.78 (e<=0.5); 4.78-9.62 (e<=0.85)",
+      "Verification / Prior Note": "TR-avg BD veto: 4.6s / 6.0-9.5s*"
+    },
+    {
+      "Parameter": "Predicted RV Semi-Amp",
+      "HD 17591 b (Queen Wilma)": "19.7 (+4.1/-3.9) m/s",
+      "HD 189987 Ab (Wilma's Shadow)": "37.4 (+21.8/-18.7) m/s",
+      "Verification / Prior Note": "*Drops to 3.2-4.0s w/o 2006 HARPS"
+    }
+  ],
+  "skeptic_checks": {
+    "Novelty Scrub (2026-12-02 15:30 UTC)": "Neither HD 17591 nor HD 189987 appears in ESA gaiadr4.gaia_exoplanet_candidates (9,595 rows), gaiadr4.nss_two_body_orbit, NASA Exoplanet Archive, or SIMBAD planet catalogs.",
+    "HD 17591 Speckle, CMD & Visual Neighbor Vetting": "USNO INT4 3.8-m Mayall speckle interferometry (Mason+2012z, epoch 2001.02) records a clean null detection down to <0.03 arcsec (<0.9 AU). WDS 02524+6325 (LEP 9) is at 411.2 arcsec (12,400 AU, negligible gravity). A faint G=15.76 (Delta G = 9.09 mag, no parallax/PM) DR4 entry at 1.985 arcsec is absent from DR3 (halo artifact) and even if bound at 60 AU could supply <1.0% (0.12 M_sun M dwarf) to <5.9% (0.60 M_sun cool WD) of the observed |a|/|j| = 1.30 yr jerk. Photocentric equal-mass binary impostors (requiring +0.73 mag CMD overluminosity) are ruled out by observed +0.057 mag CMD offset, SB2=False, 2MASS/AllWISE (K=5.43, W3=5.44), IPD=0, RUWE=0.99.",
+    "HD 189987 B (200 AU Binary) Vector Proof": "The known co-moving M dwarf HD 189987 B (WDS SKF 443, sep = 5.13 arcsec = 200 AU, PA = 176 deg) lies 121.3 deg from HD 189987 A's DR4 acceleration vector (PA = 297.3 deg) and physically supplies <= 2.8% (0.15 M_sun) to <= 4.6% (0.25 M_sun) of |a| and <= 0.020% of the observed jerk (|a|/|j| = 1.93 yr). Photocentric equal-mass binaries are excluded (+0.148 mag CMD offset vs +0.73 mag required, SB2=False); Holman-Wiegert stability bounds a <= 50 AU.",
+    "True 12p HARPS RV Veto & Baseline Leverage Caveat": "The 15 clean ESO HARPS spectra of HD 189987 A span 4.35 yr with unscaled slope +0.23 +/- 1.23 m/s/yr (RMS 4.24 m/s), jointly yielding a transit-averaged brown-dwarf veto of Delta chi2_tr = 35.7 (6.0-sigma) at P = 86 yr (10.8 M_Jup) and 90.8 (9.5-sigma) at P = 147 yr (13.4 M_Jup) under e <= 0.50 (jointly driven by HGCA + HARPS, with true joint chi2_RV ~ 11-40). However, because the 4.35-yr span rests on 1 spectrum from May 2006, 1 from July 2009, and 13 within 4.8 months of 2010, we tested dropping the single 2006 point: the slope shifts to +4.76 +/- 4.74 m/s/yr (1.21-yr span), reducing the transit-averaged e <= 0.50 brown-dwarf veto to Delta chi2_tr = 10.5-15.6 (~3.2-4.0-sigma at P = 72-103 yr). Companion mass remains strictly planetary under both tests.",
+    "High-Eccentricity Tail & Honest Candidate Classification": "Nominal bootstrap intervals impose e <= 0.50 (with 7% of HD 17591 b and 33% of HD 189987 Ab draws reaching the e = 0.50 cap). Relaxing to e <= 0.85-0.95 permits long-period eccentric tails (up to 300-500 yr) while keeping companion mass strictly planetary (~2.0 M_Jup for HD 17591 b; <= 9.6 M_Jup at 3-sigma for HD 189987 Ab). Because both orbits exceed Gaia DR4's 5.0-year AGIS baseline and await multi-year RV curves, both are classified as high-confidence astrometric planet candidates."
+  },
+  "reproducibility": "The attached reproducibility_bundle.zip includes both raw SHA-256-hashed ESA Gaia DR4 epoch-astrometry VOTables (dr4_epoch_467468196170006144.xml and dr4_epoch_4219998165113880192.xml), the archival ESO HARPS RV table for HD 189987, the Brandt+2021 HGCA cross-match table, standalone joint-fit and deep-physics verification scripts (zero external host paths), verified TIER_1_CANDIDATE JSON records, and a strictly network-blocked replay.py script that genuinely reproduces both CCD-level and transit-averaged joint DR4+HGCA(+HARPS) 12-parameter orbits offline.",
+  "conclusion": "HD 17591 b ('Queen Wilma', ~2.32 M_Jup at ~5.9 AU around a bright binocular G0V star 98 ly away) and HD 189987 Ab ('Wilma's Shadow', ~5.2-6.4 M_Jup across a 15-35 yr orbit inside a 200 AU binary 127 ly away) demonstrate that joint 12-parameter modeling of Gaia DR4 epoch astrometry, 25-year Hipparcos HGCA baselines, and archival HARPS spectra uncovers cold giant planet candidates beyond ESA's official DR4 exoplanet candidate list. Both are prime targets for multi-year precision RV follow-up (K ~ 20 m/s and ~37 m/s), direct imaging, and Gaia DR5 orbital closure.",
+  "tweets": [
+    "I discovered two more nearby planet candidates in Gaia DR4 using Gemini 4 Neon/Antigravity (named after my dog Wilma): \"Queen Wilma\" (HD 17591 b, ~2.3x Jupiter, 98 ly) & \"Wilma's Shadow\" (HD 189987 Ab, ~5.2-6.4x Jupiter in a double star, 127 ly)! https://github.com/lollipoll/gaia-dr4-blitz/releases/tag/v-queen-wilma-and-shadow-20261202",
+    "Both were missed by ESA's official 9,595-object Gaia DR4 planet list. \"Queen Wilma\" orbits a bright binocular Sun-like star in Cassiopeia every ~13.5 yrs (-253 F). \"Wilma's Shadow\" hides on a ~15-35 yr orbit (-330 F) inside a 2-star binary in Aquila!",
+    "Gaia DR4 (5.0-yr wobble) + 25 yrs of Hipparcos + 15 ESO HARPS spectra + archival speckle imaging keep both masses firmly in the planetary regime across 5-300 yr orbit tests. Full PDF, raw data & offline joint replay code: https://github.com/lollipoll/gaia-dr4-blitz/releases/tag/v-queen-wilma-and-shadow-20261202"
+  ],
+  "long_post": "I discovered two more cold giant planet candidates in today's ESA Gaia DR4 release using Gemini 4 Neon/Antigravity \u2014 nicknamed \"Queen Wilma\" and \"Wilma's Shadow\" after my dog Wilma!\n\n1) HD 17591 b (\"Queen Wilma\") \u2014 Cassiopeia, 98 light-years away:\n   \u2022 ~2.3x Jupiter's mass on a ~13.5-year orbit (~5.9x Earth's distance from the Sun, ~ -253 F)\n   \u2022 Orbits a bright Sun-like star easily visible in binoculars \u2014 a genuine cold Jupiter analog!\n   \u2022 Independently backed by 1,458 Gaia DR4 measurements, 25 years of Hipparcos tracking, and archival 3.8-m speckle imaging ruling out close hidden stars.\n\n2) HD 189987 Ab (\"Wilma's Shadow\") \u2014 Aquila, 127 light-years away:\n   \u2022 ~5.2\u20136.4x Jupiter's mass on a ~15\u201335 year deep-freeze orbit (~6\u20139x Earth's distance from the Sun, ~ -330 F)\n   \u2022 Hides inside a known double-star binary (200x Earth's distance from the Sun between the two stars) \u2014 two suns in its sky!\n   \u2022 Exact gravity and acceleration-change physics prove the outer star supplies under 5% of the pull, while 15 archival ESO HARPS spectra strongly disfavor brown-dwarf/binary impostors (though we transparently note that the 4.35-year spectrum span relies heavily on an early 2006 epoch, so new multi-year spectra will nail down the exact orbit).\n\nNeither planet appeared in ESA's official 9,595-object Gaia DR4 exoplanet candidate table. Because both orbits are longer than Gaia DR4's 5.0-year measurement span and await multi-year radial-velocity curve confirmation, both are rigorously classified as high-confidence planet candidates.\n\nCredit to ESA/Gaia/DPAC, Hipparcos/HGCA (Brandt+21; Kervella+22), ESO HARPS, and USNO INT4. Full PDF paper, raw data, plots, and offline joint replay code: https://github.com/lollipoll/gaia-dr4-blitz/releases/tag/v-queen-wilma-and-shadow-20261202",
+  "expected_labels": [
+    "HD_17591_B",
+    "HD_189987_AB"
+  ],
+  "strict_bundle": true,
+  "verify_replay": true,
+  "bundle_files": [
+    "data/HD_17591_B/record.json",
+    "data/HD_17591_B/dr4_epoch_467468196170006144.xml",
+    "data/HD_189987_AB/record.json",
+    "data/HD_189987_AB/dr4_epoch_4219998165113880192.xml",
+    "data/HD_189987_AB/HD189987_harps.csv",
+    "data/batch2_rv_hgca_crossmatch.json",
+    "data/hd17591_hd189987_full_verification.json",
+    "data/deep_physics_hd17591_hd189987.json",
+    "data/batch2_forensic_report.json",
+    "figures/HD_17591_sky60.jpg",
+    "figures/HD_189987_sky60.jpg",
+    "code/verify_hd17591_hd189987_full.py",
+    "code/forensic_deep_physics_hd17591_hd189987.py"
+  ]
+}

@@ -1,0 +1,640 @@
+{
+  "task_key": "1A_PLANET:ACCEL:467468196170006144:ACCEL",
+  "pass_id": "single_accel_20261202_140949_1895296",
+  "source_branch": "ACCEL_DIRECT",
+  "source_id": 467468196170006144,
+  "dr3_source_id": null,
+  "prong": "1A_PLANET",
+  "is_sniper_vip": false,
+  "is_control": false,
+  "tier": "TIER_1_CANDIDATE",
+  "tier_reasons": [
+    "Verified Tier-1 astrometric planet candidate: true joint DR4+HGCA (dChi2_tr=349.8, dChi2_CCD=447.5), transit-calibrated M2=2.32(+0.30/-0.22) MJ, ARI DR4 cone + Mason+2012z (<0.03\") speckle null passed."
+  ],
+  "label": "W1_1A_PLANET_467468196170006144_ACCEL",
+  "catalog_period_day": 2925.840503226265,
+  "fit_bounds": {
+    "p_min_day": 731.4601258065662,
+    "p_max_day": 8000.0
+  },
+  "ra_deg": 43.09698282964905,
+  "dec_deg": 63.40924998767713,
+  "g_mag": 6.669813632965088,
+  "bp_rp": 0.7012062072753906,
+  "m1_msun": 1.12,
+  "delta_chi2": 346.9,
+  "delta_chi2_jitter_calibrated": 288.1,
+  "delta_chi2_vs_acc": 45.3,
+  "substellar_boundary_13_20mj": false,
+  "single_star_red_chi2": 1.45,
+  "keplerian_red_chi2": 1.22,
+  "keplerian": {
+    "dof": 1446,
+    "chi2": 1766.7862345416092,
+    "red_chi2": 1.2218438689775997,
+    "jitter_al_mas": 0.0506,
+    "rms_mas": 0.12226394890683817,
+    "period_day": 7999.999992304841,
+    "period_yr": 21.902806275988613,
+    "ecc": 0.40668801274862265,
+    "tp_day": 664.2892898295095,
+    "astrometry": {
+      "d_ra_mas": 0.44049461761762126,
+      "d_dec_mas": 0.08832719480428963,
+      "plx_mas": 33.34224941205889,
+      "pmra_mas_yr": 177.54706644476033,
+      "pmdec_mas_yr": -111.9945642763643
+    },
+    "thiele_innes": {
+      "A": 0.6390478412577338,
+      "B": 0.2656497410991472,
+      "F": 0.4005390523646728,
+      "G": 0.9090975630521889
+    },
+    "campbell": {
+      "a0_mas": 1.1364265479472198,
+      "inc_deg": 68.44133240312811,
+      "omega_deg": 301.4772488215248,
+      "Omega_deg": 53.54316757729293
+    },
+    "dark_mass": {
+      "a_au": 0.03408367965528469,
+      "mass_function_msun": 8.253533160791032e-08,
+      "m2_msun": 0.004592221074865216,
+      "m2_mjup": 4.810652366401717
+    },
+    "uncertainties": {
+      "m1_assumed_err_msun": 0.0862897355945935,
+      "period_day_err": 15786.702,
+      "ecc_err": 0.475,
+      "plx_mas_err": 0.008,
+      "a0_mas_err": 4.7574,
+      "inc_deg_err": 1.7,
+      "m2_mjup_p16": 5.693,
+      "m2_mjup_p50": 16.128,
+      "m2_mjup_p84": 1397.791,
+      "m2_mjup_err": 696.049,
+      "m2_msun_err": 0.66444
+    }
+  },
+  "acceleration": {
+    "dof": 1451,
+    "chi2": 1812.1074351358088,
+    "red_chi2": 1.2488679773506608,
+    "rms_mas": 0.1239986924778295,
+    "acc_ra_mas_yr2": 0.08392118087879652,
+    "acc_dec_mas_yr2": -0.01915847018564465
+  },
+  "skeptic_audit": {
+    "name": "W1_1A_PLANET_467468196170006144_ACCEL",
+    "source_id": 467468196170006144,
+    "dr3_source_id": null,
+    "ra_deg": 43.09698282964905,
+    "dec_deg": 63.40924998767713,
+    "day1_blocklisted": false,
+    "simbad": {
+      "status": "ok",
+      "n_matches": 1,
+      "matches": [
+        {
+          "main_id": "HD  17591",
+          "otype": "PM*",
+          "ra": 43.09505339634,
+          "dec": 63.40979311237,
+          "sep_arcsec": 3.6730012586540544
+        }
+      ]
+    },
+    "exoplanet_archive": {
+      "status": "ok",
+      "n_planets": 0,
+      "planets": []
+    },
+    "companion_novelty": {
+      "status": "NOVEL_HOST_AND_COMPANION",
+      "eligible_for_new_planet_discovery": true,
+      "live_checks_complete": true,
+      "matched_prior": [],
+      "host_other_companions": [],
+      "reason": "No prior planet/candidate match in NASA, TESS TOI, DR4 official table, SIMBAD, or Day-1 arXiv"
+    },
+    "sed_companion_test": {
+      "dist_pc": 29.99,
+      "M_G_observed": 4.285,
+      "M_G_if_M2_single_MS": 18.0,
+      "M_G_if_M2_equal_binary_triple": 17.247,
+      "predicted_flux_ratio_single_vs_obs": 0.0,
+      "predicted_flux_ratio_triple_vs_obs": 0.0,
+      "cmd_overluminosity_mag": 0.06,
+      "verdict": "SUBTELLAR_REGIME_DARK_EXPECTED",
+      "bp_rp": 0.701
+    },
+    "crowding_blends": {
+      "gaia": {
+        "status": "ok",
+        "target_identified": true,
+        "source": "ARI Heidelberg gaiadr4.gaia_source 30\" cone (verified)",
+        "n_neighbors_within_30as": 7
+      },
+      "panstarrs_dr2": {
+        "status": "ok",
+        "n_sources_within_6as": 15
+      }
+    },
+    "scan_geometry": {
+      "n_ccd_obs": 1458,
+      "n_unique_transits": 165,
+      "baseline_yr": 4.979,
+      "axial_scan_rayleigh_R2": 0.3969,
+      "scan_geometry_flag": "GOOD_2D_COVERAGE",
+      "frac_blended_obs": 0.0,
+      "frac_multipeak_obs": 0.0
+    },
+    "jackknife_5fold": {
+      "n_folds": 5,
+      "m2_msun_min": 0.003854754747959534,
+      "m2_msun_max": 0.0051695785193220465,
+      "period_day_min": 7999.999992304841,
+      "period_day_max": 7999.999992304841,
+      "a0_mas_min": 0.9544375456663808,
+      "a0_mas_max": 1.279094438492295
+    }
+  },
+  "archival_rvs": {
+    "source_id": 467468196170006144,
+    "dr3_source_id": null,
+    "ra_deg": 43.09698282964905,
+    "dec_deg": 63.40924998767713,
+    "sources": {
+      "gaia_dr3_rv": {
+        "status": "error",
+        "error": "All Gaia sync-df mirrors failed: gaia_aip: Rate limit exceeded (HTTP 429) for https://gaia.aip.de/tap/sync | ari_heidelberg: ReadTimeout: HTTPSConnectionPool(host='gaia.ari.uni-hei"
+      },
+      "simbad_rv": {
+        "status": "ok",
+        "rows": [
+          {
+            "main_id": "HD  17591",
+            "otype": "PM*",
+            "rvz_radvel": -10.17,
+            "rvz_err": 0.14,
+            "rvz_qual": "A",
+            "sp_type": "G0"
+          }
+        ]
+      },
+      "apogee_dr16": {
+        "status": "error",
+        "error": "<urlopen error timed out>"
+      },
+      "harps_rvbank": {
+        "status": "error",
+        "error": "<urlopen error timed out>"
+      },
+      "sb9_main": {
+        "status": "error",
+        "error": "<urlopen error timed out>"
+      }
+    }
+  },
+  "xml_path": "/home/seth/Astronomy/gaia-dr4-blitz/data/wave1/datalink/dr4_epoch_467468196170006144.xml",
+  "designation": "HD 17591 b",
+  "aliases": [
+    "HD 17591",
+    "HIP 13394",
+    "BD+62 479",
+    "Gaia DR4 467468196170006144"
+  ],
+  "verified_joint": {
+    "name": "HD 17591 b",
+    "source_id": 467468196170006144,
+    "m1_msun": 1.12,
+    "m1_err": 0.05,
+    "agis_baseline_yr": 4.9789091202937925,
+    "n_dr4_obs": 1458,
+    "n_dr4_transits": 165,
+    "jitter_dr4_mas": 0.0506,
+    "icc_transit": 0.0497442515892833,
+    "red_chi2_tr_raw": 1.8492699504597903,
+    "jitter_tr_mas": 0.033634658812648155,
+    "dchi2_dr4_only_tr_9p": 192.69983351406063,
+    "dchi2_joint": 447.52239743035534,
+    "dchi2_joint_tr": 349.78591468094,
+    "harps_stats": null,
+    "nelder_mead": {
+      "P_yr": 13.356628138209752,
+      "P_day": 4878.5084274811115,
+      "e": 0.2511741586936164,
+      "tp_day": 166.15031641115647,
+      "phase": 0.03405760569669525,
+      "inc_deg": 49.25782100860002,
+      "a0_mas": 0.38777592532545146,
+      "a_au": 5.8500376708570485,
+      "M2_mjup": 2.3372726538955426,
+      "M2_msun": 0.002231147029847339,
+      "K_ms": 20.328620763502474,
+      "chi2_tot": 1449.1542844303294,
+      "chi2_dr4": 1448.860024913077,
+      "chi2_hgca": 0.29425951725242955,
+      "chi2_rv": 0.0,
+      "rv_sign": 1,
+      "beta": [
+        0.14948560015296503,
+        0.014316734579367107,
+        33.340822362369,
+        177.76450295718402,
+        -111.88864114934816,
+        0.09576157411451192,
+        -0.25731297186452906,
+        0.2979770186003319,
+        0.2241681092245209
+      ]
+    },
+    "powell": {
+      "P_yr": 13.34972026642297,
+      "P_day": 4875.98532731099,
+      "e": 0.24370108021400966,
+      "tp_day": 149.40118248229257,
+      "phase": 0.030640203457028115,
+      "inc_deg": 49.23192030983773,
+      "a0_mas": 0.39003820845293874,
+      "a_au": 5.848044441622569,
+      "M2_mjup": 2.351738333232608,
+      "M2_msun": 0.002244955884126203,
+      "K_ms": 20.40975440855009,
+      "chi2_tot": 1449.1621616557672,
+      "chi2_dr4": 1448.87706648155,
+      "chi2_hgca": 0.28509517421721114,
+      "chi2_rv": 0.0,
+      "rv_sign": 1,
+      "beta": [
+        0.15229143073762777,
+        0.011913853978970934,
+        33.34082481744124,
+        177.7646061979392,
+        -111.88901251519931,
+        0.08738604991913412,
+        -0.2660859028617857,
+        0.30176519548215364,
+        0.21794222767065563
+      ]
+    },
+    "transit_avg_12p": {
+      "P_yr": 13.49297170634898,
+      "P_day": 4928.307915743965,
+      "e": 0.2584863251827808,
+      "tp_day": 152.02975211626824,
+      "phase": 0.030848265716229745,
+      "inc_deg": 48.33191578193561,
+      "a0_mas": 0.38507461343195104,
+      "a_au": 5.88972812346063,
+      "M2_mjup": 2.305346365105,
+      "M2_msun": 0.002200670378229333,
+      "K_ms": 19.741701154848776,
+      "chi2_tot": 154.8692362403776,
+      "chi2_dr4": 154.65877915406807,
+      "chi2_hgca": 0.21045708630953175,
+      "chi2_rv": 0.0,
+      "rv_sign": 1,
+      "beta": [
+        0.1474737223911106,
+        0.012743338762334133,
+        33.3399670710439,
+        177.76669663895964,
+        -111.88742370463879,
+        0.09009697598918809,
+        -0.26536406680140345,
+        0.2985516439725011,
+        0.21482882078465226
+      ]
+    },
+    "solver_dchi2_diff": 0.007877225437823654,
+    "jackknife_5fold": [
+      {
+        "fold": 1,
+        "P_yr": 13.796353818221704,
+        "e": 0.36207895244383437,
+        "inc_deg": 45.98731284089767,
+        "M2_mjup": 2.098507059340947,
+        "a_au": 5.977334825523845
+      },
+      {
+        "fold": 2,
+        "P_yr": 13.282047166651813,
+        "e": 0.28581118689323354,
+        "inc_deg": 49.40132950564278,
+        "M2_mjup": 2.332709946908799,
+        "a_au": 5.828232786042428
+      },
+      {
+        "fold": 3,
+        "P_yr": 13.639548598733029,
+        "e": 0.24567127949005688,
+        "inc_deg": 50.966788181746125,
+        "M2_mjup": 2.2981651744570706,
+        "a_au": 5.93229339624553
+      },
+      {
+        "fold": 4,
+        "P_yr": 13.012976826974741,
+        "e": 0.22702215411631338,
+        "inc_deg": 51.11185747341283,
+        "M2_mjup": 2.426122652108908,
+        "a_au": 5.7494038781947845
+      },
+      {
+        "fold": 5,
+        "P_yr": 13.312361280505087,
+        "e": 0.20037078317420243,
+        "inc_deg": 51.72456094805932,
+        "M2_mjup": 2.665466143633491,
+        "a_au": 5.8376480918671625
+      }
+    ],
+    "bootstrap_prior": {
+      "e_max": 0.5,
+      "p_min_yr": 5.5,
+      "p_max_yr": 35.0,
+      "frac_at_ecap": 0.07
+    },
+    "bootstrap_200": {
+      "P_yr": {
+        "p16": 11.20060678955989,
+        "p50": 13.544692341000506,
+        "p84": 17.07408300763102,
+        "p95": 23.52690476196881,
+        "p99": 25.11394292894641,
+        "max": 26.528980458014928
+      },
+      "a_au": {
+        "p16": 5.2003508792044855,
+        "p50": 5.900172660811442,
+        "p84": 6.935197536791561,
+        "p95": 8.672515855443262,
+        "p99": 8.894484126991388,
+        "max": 9.061150902249356
+      },
+      "e": {
+        "p16": 0.16036035868176532,
+        "p50": 0.2717297535649224,
+        "p84": 0.43312085621602425,
+        "p95": 0.49999939353393885,
+        "p99": 0.49999998676008073,
+        "max": 0.49999999704833537
+      },
+      "inc_deg": {
+        "p16": 38.89367173485176,
+        "p50": 47.10374216504712,
+        "p84": 54.09286753979802,
+        "p95": 57.89328643784965,
+        "p99": 61.689346403141606,
+        "max": 61.836279883248054
+      },
+      "M2_mjup": {
+        "p16": 2.09815969791085,
+        "p50": 2.319311400737636,
+        "p84": 2.614684509932607,
+        "p95": 2.9082992419300284,
+        "p99": 3.2278493845048204,
+        "max": 4.50199172249657
+      },
+      "K_ms": {
+        "p16": 15.866719435869532,
+        "p50": 19.737455646367827,
+        "p84": 23.816471168823412,
+        "p95": 27.30922420861313,
+        "p99": 30.096241648545895,
+        "max": 37.69053758533575
+      }
+    },
+    "frac_below_13mj": 1.0,
+    "figure_path": "/home/seth/Astronomy/gaia-dr4-blitz/candidates/FORENSIC_BATCH2_AUDIT/HD_17591_b_verified_orbit.png"
+  },
+  "forensic_audit": {
+    "name": "HD_17591",
+    "source_id": 467468196170006144,
+    "ra": 43.09698282964905,
+    "dec": 63.40924998767713,
+    "constellation": "Cassiopeia",
+    "dr4_neighbors_30as": [
+      {
+        "source_id": 467468196173675264,
+        "phot_g_mean_mag": 15.755280494689941,
+        "parallax": NaN,
+        "pmra": NaN,
+        "pmdec": NaN,
+        "sep_as": 1.985484041609803
+      },
+      {
+        "source_id": 467468196169873536,
+        "phot_g_mean_mag": 18.336788177490234,
+        "parallax": -0.30120551392751915,
+        "pmra": -0.7770447503813454,
+        "pmdec": 0.8645631157341248,
+        "sep_as": 8.489723735178744
+      },
+      {
+        "source_id": 467468191871711872,
+        "phot_g_mean_mag": 20.81610870361328,
+        "parallax": 0.9584539910695861,
+        "pmra": 0.6586203319920646,
+        "pmdec": -1.2367423823509653,
+        "sep_as": 9.66533896341002
+      },
+      {
+        "source_id": 467468127450629760,
+        "phot_g_mean_mag": 19.842561721801758,
+        "parallax": 1.3572000377697655,
+        "pmra": 0.20707566356606572,
+        "pmdec": 0.593792658952943,
+        "sep_as": 9.678847493003978
+      },
+      {
+        "source_id": 467468196165163520,
+        "phot_g_mean_mag": 20.265527725219727,
+        "parallax": 0.28722965326309413,
+        "pmra": 0.8164884120493214,
+        "pmdec": -0.7071134399851968,
+        "sep_as": 26.251939683994312
+      },
+      {
+        "source_id": 467468196166824832,
+        "phot_g_mean_mag": 21.158218383789062,
+        "parallax": NaN,
+        "pmra": NaN,
+        "pmdec": NaN,
+        "sep_as": 26.746713333346268
+      },
+      {
+        "source_id": 467468196173687808,
+        "phot_g_mean_mag": 21.14750862121582,
+        "parallax": NaN,
+        "pmra": NaN,
+        "pmdec": NaN,
+        "sep_as": 27.43074346171737
+      }
+    ],
+    "vizier": {
+      "WDS": [
+        {
+          "WDS": "02524+6325",
+          "Disc": "LEP   9",
+          "Comp": "",
+          "Obs1": "1999",
+          "pa1": "121",
+          "pa2": "121",
+          "sep1": "411.1",
+          "sep2": "411.20",
+          "mag1": "6.790",
+          "mag2": "17.34",
+          "DM": "+62  479",
+          "Notes": "V",
+          "n_RAh": "",
+          "RAJ2000": "02 52 22.80",
+          "DEJ2000": "+63 24 35.2"
+        }
+      ],
+      "GCS_Nordstrom": [
+        {
+          "Name": "HD 17591",
+          "m_Name": "",
+          "RAJ2000": "02 52 22.8",
+          "DEJ2000": "+63 24 35",
+          "logTe": "3.778",
+          "[Fe/H]": "-0.18",
+          "Dist": "31",
+          "VMag": "4.37",
+          "age": "3.7",
+          "Vmag": "6.795",
+          "b-y": "0.360",
+          "m1": "0.175",
+          "c1": "0.329",
+          "Simbad": "Simbad"
+        }
+      ],
+      "2MASS": [
+        {
+          "RAJ2000": "043.095019",
+          "DEJ2000": "+63.409882",
+          "2MASS": "02522280+6324355",
+          "Jmag": "5.710",
+          "e_Jmag": "0.026",
+          "Hmag": "5.501",
+          "e_Hmag": "0.047",
+          "Kmag": "5.430",
+          "e_Kmag": "0.018",
+          "Qflg": "AAA",
+          "Rflg": "111",
+          "Bflg": "111",
+          "Cflg": "000",
+          "Xflg": "0",
+          "Aflg": "0"
+        },
+        {
+          "RAJ2000": "043.106194",
+          "DEJ2000": "+63.409824",
+          "2MASS": "02522548+6324353",
+          "Jmag": "13.493",
+          "e_Jmag": "0.068",
+          "Hmag": "13.355",
+          "e_Hmag": "",
+          "Kmag": "13.515",
+          "e_Kmag": "",
+          "Qflg": "EUU",
+          "Rflg": "200",
+          "Bflg": "100",
+          "Cflg": "000",
+          "Xflg": "0",
+          "Aflg": "0"
+        },
+        {
+          "RAJ2000": "043.103782",
+          "DEJ2000": "+63.408245",
+          "2MASS": "02522490+6324296",
+          "Jmag": "13.537",
+          "e_Jmag": "0.078",
+          "Hmag": "13.485",
+          "e_Hmag": "",
+          "Kmag": "13.723",
+          "e_Kmag": "",
+          "Qflg": "EUU",
+          "Rflg": "200",
+          "Bflg": "100",
+          "Cflg": "000",
+          "Xflg": "0",
+          "Aflg": "0"
+        },
+        {
+          "RAJ2000": "043.102086",
+          "DEJ2000": "+63.409897",
+          "2MASS": "02522450+6324356",
+          "Jmag": "12.025",
+          "e_Jmag": "",
+          "Hmag": "11.959",
+          "e_Hmag": "",
+          "Kmag": "13.966",
+          "e_Kmag": "0.065",
+          "Qflg": "UUA",
+          "Rflg": "2",
+          "Bflg": "1",
+          "Cflg": "000",
+          "Xflg": "0",
+          "Aflg": "0"
+        }
+      ],
+      "AllWISE": [
+        {
+          "AllWISE": "J025223.04+632433.9",
+          "RAJ2000": "043.0960252",
+          "DEJ2000": "+63.4094279",
+          "Im": "Im",
+          "W1mag": "5.468",
+          "e_W1mag": "0.147",
+          "W2mag": "5.282",
+          "e_W2mag": "0.064",
+          "W3mag": "5.437",
+          "e_W3mag": "0.014",
+          "W4mag": "5.193",
+          "e_W4mag": "0.038",
+          "Jmag": "5.710",
+          "e_Jmag": "0.026",
+          "Hmag": "5.501",
+          "e_Hmag": "0.047",
+          "Kmag": "5.430",
+          "e_Kmag": "0.018",
+          "ccf": "0h00",
+          "ex": "0",
+          "var": "1300",
+          "pmRA": "-740",
+          "e_pmRA": "40",
+          "pmDE": "-349",
+          "e_pmDE": "39",
+          "qph": "BAAA",
+          "d2M": "2.302",
+          "2M": "2M"
+        }
+      ]
+    },
+    "profile": {
+      "best_P_yr": 13.3,
+      "best_e": 0.25,
+      "best_M2_mj": 2.35,
+      "p_1s_yr": [
+        8.47,
+        14.34
+      ],
+      "m2_1s_mj": [
+        2.16,
+        2.95
+      ],
+      "p_3s_yr": [
+        5.82,
+        41.07
+      ],
+      "m2_3s_mj": [
+        1.9,
+        5.07
+      ]
+    }
+  }
+}

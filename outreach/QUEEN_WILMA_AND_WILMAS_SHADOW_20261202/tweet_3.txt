@@ -1,0 +1,1 @@
+Gaia DR4 (5.0-yr wobble) + 25 yrs of Hipparcos + 15 ESO HARPS spectra + archival speckle imaging keep both masses firmly in the planetary regime across 5-300 yr orbit tests. Full PDF, raw data & offline joint replay code: https://github.com/lollipoll/gaia-dr4-blitz/releases/tag/v-queen-wilma-and-shadow-20261202

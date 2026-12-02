@@ -11,9 +11,51 @@
       "photo": "IMG_1024.jpeg",
       "release_id": "HD_45665_B_20261202",
       "utc": "2026-12-02T14:11:40.273802+00:00"
+    },
+    {
+      "official_name": "HD 17591 b",
+      "aliases": [
+        "HIP 13394 b",
+        "BD+62 479 b",
+        "Gaia DR4 467468196170006144"
+      ],
+      "source_id": 467468196170006144,
+      "nickname": "Queen Wilma",
+      "photo": "IMG_8312.jpeg",
+      "release_id": "QUEEN_WILMA_AND_WILMAS_SHADOW_20261202",
+      "utc": "2026-12-02T15:45:17.325595+00:00"
+    },
+    {
+      "official_name": "HD 189987 Ab",
+      "aliases": [
+        "HIP 98723 Ab",
+        "WDS 20031-0617 Ab",
+        "Gaia DR4 4219998165113880192"
+      ],
+      "source_id": 4219998165113880192,
+      "nickname": "Wilma's Shadow",
+      "photo": "IMG_9320.jpeg",
+      "release_id": "QUEEN_WILMA_AND_WILMAS_SHADOW_20261202",
+      "utc": "2026-12-02T15:45:17.325595+00:00"
+    },
+    {
+      "official_name": "HD 25311 b",
+      "aliases": [
+        "HIP 18806 b",
+        "BD+13 630 b",
+        "Gaia DR4 38878563657131776"
+      ],
+      "source_id": 38878563657131776,
+      "nickname": "Zoomies Wilma",
+      "photo": "IMG_8661.jpeg",
+      "release_id": "HD_25311_B_ZOOMIES_WILMA_20261202",
+      "utc": "2026-12-02T18:19:06.626218+00:00"
     }
   ],
   "used_photos": [
-    "IMG_1024.jpeg"
+    "IMG_1024.jpeg",
+    "IMG_8312.jpeg",
+    "IMG_9320.jpeg",
+    "IMG_8661.jpeg"
   ]
 }

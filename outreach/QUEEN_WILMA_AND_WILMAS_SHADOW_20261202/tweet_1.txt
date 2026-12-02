@@ -1,0 +1,1 @@
+I discovered two more nearby planet candidates in Gaia DR4 using Gemini 4 Neon/Antigravity (named after my dog Wilma): "Queen Wilma" (HD 17591 b, ~2.3x Jupiter, 98 ly) & "Wilma's Shadow" (HD 189987 Ab, ~5.2-6.4x Jupiter in a double star, 127 ly)! https://github.com/lollipoll/gaia-dr4-blitz/releases/tag/v-queen-wilma-and-shadow-20261202
