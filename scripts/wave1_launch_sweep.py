@@ -633,7 +633,24 @@ def build_schema_diff_and_update_map(status: dict[str, Any]) -> dict[str, Any]:
 
     lines.append("")
     lines.append("## Column Diff Check")
-    any_missing_cols = False
+    known_col_aliases: dict[str, list[str]] = {
+        "parallax_over_error": ["parallax_snr", "plx_over_err"],
+        "phot_g_mean_mag": ["g_mag", "phot_g_mag"],
+        "bp_rp": ["bp_minus_rp", "phot_bp_rp_colour"],
+        "period": ["orbital_period", "period_day", "p_orb"],
+        "eccentricity": ["ecc", "orbit_eccentricity"],
+        "a_thiele_innes": ["thiele_innes_a", "a_ti", "a_thiele_innes_mas"],
+        "b_thiele_innes": ["thiele_innes_b", "b_ti", "b_thiele_innes_mas"],
+        "f_thiele_innes": ["thiele_innes_f", "f_ti", "f_thiele_innes_mas"],
+        "g_thiele_innes": ["thiele_innes_g", "g_ti", "g_thiele_innes_mas"],
+        "significance": ["orbit_significance", "solution_significance", "nss_significance"],
+        "ipd_frac_multi_peak": ["ipd_multi_peak_frac", "frac_multi_peak"],
+    }
+    required_cols_by_table: dict[str, set[str]] = {
+        "gaia_source": {"source_id", "ra", "dec", "parallax", "parallax_error", "parallax_over_error", "phot_g_mean_mag", "bp_rp"},
+        "nss_two_body_orbit": {"source_id", "period", "eccentricity", "a_thiele_innes", "b_thiele_innes", "f_thiele_innes", "g_thiele_innes", "significance"},
+    }
+    any_missing_required_cols = False
     for logical in ("gaia_source", "nss_two_body_orbit"):
         live_tbl = diff_report["table_matches"].get(logical)
         if not live_tbl:
@@ -645,24 +662,59 @@ def build_schema_diff_and_update_map(status: dict[str, Any]) -> dict[str, Any]:
                 key_cols[live_tbl] = actual_cols
             except Exception as exc:
                 lines.append(f"- `{logical}` (`{live_tbl}`): ERROR fetching columns: `{exc}`")
-                any_missing_cols = True
+                any_missing_required_cols = True
                 continue
         actual_set = set(actual_cols)
+        actual_low = {c.lower(): c for c in actual_cols}
         missing_for_tbl: dict[str, list[str]] = {}
-        for canon_col, mapped_col in smap["columns"][logical].items():
-            if mapped_col not in actual_set:
+        auto_mapped_cols: list[str] = []
+        req_set = required_cols_by_table.get(logical, set())
+        for canon_col, mapped_col in list(smap["columns"][logical].items()):
+            if mapped_col in actual_set:
+                continue
+            # 1. Exact case-insensitive match
+            resolved = actual_low.get(mapped_col.lower()) or actual_low.get(canon_col.lower())
+            # 2. Known synonymous DR4 alias
+            if not resolved:
+                for alias in known_col_aliases.get(canon_col, []):
+                    if alias.lower() in actual_low:
+                        resolved = actual_low[alias.lower()]
+                        break
+            # 3. Single unambiguous high-confidence fuzzy match (guarding against *_error / *_corr cross-maps)
+            if not resolved:
+                wants_err = any(tok in canon_col.lower() for tok in ("error", "err", "corr"))
+                candidates = [
+                    c for c in difflib.get_close_matches(mapped_col, actual_cols, n=3, cutoff=0.82)
+                    if wants_err == any(tok in c.lower() for tok in ("error", "err", "corr"))
+                ]
+                if len(candidates) == 1:
+                    resolved = candidates[0]
+            if resolved:
+                smap["columns"][logical][canon_col] = resolved
+                diff_report["auto_updated_map"] = True
+                auto_mapped_cols.append(f"`{canon_col}` -> `{resolved}`")
+            else:
                 close = difflib.get_close_matches(mapped_col, actual_cols, n=4, cutoff=0.45)
                 missing_for_tbl[canon_col] = close
+                if canon_col in req_set:
+                    any_missing_required_cols = True
+
+        if auto_mapped_cols:
+            lines.append(f"- `{logical}` (`{live_tbl}`): AUTO-MAPPED {len(auto_mapped_cols)} column(s): {', '.join(auto_mapped_cols)}")
         if missing_for_tbl:
-            any_missing_cols = True
             diff_report["missing_columns"][logical] = missing_for_tbl
-            lines.append(f"- `{logical}` (`{live_tbl}`): **{len(missing_for_tbl)} column mismatch(es)**")
+            req_miss = [c for c in missing_for_tbl if c in req_set]
+            opt_miss = [c for c in missing_for_tbl if c not in req_set]
+            lines.append(
+                f"- `{logical}` (`{live_tbl}`): **{len(req_miss)} required / {len(opt_miss)} optional column mismatch(es)**"
+            )
             for c_name, sugg in missing_for_tbl.items():
-                lines.append(f"  - expected `{smap['columns'][logical][c_name]}` (for `{c_name}`) -> closest live: `{sugg}`")
-        else:
+                tag = "REQUIRED" if c_name in req_set else "optional"
+                lines.append(f"  - [{tag}] expected `{smap['columns'][logical][c_name]}` (for `{c_name}`) -> closest live: `{sugg}`")
+        elif not auto_mapped_cols:
             lines.append(f"- `{logical}` (`{live_tbl}`): ALL {len(smap['columns'][logical])} expected columns OK")
 
-    diff_report["schema_ok"] = bool(all_required_tables_ok and not any_missing_cols)
+    diff_report["schema_ok"] = bool(all_required_tables_ok and not any_missing_required_cols)
     lines.append("")
     lines.append(f"**Overall Schema Status:** `{'OK' if diff_report['schema_ok'] else 'NEEDS_MAP_EDIT'}`")
 
