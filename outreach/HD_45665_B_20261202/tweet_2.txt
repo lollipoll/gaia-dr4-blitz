@@ -1,0 +1,1 @@
+How we found it: ESA's brand-new Gaia DR4 star-wobble data (830 measurements over 5.2 years) plus 25 years of Hipparcos tracking both independently see the same 5.6-year tug — putting it ~3.1x Earth's distance from the Sun (-215 F) inside a known dusty debris disk.

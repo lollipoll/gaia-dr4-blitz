@@ -1,0 +1,19 @@
+{
+  "assigned_planets": [
+    {
+      "official_name": "HD 45665 b",
+      "aliases": [
+        "HIP 30729 b",
+        "Gaia DR4 2892003932273326208"
+      ],
+      "source_id": 2892003932273326208,
+      "nickname": "Frosty Wilma",
+      "photo": "IMG_1024.jpeg",
+      "release_id": "HD_45665_B_20261202",
+      "utc": "2026-12-02T14:11:40.273802+00:00"
+    }
+  ],
+  "used_photos": [
+    "IMG_1024.jpeg"
+  ]
+}

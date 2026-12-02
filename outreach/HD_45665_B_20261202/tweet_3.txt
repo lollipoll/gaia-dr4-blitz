@@ -1,0 +1,1 @@
+We tried to break it: Gaia spectra + 8 archival ESO HARPS spectra + infrared images rule out hidden stars, white dwarfs, and blends. Multi-year velocities (predicting a ~140 mph stellar wobble) will lock in final confirmation. Full data, plots & code: [LINK]

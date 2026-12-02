@@ -1,0 +1,126 @@
+{
+  "utc": "2026-12-02T14:11:40.273802+00:00",
+  "designation": "HD 45665 b",
+  "aliases": [
+    "HD 45665",
+    "HIP 30729",
+    "CD-33 2989",
+    "Gaia DR4 2892003932273326208"
+  ],
+  "source_id": 2892003932273326208,
+  "ra_deg": 96.83601900565303,
+  "dec_deg": -33.114342787349145,
+  "constellation": "Columba",
+  "constellation_short": "Col",
+  "host": {
+    "sp_type": "G5V",
+    "g_mag": 8.245,
+    "v_mag": 8.4,
+    "teff_k": 5593.2,
+    "logg": 4.47,
+    "mh": -0.002,
+    "m1_msun": 0.96,
+    "m1_err_msun": 0.05,
+    "r1_rsun": 0.93,
+    "l1_lsun": 0.763,
+    "d_pc": 44.23,
+    "d_ly": 144.3
+  },
+  "best_fit_powell": {
+    "chi2_joint": 823.57,
+    "period_day": 2006.9,
+    "period_yr": 5.49,
+    "ecc": 0.193,
+    "a0_mas": 0.254,
+    "a_au": 3.08,
+    "inc_deg": 75.6,
+    "m2_mjup": 3.69,
+    "t_eq_k_ab03": 135.7,
+    "insolation_searth": 0.081,
+    "rv_K_pred_ms": 60.3
+  },
+  "bootstrap_mc": {
+    "n_draws": 200,
+    "period_yr": {
+      "p50": 5.591,
+      "minus": 0.362,
+      "plus": 0.5,
+      "p99_hi": 6.801
+    },
+    "ecc": {
+      "p50": 0.212,
+      "minus": 0.075,
+      "plus": 0.088,
+      "p99_hi": 0.523
+    },
+    "inc_deg": {
+      "p50": 75.931,
+      "minus": 3.78,
+      "plus": 3.463,
+      "p99_hi": 84.163
+    },
+    "a0_mas": {
+      "p50": 0.265,
+      "minus": 0.025,
+      "plus": 0.051,
+      "p99_hi": 0.363
+    },
+    "a_au": {
+      "p50": 3.118,
+      "minus": 0.131,
+      "plus": 0.178,
+      "p99_hi": 3.524
+    },
+    "m2_mjup": {
+      "p50": 3.847,
+      "minus": 0.377,
+      "plus": 0.497,
+      "p99_hi": 5.0
+    },
+    "K_rv_ms": {
+      "p50": 63.602,
+      "minus": 7.67,
+      "plus": 7.564,
+      "p99_hi": 86.644
+    },
+    "frac_below_13mj": 1.0
+  },
+  "jackknife_5fold": [
+    {
+      "fold": 0,
+      "P_yr": 5.52,
+      "e": 0.191,
+      "m2_mjup": 3.84,
+      "inc_deg": 76.4
+    },
+    {
+      "fold": 1,
+      "P_yr": 5.44,
+      "e": 0.162,
+      "m2_mjup": 3.59,
+      "inc_deg": 78.3
+    },
+    {
+      "fold": 2,
+      "P_yr": 5.87,
+      "e": 0.196,
+      "m2_mjup": 4.04,
+      "inc_deg": 74.5
+    },
+    {
+      "fold": 3,
+      "P_yr": 5.52,
+      "e": 0.232,
+      "m2_mjup": 3.82,
+      "inc_deg": 73.5
+    },
+    {
+      "fold": 4,
+      "P_yr": 5.5,
+      "e": 0.269,
+      "m2_mjup": 3.71,
+      "inc_deg": 74.2
+    }
+  ],
+  "main_figure": "/home/seth/Astronomy/gaia-dr4-blitz/candidates/HD_45665_B/HD_45665_b_main_figure.png"
+}

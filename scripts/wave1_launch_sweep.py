@@ -791,11 +791,18 @@ def build_schema_diff_and_update_map(status: dict[str, Any]) -> dict[str, Any]:
             continue
         actual_cols = key_cols.get(live_tbl)
         if not actual_cols or (len(actual_cols) == 1 and str(actual_cols[0]).startswith("ERROR:")):
-            try:
-                actual_cols = inspect_table_columns(best_mirror, live_tbl)
-                key_cols[live_tbl] = actual_cols
-            except Exception as exc:
-                lines.append(f"- `{logical}` (`{live_tbl}`): ERROR fetching columns: `{exc}`")
+            last_exc = None
+            candidate_mirrors = [best] + [m for m in live if m != best and live_tbl in status["mirrors"].get(m, {}).get("tables", [])]
+            for m_try in candidate_mirrors:
+                try:
+                    actual_cols = inspect_table_columns(status["mirrors"][m_try], live_tbl)
+                    key_cols[live_tbl] = actual_cols
+                    last_exc = None
+                    break
+                except Exception as exc:
+                    last_exc = exc
+            if last_exc is not None:
+                lines.append(f"- `{logical}` (`{live_tbl}`): ERROR fetching columns: `{last_exc}`")
                 any_missing_required_cols = True
                 continue
         actual_set = set(actual_cols)
@@ -869,13 +876,20 @@ def build_schema_diff_and_update_map(status: dict[str, Any]) -> dict[str, Any]:
             f"{oc['f_thiele_innes']} AS f_thiele_innes, {oc['g_thiele_innes']} AS g_thiele_innes "
             f"FROM {orb_tbl}"
         )
-        try:
-            cdf_orb, _ = _query_tap_df(best_mirror, canary_adql, timeout=20)
-            diff_report["orbit_canary"] = {"ok": True, "rows": int(len(cdf_orb))}
-        except Exception as exc_oc:
+        canary_mirrors = [best] + [m for m in live if m != best and orb_tbl in status["mirrors"].get(m, {}).get("tables", [])]
+        last_oc_exc = None
+        for m_try in canary_mirrors:
+            try:
+                cdf_orb, _ = _query_tap_df(status["mirrors"][m_try], canary_adql, timeout=20)
+                diff_report["orbit_canary"] = {"ok": True, "rows": int(len(cdf_orb)), "mirror": m_try}
+                last_oc_exc = None
+                break
+            except Exception as exc_oc:
+                last_oc_exc = exc_oc
+        if last_oc_exc is not None:
             orbit_canary_ok = False
-            diff_report["orbit_canary"] = {"ok": False, "error": str(exc_oc)[:180]}
-            lines.append(f"- `nss_two_body_orbit` **1-row projection canary FAILED**: `{str(exc_oc)[:160]}`")
+            diff_report["orbit_canary"] = {"ok": False, "error": str(last_oc_exc)[:180]}
+            lines.append(f"- `nss_two_body_orbit` **1-row projection canary FAILED**: `{str(last_oc_exc)[:160]}`")
 
     diff_report["schema_ok"] = bool(all_required_tables_ok and not any_missing_required_cols and orbit_canary_ok)
     lines.append("")
@@ -910,16 +924,25 @@ def run_probe(schema_name: str = "gaiadr4") -> dict:
         )
         best_mirror = status["mirrors"][best]
         tables = best_mirror["tables"]
-        key_tables = [
+        smap_init = load_schema_map()
+        priority_tables = [t for t in smap_init.get("tables", {}).values() if t in tables]
+        other_key_tables = [
             t for t in tables
-            if any(k in t.lower() for k in ("gaia_source", "nss", "exoplanet", "neighbourhood", "vari", "epoch"))
-        ][:16]
+            if t not in priority_tables and any(k in t.lower() for k in ("gaia_source", "nss_two_body", "nss_masses", "exoplanet", "neighbourhood"))
+        ]
+        key_tables = (priority_tables + other_key_tables)[:8]
         status["key_table_columns"] = {}
         for tbl in key_tables:
-            try:
-                status["key_table_columns"][tbl] = inspect_table_columns(best_mirror, tbl)
-            except Exception as exc:
-                status["key_table_columns"][tbl] = [f"ERROR: {exc}"]
+            last_exc = None
+            for m_try in [best] + [m for m in live if m != best and tbl in status["mirrors"].get(m, {}).get("tables", [])]:
+                try:
+                    status["key_table_columns"][tbl] = inspect_table_columns(status["mirrors"][m_try], tbl)
+                    last_exc = None
+                    break
+                except Exception as exc:
+                    last_exc = exc
+            if last_exc is not None:
+                status["key_table_columns"][tbl] = [f"ERROR: {last_exc}"]
     diff = build_schema_diff_and_update_map(status)
     status["schema_diff"] = diff
     probe_fname = "dr4_schema_probe.json" if schema_name == "gaiadr4" else f"{schema_name}_schema_probe.json"

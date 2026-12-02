@@ -1,0 +1,345 @@
+{
+  "task_key": "1A_PLANET:ACCEL:2892003932273326208:ACCEL",
+  "pass_id": "single_accel_20261202_125713_1873136",
+  "source_branch": "ACCEL_DIRECT",
+  "source_id": 2892003932273326208,
+  "dr3_source_id": null,
+  "prong": "1A_PLANET",
+  "is_sniper_vip": false,
+  "is_control": false,
+  "tier": "PENDING_VERIFICATION",
+  "tier_reasons": [
+    "Fail-closed: Gaia crowding lookup incomplete or target not identified (status=error, n=0, target_id=False, err=All Gaia sync-df mirrors failed: gaia_aip: Rate limit exceeded (HTTP 429) for https://gaia.aip.de/tap/sync | ari_heidelberg: ReadTimeout: HTTPSConnectionPool(host='gaia.ari.uni-heidelberg.de', port=443): Read timed out. (read timeout=25))"
+  ],
+  "label": "W1_1A_PLANET_2892003932273326208_ACCEL",
+  "catalog_period_day": 1853.3093737088805,
+  "fit_bounds": {
+    "p_min_day": 463.3273434272201,
+    "p_max_day": 7413.237494835522
+  },
+  "ra_deg": 96.83601900565303,
+  "dec_deg": -33.114342787349145,
+  "g_mag": 8.227508544921875,
+  "bp_rp": 0.8603129386901855,
+  "m1_msun": 0.9412491879601231,
+  "delta_chi2": 441.3,
+  "delta_chi2_jitter_calibrated": 312.7,
+  "delta_chi2_vs_acc": 116.8,
+  "substellar_boundary_13_20mj": false,
+  "single_star_red_chi2": 1.85,
+  "keplerian_red_chi2": 1.33,
+  "keplerian": {
+    "dof": 818,
+    "chi2": 1085.4312327538019,
+    "red_chi2": 1.326933047376286,
+    "jitter_al_mas": 0.0711,
+    "rms_mas": 0.16302137087556565,
+    "period_day": 1960.8246300310236,
+    "period_yr": 5.3684452567584495,
+    "ecc": 0.23637641396386078,
+    "tp_day": 975.0274050977065,
+    "astrometry": {
+      "d_ra_mas": -0.09207492453807328,
+      "d_dec_mas": 0.002221044426859553,
+      "plx_mas": 22.61253298913215,
+      "pmra_mas_yr": -14.158370099464515,
+      "pmdec_mas_yr": -67.98738170961843
+    },
+    "thiele_innes": {
+      "A": 0.01969033733576276,
+      "B": -0.17803032391582896,
+      "F": 0.09293709689394075,
+      "G": -0.153244646510783
+    },
+    "campbell": {
+      "a0_mas": 0.24741469019343212,
+      "inc_deg": 77.23233838653816,
+      "omega_deg": 314.98094872475457,
+      "Omega_deg": 288.78130467391736
+    },
+    "dark_mass": {
+      "a_au": 0.010941484985885595,
+      "mass_function_msun": 4.544977614202461e-08,
+      "m2_msun": 0.0034358585549037718,
+      "m2_mjup": 3.599286884997047
+    },
+    "uncertainties": {
+      "m1_assumed_err_msun": 0.07529993503680986,
+      "period_day_err": 171.577,
+      "ecc_err": 0.1672,
+      "plx_mas_err": 0.0091,
+      "a0_mas_err": 0.0355,
+      "inc_deg_err": 3.97,
+      "m2_mjup_p16": 3.257,
+      "m2_mjup_p50": 3.733,
+      "m2_mjup_p84": 4.303,
+      "m2_mjup_err": 0.523,
+      "m2_msun_err": 0.0005
+    }
+  },
+  "acceleration": {
+    "dof": 823,
+    "chi2": 1202.2731840020092,
+    "red_chi2": 1.4608422648870099,
+    "rms_mas": 0.17325379144689654,
+    "acc_ra_mas_yr2": -0.11192236423331003,
+    "acc_dec_mas_yr2": 0.015638015421518325
+  },
+  "skeptic_audit": {
+    "name": "W1_1A_PLANET_2892003932273326208_ACCEL",
+    "source_id": 2892003932273326208,
+    "dr3_source_id": null,
+    "ra_deg": 96.83601900565303,
+    "dec_deg": -33.114342787349145,
+    "day1_blocklisted": false,
+    "simbad": {
+      "status": "ok",
+      "n_matches": 1,
+      "matches": [
+        {
+          "main_id": "HD  45665",
+          "otype": "PM*",
+          "ra": 96.83610036695,
+          "dec": -33.11401203028,
+          "sep_arcsec": 1.2164889481100811
+        }
+      ]
+    },
+    "exoplanet_archive": {
+      "status": "ok",
+      "n_planets": 0,
+      "planets": []
+    },
+    "companion_novelty": {
+      "status": "NOVEL_HOST_AND_COMPANION",
+      "eligible_for_new_planet_discovery": true,
+      "live_checks_complete": true,
+      "matched_prior": [],
+      "host_other_companions": [],
+      "reason": "No prior planet/candidate match in NASA, TESS TOI, DR4 official table, SIMBAD, or Day-1 arXiv"
+    },
+    "sed_companion_test": {
+      "dist_pc": 44.22,
+      "M_G_observed": 4.999,
+      "M_G_if_M2_single_MS": 18.0,
+      "M_G_if_M2_equal_binary_triple": 17.247,
+      "predicted_flux_ratio_single_vs_obs": 0.0,
+      "predicted_flux_ratio_triple_vs_obs": 0.0,
+      "cmd_overluminosity_mag": -0.074,
+      "verdict": "SUBTELLAR_REGIME_DARK_EXPECTED",
+      "bp_rp": 0.86
+    },
+    "crowding_blends": {
+      "gaia": {
+        "status": "error",
+        "target_identified": false,
+        "error": "All Gaia sync-df mirrors failed: gaia_aip: Rate limit exceeded (HTTP 429) for https://gaia.aip.de/tap/sync | ari_heidelberg: ReadTimeout: HTTPSConnectionPool(host='gaia.ari.uni-heidelberg.de', port=443): Read timed out. (read timeout=25)"
+      }
+    },
+    "scan_geometry": {
+      "n_ccd_obs": 830,
+      "n_unique_transits": 95,
+      "baseline_yr": 5.192,
+      "axial_scan_rayleigh_R2": 0.1048,
+      "scan_geometry_flag": "GOOD_2D_COVERAGE",
+      "frac_blended_obs": 0.0,
+      "frac_multipeak_obs": 0.0
+    },
+    "jackknife_5fold": {
+      "n_folds": 5,
+      "m2_msun_min": 0.0019030715233397803,
+      "m2_msun_max": 0.004085420204171147,
+      "period_day_min": 1716.1169491579578,
+      "period_day_max": 4352.408933109338,
+      "a0_mas_min": 0.12550306629196092,
+      "a0_mas_max": 0.5004383115518239
+    }
+  },
+  "archival_rvs": {
+    "source_id": 2892003932273326208,
+    "dr3_source_id": null,
+    "ra_deg": 96.83601900565303,
+    "dec_deg": -33.114342787349145,
+    "sources": {
+      "gaia_dr3_rv": {
+        "status": "error",
+        "error": "All Gaia sync-df mirrors failed: gaia_aip: Rate limit exceeded (HTTP 429) for https://gaia.aip.de/tap/sync | ari_heidelberg: ReadTimeout: HTTPSConnectionPool(host='gaia.ari.uni-hei"
+      },
+      "simbad_rv": {
+        "status": "ok",
+        "rows": [
+          {
+            "main_id": "HD  45665",
+            "otype": "PM*",
+            "rvz_radvel": -3.23,
+            "rvz_err": 0.18,
+            "rvz_qual": "A",
+            "sp_type": "G5V"
+          }
+        ]
+      },
+      "apogee_dr16": {
+        "status": "error",
+        "error": "<urlopen error timed out>"
+      },
+      "harps_rvbank": {
+        "status": "error",
+        "error": "<urlopen error timed out>"
+      },
+      "sb9_main": {
+        "status": "error",
+        "error": "<urlopen error timed out>"
+      }
+    }
+  },
+  "xml_path": "/home/seth/Astronomy/gaia-dr4-blitz/data/wave1/datalink/dr4_epoch_2892003932273326208.xml",
+  "verified_joint_dr4_hgca": {
+    "utc": "2026-12-02T14:11:40.273802+00:00",
+    "designation": "HD 45665 b",
+    "aliases": [
+      "HD 45665",
+      "HIP 30729",
+      "CD-33 2989",
+      "Gaia DR4 2892003932273326208"
+    ],
+    "source_id": 2892003932273326208,
+    "ra_deg": 96.83601900565303,
+    "dec_deg": -33.114342787349145,
+    "constellation": "Columba",
+    "constellation_short": "Col",
+    "host": {
+      "sp_type": "G5V",
+      "g_mag": 8.245,
+      "v_mag": 8.4,
+      "teff_k": 5593.2,
+      "logg": 4.47,
+      "mh": -0.002,
+      "m1_msun": 0.96,
+      "m1_err_msun": 0.05,
+      "r1_rsun": 0.93,
+      "l1_lsun": 0.763,
+      "d_pc": 44.23,
+      "d_ly": 144.3
+    },
+    "best_fit_powell": {
+      "chi2_joint": 823.57,
+      "period_day": 2006.9,
+      "period_yr": 5.49,
+      "ecc": 0.193,
+      "a0_mas": 0.254,
+      "a_au": 3.08,
+      "inc_deg": 75.6,
+      "m2_mjup": 3.69,
+      "t_eq_k_ab03": 135.7,
+      "insolation_searth": 0.081,
+      "rv_K_pred_ms": 60.3
+    },
+    "bootstrap_mc": {
+      "n_draws": 200,
+      "period_yr": {
+        "p50": 5.591,
+        "minus": 0.362,
+        "plus": 0.5,
+        "p99_hi": 6.801
+      },
+      "ecc": {
+        "p50": 0.212,
+        "minus": 0.075,
+        "plus": 0.088,
+        "p99_hi": 0.523
+      },
+      "inc_deg": {
+        "p50": 75.931,
+        "minus": 3.78,
+        "plus": 3.463,
+        "p99_hi": 84.163
+      },
+      "a0_mas": {
+        "p50": 0.265,
+        "minus": 0.025,
+        "plus": 0.051,
+        "p99_hi": 0.363
+      },
+      "a_au": {
+        "p50": 3.118,
+        "minus": 0.131,
+        "plus": 0.178,
+        "p99_hi": 3.524
+      },
+      "m2_mjup": {
+        "p50": 3.847,
+        "minus": 0.377,
+        "plus": 0.497,
+        "p99_hi": 5.0
+      },
+      "K_rv_ms": {
+        "p50": 63.602,
+        "minus": 7.67,
+        "plus": 7.564,
+        "p99_hi": 86.644
+      },
+      "frac_below_13mj": 1.0
+    },
+    "jackknife_5fold": [
+      {
+        "fold": 0,
+        "P_yr": 5.52,
+        "e": 0.191,
+        "m2_mjup": 3.84,
+        "inc_deg": 76.4
+      },
+      {
+        "fold": 1,
+        "P_yr": 5.44,
+        "e": 0.162,
+        "m2_mjup": 3.59,
+        "inc_deg": 78.3
+      },
+      {
+        "fold": 2,
+        "P_yr": 5.87,
+        "e": 0.196,
+        "m2_mjup": 4.04,
+        "inc_deg": 74.5
+      },
+      {
+        "fold": 3,
+        "P_yr": 5.52,
+        "e": 0.232,
+        "m2_mjup": 3.82,
+        "inc_deg": 73.5
+      },
+      {
+        "fold": 4,
+        "P_yr": 5.5,
+        "e": 0.269,
+        "m2_mjup": 3.71,
+        "inc_deg": 74.2
+      }
+    ],
+    "main_figure": "/home/seth/Astronomy/gaia-dr4-blitz/candidates/HD_45665_B/HD_45665_b_main_figure.png"
+  },
+  "designation": "HD 45665 b",
+  "aliases": [
+    "HD 45665",
+    "HIP 30729",
+    "CD-33 2989",
+    "Gaia DR4 2892003932273326208"
+  ],
+  "crowding_verified_dr4": {
+    "status": "ok",
+    "n_neighbors_within_11as": 0,
+    "closest_neighbor_arcsec": 11.89,
+    "closest_neighbor_g_mag": 20.63,
+    "ipd_frac_multi_peak": 0,
+    "blended": 0
+  },
+  "harps_rvbank_2004": {
+    "catalog": "J/A+A/636/A74 (Trifonov+2020)",
+    "n_obs": 8,
+    "bjd_span_days": 5.1,
+    "rv_drs_mean_kms": -3.239,
+    "bis_mean_ms": -0.01,
+    "fwhm_mean_kms": 9.68
+  }
+}

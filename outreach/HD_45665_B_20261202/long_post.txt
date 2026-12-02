@@ -1,0 +1,12 @@
+Planet candidate discovery from today's Gaia DR4 launch using Gemini 4 Neon/Antigravity — I'm nicknaming it "Frosty Wilma" after my dog Wilma!
+
+- HD 45665 b ("Frosty Wilma"): ~3.85 times the mass of Jupiter, orbiting a bright Sun-like star 144 light-years away every 5.6 years at ~3.1 times Earth's distance from the Sun (~ -215 F).
+
+Why this one is special:
+1) It was NOT in ESA's 9,595-object official Gaia DR4 planet candidate list (ESA only flagged a curved acceleration).
+2) Two independent space telescopes agree: 830 brand-new Gaia DR4 measurements + 25 years of Hipparcos tracking (Brandt+21 HGCA / Kervella+22) lock the mass strictly below 5x Jupiter.
+3) Gaia spectra, 8 archival ESO HARPS spectra, and infrared surveys rule out hidden stars, white dwarfs, or background blends — and the host star even has a Spitzer-detected dusty debris disk!
+
+Honest caveat: existing HARPS spectra only span 5 days in 2004, so multi-season radial-velocity monitoring (we predict a ~64 m/s wobble!) is the next step for full RV confirmation.
+
+Credit to ESA/Gaia/DPAC, Hipparcos/HGCA, and ESO HARPS. Full paper, raw data, plots, and offline replay code: [LINK]
