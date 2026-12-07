@@ -1,0 +1,57 @@
+{
+  "base_commit": "bd276e8afcc3742211e29e1407b068a48f454982",
+  "staged_review_directories": {
+    "review/2026-12-02-wave1b-audit/": 6,
+    "review/2026-12-02-wave1b-publication-review/": 29,
+    "review/2026-12-02-wave1b-response-review/": 25,
+    "review/2026-12-02-wave1b-final-clearance/": 18,
+    "review/2026-12-02-wave1b-independent/": 98
+  },
+  "markdown_documents": 16,
+  "embedded_exit": 0,
+  "embedded_output": "[OK] Verified 0 broken relative links across 16 staged Wave 1B markdown files.",
+  "relative_links_checked_in_index_blobs": 161,
+  "missing_relative_targets": [],
+  "host_file_links": [
+    {
+      "document": "WAVE1B_DISCOVERY_DOSSIER.md",
+      "target": "file:///home/seth/Astronomy/gaia-dr4-blitz/review/2026-12-02-wave1b-publication-review/AUDIT.md"
+    },
+    {
+      "document": "WAVE1B_DISCOVERY_DOSSIER.md",
+      "target": "file:///home/seth/Astronomy/gaia-dr4-blitz/review/2026-12-02-wave1b-response-review/AUDIT.md"
+    },
+    {
+      "document": "WAVE1B_DISCOVERY_DOSSIER.md",
+      "target": "file:///home/seth/Astronomy/gaia-dr4-blitz/review/2026-12-02-wave1b-final-clearance/AUDIT.md"
+    },
+    {
+      "document": "WAVE1B_DISCOVERY_DOSSIER.md",
+      "target": "file:///home/seth/Astronomy/gaia-dr4-blitz/review/2026-12-02-wave1b-independent/AUDIT.md"
+    },
+    {
+      "document": "WAVE1B_DISCOVERY_DOSSIER.md",
+      "target": "file:///home/seth/Astronomy/gaia-dr4-blitz/scripts/wave1b_remediated_analysis.py"
+    },
+    {
+      "document": "WAVE1B_DISCOVERY_DOSSIER.md",
+      "target": "file:///home/seth/Astronomy/gaia-dr4-blitz/scripts/plot_wave1b_publication_figures.py"
+    },
+    {
+      "document": "WAVE1B_DISCOVERY_DOSSIER.md",
+      "target": "file:///home/seth/Astronomy/gaia-dr4-blitz/data/wave1b/wave1b_remediated_results.json"
+    },
+    {
+      "document": "WAVE1B_DISCOVERY_DOSSIER.md",
+      "target": "file:///home/seth/Astronomy/gaia-dr4-blitz/outreach/WAVE1B_COMPACT_REMNANTS_20261202/"
+    },
+    {
+      "document": "review/2026-12-02-wave1b-audit/AUDIT.md",
+      "target": "file:///home/seth/Astronomy/gaia-dr4-blitz/review/2026-12-02-wave1b-audit/wave1b_adversarial_killtests.png"
+    },
+    {
+      "document": "review/2026-12-02-wave1b-audit/AUDIT.md",
+      "target": "file:///home/seth/Astronomy/gaia-dr4-blitz/review/2026-12-02-wave1b-audit/3985_unwise_60as.jpg"
+    }
+  ]
+}

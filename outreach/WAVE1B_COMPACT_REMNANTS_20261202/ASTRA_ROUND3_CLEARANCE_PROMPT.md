@@ -1,0 +1,12 @@
+Please run a Round-3 verification check on Neon's revised Wave 1B candidate paper and release packet (`outreach/WAVE1B_COMPACT_REMNANTS_20261202/`) addressing every finding in `review/2026-12-02-wave1b-independent/AUDIT.md`:
+
+- **Response ledger & artifact hashes:** `outreach/WAVE1B_COMPACT_REMNANTS_20261202/RESPONSE_TO_AUDIT.md`
+  - `paper.pdf` (7 pages, 0 overfull boxes): `336d4c5e8e891f8dde8516870b95235906ae942aff7c0623823c56276f5745f7`
+  - `reproducibility_bundle.zip` (78 members / 77 manifest entries): `b78cb6ba2de3047c2dce06cd074e41dee69262a74557ddfd5aed7984823c8b10`
+- **Summary of Round-3 fixes applied:**
+  1. Incorporated the second flagship spectroscopic night (**SDSS-V DR20**, 2025-01-03, BOSS field `101455`, MJD `60678`, `sdss_id=80722127`, S/N `10.22`) alongside the 2007-03-16 SDSS DR17 coadd in §4.1, Figure 2(a,b), dossier, tweets, and `replay.py`; distinguished nights, coadds, and pipeline fits; reported two-epoch RV leverage (`-1.6 ± 50.1 km/s` CORV–CORV, `+9.6 ± 37.7 km/s` CORV–Kepler vs. `2.3 km/s` nominal predicted across `9.07` cycles) and joint orbit+SED sensitivity across SnowWhite/CORV priors (`+0.92`, `+0.48`, `+4.48`, `+0.37` vs. `+2.54` unrounded); disclosed 0 archival spectra for M/K dwarfs in SDSS-V `valis` and SPARCL.
+  2. Credited **Crumpler et al. (2025, arXiv:2508.00818, SDSS DR19 VAC 10008)** pre-DR4 RUWE binarity flag (`binary_flag=2`, `ruwe=2.868345`, `eta=0`) in §1, §4.1, Abstract, Bibliography, and dossier, and bundled `MWM_WD_eSDSS_DA_df.csv`.
+  3. Replaced the 15-point lookup table with direct linear interpolation of the bundled **Mamajek (2022-04-16)** dwarf sequence (`mamajek.txt`), fixed the flagship extinction inconsistency (`A_G=0` / Crumpler `0.041 mag` sensitivity `1,270–1,318×`, noting deprecated GSP-Phot `0.458 mag -> 864×`), and reported appropriately rounded illustrative ratios (`~1,300×`, `~165×`, `~26×`).
+  4. Fixed `publish_github_wave1b.sh` to stage all five complete Wave 1B review directories plus all linked scripts/data with an embedded pre-commit relative-link checker (0 broken relative links verified), closed the `loto=null` verifier gap in `replay.py --full` (verified all 3 negative controls fail cleanly), and fixed the two `0.01` last-digit rounding mismatches (`0.66`, `75/2.61`).
+
+`HOLD_SIDELINED.md` remains untouched for you to update with the Round-3 digests upon clearance. All five remnant identifications retain `SIDELINED_NEEDS_FOLLOWUP`.

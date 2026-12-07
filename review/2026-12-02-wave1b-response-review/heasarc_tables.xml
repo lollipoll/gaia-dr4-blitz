@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<VOTABLE xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.4">
+ <RESOURCE type="results">
+  <INFO name="QUERY_STATUS" value="OK">No errors detected in query preprocessing</INFO>
+  <TABLE>
+   <DESCRIPTION>Query result for:&#xA;SELECT TOP 40 table_name,description FROM tap_schema.tables WHERE table_name LIKE &apos;%sdss%wd%&apos; OR table_name LIKE &apos;%gaia%wd%&apos;</DESCRIPTION>
+   <FIELD datatype="char" arraysize="*" name="table_name"/>
+   <FIELD datatype="char" arraysize="*" name="description"/>
+   <DATA>
+    <BINARY>
+     <STREAM encoding="base64">
+AAAACnNkc3NkcjEwd2QAAAA1U2xvYW4gRGlnaXRhbCBTa3kgU3VydmV5IERSMTAg
+TmV3IFdoaXRlIER3YXJmIENhdGFsb2cAAAAJc2Rzc2RyN3dkAAAAMFNsb2Fu
+IERpZ2l0YWwgU2t5IFN1cnZleSBEUjcgV2hpdGUgRHdhcmYgQ2F0YWxvZwAA
+AAhzZHNzd2RzZAAAAD9TbG9hbiBEaWdpdGFsIFNreSBTdXJ2ZXkgRFI0IFdo
+aXRlIER3YXJmICYgSG90IFN1YmR3YXJmIENhdGFsb2c=
+     </STREAM>
+    </BINARY>
+   </DATA>
+  </TABLE>
+ </RESOURCE>
+</VOTABLE>

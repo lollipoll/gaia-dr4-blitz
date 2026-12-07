@@ -1,0 +1,30 @@
+{
+  "default": {
+    "exit_code": 0,
+    "passes": 10
+  },
+  "full": {
+    "exit_code": 0,
+    "passes": 11,
+    "figure_sha256": {
+      "main_figure.png": "fb62fbb7b2776866727461f1be0c914196f9209db9f3b0de55ab31e565325137",
+      "fig2_wd_sed_and_dilution.png": "c8ecd58ec72e6039707c52667a2afe46e7d052816bcc2d8fb7bb8fc50b973e17",
+      "fig3_adversarial_audit.png": "32bf155b492cb528eae4cd5d3ea78ba1b78be5d152c0229bd11065e3944c45da"
+    }
+  },
+  "bootstrap_median": {
+    "exit_code": 1,
+    "passes": 10,
+    "error": "AssertionError: Bootstrap m2_p50 mismatch for 3985781052856829440: 1.597 vs 99.0"
+  },
+  "loto_max": {
+    "exit_code": 1,
+    "passes": 10,
+    "error": "AssertionError: LOTO m2_max mismatch for 3985781052856829440: 1.662 vs 99.0"
+  },
+  "loto_null": {
+    "exit_code": 1,
+    "passes": 10,
+    "error": "AssertionError: Missing shipped LOTO record for required heavy target 3985781052856829440"
+  }
+}

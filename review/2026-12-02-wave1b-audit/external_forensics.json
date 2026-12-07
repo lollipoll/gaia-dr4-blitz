@@ -1,0 +1,53 @@
+{
+  "heasarc_3985_WD": {
+    "atnfpulsar": 0,
+    "fermilpsc": 0,
+    "rass2rxs": 0,
+    "xmmmaster": 0,
+    "chanmaster": 0,
+    "nvss": 0,
+    "first": 0
+  },
+  "heasarc_3529_MDWARF": {
+    "atnfpulsar": 0,
+    "fermilpsc": 0,
+    "rass2rxs": 0,
+    "xmmmaster": 0,
+    "chanmaster": 0,
+    "nvss": 0,
+    "first": 0
+  },
+  "heasarc_1339_KDWARF": {
+    "atnfpulsar": 0,
+    "fermilpsc": 0,
+    "rass2rxs": 0,
+    "xmmmaster": 0,
+    "chanmaster": 0,
+    "nvss": 0,
+    "first": 0
+  },
+  "Kleinman2013": [
+    "<!doctype html>",
+    "<html lang=\"en\">",
+    "<head>",
+    "  <meta charset=\"utf-8\">",
+    "  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+    "  <meta name=\"robots\" content=\"noindex, nofollow\">"
+  ],
+  "Kepler2019": [
+    "<!doctype html>",
+    "<html lang=\"en\">",
+    "<head>",
+    "  <meta charset=\"utf-8\">",
+    "  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+    "  <meta name=\"robots\" content=\"noindex, nofollow\">"
+  ],
+  "GentileFusillo2021": [
+    "<!doctype html>",
+    "<html lang=\"en\">",
+    "<head>",
+    "  <meta charset=\"utf-8\">",
+    "  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+    "  <meta name=\"robots\" content=\"noindex, nofollow\">"
+  ]
+}

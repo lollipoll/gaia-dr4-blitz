@@ -1,0 +1,49 @@
+{
+  "signed": {
+    "paper.pdf": "deaac42d903b51823bf9ed350b29d259312c93f4d2edf952632a286c5e638d5a",
+    "reproducibility_bundle.zip": "a727aaed3f84f9c1e976aa9bf39beced25083a085fdb08396eeeb38043b85df7"
+  },
+  "members": 65,
+  "verified_entries": 64,
+  "heavy_targets": [
+    "3985781052856829440",
+    "3529448096281322368",
+    "1339962382546739072",
+    "2909342818326298112"
+  ],
+  "regenerated_figures": {
+    "main_figure.png": "fb62fbb7b2776866727461f1be0c914196f9209db9f3b0de55ab31e565325137",
+    "fig2_wd_sed_and_dilution.png": "858607cf0751cee81f51e30844b651daf361ac217e7c7a8fc38880e7c09265c8",
+    "fig3_adversarial_audit.png": "3b6d2830493dac46729f0db4bc0a67c27842930e5b96fd260cb7fe03ecfdd357"
+  },
+  "equal_mass_pair_fluxes": {
+    "3985781052856829440": {
+      "component_msun": 0.7761560392742723,
+      "primary_app_g": 19.119,
+      "adopted_extinction": 0.458,
+      "component_abs_g": 6.225370140789803,
+      "direct_sequence_ratio": 864.4230111567749,
+      "release_ratio": 1229.3,
+      "zero_extinction_ratio": 1318.0331075362328,
+      "legacy_extinction": 0.0406790970719251,
+      "legacy_extinction_ratio": 1269.564238481694
+    },
+    "3529448096281322368": {
+      "component_msun": 1.2582939973753295,
+      "primary_app_g": 18.114,
+      "adopted_extinction": 0.217,
+      "component_abs_g": 3.528897509842514,
+      "direct_sequence_ratio": 164.96531502687932,
+      "release_ratio": 174.7
+    },
+    "1339962382546739072": {
+      "component_msun": 1.1862030723430712,
+      "primary_app_g": 17.261,
+      "adopted_extinction": 0.198,
+      "component_abs_g": 3.8503754212554298,
+      "direct_sequence_ratio": 26.19015997308768,
+      "release_ratio": 28.6
+    }
+  },
+  "verified_source_receipts": 60
+}

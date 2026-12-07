@@ -1,0 +1,92 @@
+{
+  "sdssdr7wd": {
+    "status": [
+      [
+        "OK",
+        "No errors detected in query preprocessing"
+      ]
+    ],
+    "rows": 1
+  },
+  "atnfpulsar": {
+    "status": [
+      [
+        "OK",
+        "No errors detected in query preprocessing"
+      ]
+    ],
+    "rows": 0
+  },
+  "fermilpsc": {
+    "status": [
+      [
+        "OK",
+        "No errors detected in query preprocessing"
+      ]
+    ],
+    "rows": 0
+  },
+  "rass2rxs": {
+    "status": [
+      [
+        "OK",
+        "No errors detected in query preprocessing"
+      ]
+    ],
+    "rows": 0
+  },
+  "xmmmaster": {
+    "status": [
+      [
+        "OK",
+        "No errors detected in query preprocessing"
+      ]
+    ],
+    "rows": 0
+  },
+  "chanmaster": {
+    "status": [
+      [
+        "OK",
+        "No errors detected in query preprocessing"
+      ]
+    ],
+    "rows": 0
+  },
+  "nvss": {
+    "status": [
+      [
+        "OK",
+        "No errors detected in query preprocessing"
+      ]
+    ],
+    "rows": 0
+  },
+  "first": {
+    "status": [
+      [
+        "OK",
+        "No errors detected in query preprocessing"
+      ]
+    ],
+    "rows": 0
+  },
+  "xmmssc": {
+    "status": [
+      [
+        "OK",
+        "No errors detected in query preprocessing"
+      ]
+    ],
+    "rows": 0
+  },
+  "csc": {
+    "status": [
+      [
+        "OK",
+        "No errors detected in query preprocessing"
+      ]
+    ],
+    "rows": 0
+  }
+}

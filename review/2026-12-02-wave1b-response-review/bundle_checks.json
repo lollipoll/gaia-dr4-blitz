@@ -1,0 +1,40 @@
+{
+  "default": {
+    "exit": 0,
+    "pass_lines": 10
+  },
+  "full": {
+    "exit": 0,
+    "pass_lines": 11
+  },
+  "recompute": {
+    "exit": 0,
+    "pass_lines": 0
+  },
+  "figures": {
+    "wave1b_adversarial_audit.png": true,
+    "wave1b_main_3systems.png": true,
+    "wave1b_wd_sed_and_dilution.png": true
+  },
+  "top_level_matches": {
+    "utc": false,
+    "disposition": true,
+    "targets": true,
+    "wd_flagship_photometry_and_spectrum": true,
+    "selection_and_receipts": true,
+    "dr4_nss_provenance_and_ps1_neighbors": true
+  },
+  "target_field_differences": {
+    "3985781052856829440": [],
+    "3529448096281322368": [],
+    "1339962382546739072": [],
+    "3431656505612377856": [],
+    "2820326936759269760": [],
+    "2909342818326298112": []
+  },
+  "pdflatex_pass_1": 0,
+  "pdflatex_pass_2": 0,
+  "tex_diagnostics": [
+    "Overfull \\vbox (30.61255pt too high) has occurred while \\output is active []"
+  ]
+}

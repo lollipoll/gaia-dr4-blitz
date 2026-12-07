@@ -1,0 +1,5 @@
+Using Gemini 4 Neon/Antigravity, we ran independent Gaia DR4 epoch-astrometry refits on 3 binaries outside ESA's official black hole list:
+- SDSS J103912+173913 (482 ly)
+- DR4 3529448096281322368 (2,685 ly)
+- DR4 1339962382546739072 (3,957 ly)
+https://github.com/lollipoll/gaia-dr4-blitz/releases/tag/v-wave1b-compact-remnants-20261202

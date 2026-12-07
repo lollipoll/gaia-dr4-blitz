@@ -1,0 +1,44 @@
+[PASS] Verified SHA-256 integrity of 25 bundled files.
+[PASS] Verified archival SDSS DR17 spectrum (n_pix=3829, 3809-9196 A).
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/home/seth/Astronomy/gaia-dr4-blitz/review/2026-12-02-wave1b-publication-review/tmproo5m9uq/replay.py", line 62, in main
+    ed_raw = eng.load_source_from_gaiasupdate(tbl.to_pandas(), sid)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/seth/Astronomy/gaia-dr4-blitz/review/2026-12-02-wave1b-publication-review/tmproo5m9uq/code/astrometric_orbit_engine.py", line 88, in load_source_from_gaiasupdate
+    from gaiasupdate.epoch_astrometry import GaiaEpochAstrometryArchive
+  File "/home/seth/Astronomy/gaia-dr4-blitz/.venv/lib/python3.12/site-packages/gaiasupdate/epoch_astrometry.py", line 17, in <module>
+    from astroquery.gaia import GaiaClass, Gaia
+  File "/home/seth/Astronomy/gaia-dr4-blitz/.venv/lib/python3.12/site-packages/astroquery/gaia/__init__.py", line 59, in <module>
+    from .core import Gaia, GaiaClass
+  File "/home/seth/Astronomy/gaia-dr4-blitz/.venv/lib/python3.12/site-packages/astroquery/gaia/core.py", line 1189, in <module>
+    Gaia = GaiaClass()
+           ^^^^^^^^^^^
+  File "/home/seth/Astronomy/gaia-dr4-blitz/.venv/lib/python3.12/site-packages/astroquery/gaia/core.py", line 84, in __init__
+    self.get_status_messages()
+  File "/home/seth/Astronomy/gaia-dr4-blitz/.venv/lib/python3.12/site-packages/astroquery/gaia/core.py", line 1173, in get_status_messages
+    response = conn_handler.execute_tapget(sub_context, verbose=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/seth/Astronomy/gaia-dr4-blitz/.venv/lib/python3.12/site-packages/astroquery/utils/tap/conn/tapconn.py", line 192, in execute_tapget
+    return self.__execute_get(context, verbose=verbose)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/seth/Astronomy/gaia-dr4-blitz/.venv/lib/python3.12/site-packages/astroquery/utils/tap/conn/tapconn.py", line 239, in __execute_get
+    conn.request("GET", context, None, self.__getHeaders)
+  File "/usr/lib/python3.12/http/client.py", line 1365, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+  File "/usr/lib/python3.12/http/client.py", line 1411, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+  File "/usr/lib/python3.12/http/client.py", line 1360, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "/usr/lib/python3.12/http/client.py", line 1120, in _send_output
+    self.send(msg)
+  File "/usr/lib/python3.12/http/client.py", line 1064, in send
+    self.connect()
+  File "/usr/lib/python3.12/http/client.py", line 1499, in connect
+    super().connect()
+  File "/usr/lib/python3.12/http/client.py", line 1030, in connect
+    self.sock = self._create_connection(
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/seth/Astronomy/gaia-dr4-blitz/review/2026-12-02-wave1b-publication-review/tmproo5m9uq/replay.py", line 21, in _block_network
+    raise RuntimeError("Network access is strictly forbidden during offline cold-start replay!")
+RuntimeError: Network access is strictly forbidden during offline cold-start replay!

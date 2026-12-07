@@ -1,0 +1,40 @@
+Status messages could not be retrieved
+[PASS] Verified SHA-256 integrity of 25 bundled files.
+[PASS] Verified archival SDSS DR17 spectrum (n_pix=3829, 3809-9196 A).
+/home/seth/Astronomy/gaia-dr4-blitz/.venv/lib/python3.12/site-packages/pandas/core/dtypes/astype.py:133: UserWarning: Warning: converting a masked element to nan.
+  return arr.astype(dtype, copy=True)
+/home/seth/Astronomy/gaia-dr4-blitz/.venv/lib/python3.12/site-packages/pandas/core/dtypes/astype.py:133: UserWarning: Warning: converting a masked element to nan.
+  return arr.astype(dtype, copy=True)
+/home/seth/Astronomy/gaia-dr4-blitz/.venv/lib/python3.12/site-packages/pandas/core/dtypes/astype.py:133: UserWarning: Warning: converting a masked element to nan.
+  return arr.astype(dtype, copy=True)
+/home/seth/Astronomy/gaia-dr4-blitz/.venv/lib/python3.12/site-packages/pandas/core/dtypes/astype.py:133: UserWarning: Warning: converting a masked element to nan.
+  return arr.astype(dtype, copy=True)
+[PASS] SDSS J103912.92+173913.4 (He-WD): n_tr=75, P=717.17 d, e=0.058, rchi2=0.934, dBIC=2290.5, M2_dark=1.552 Msun
+/home/seth/Astronomy/gaia-dr4-blitz/.venv/lib/python3.12/site-packages/pandas/core/dtypes/astype.py:133: UserWarning: Warning: converting a masked element to nan.
+  return arr.astype(dtype, copy=True)
+/home/seth/Astronomy/gaia-dr4-blitz/.venv/lib/python3.12/site-packages/pandas/core/dtypes/astype.py:133: UserWarning: Warning: converting a masked element to nan.
+  return arr.astype(dtype, copy=True)
+/home/seth/Astronomy/gaia-dr4-blitz/.venv/lib/python3.12/site-packages/pandas/core/dtypes/astype.py:133: UserWarning: Warning: converting a masked element to nan.
+  return arr.astype(dtype, copy=True)
+/home/seth/Astronomy/gaia-dr4-blitz/.venv/lib/python3.12/site-packages/pandas/core/dtypes/astype.py:133: UserWarning: Warning: converting a masked element to nan.
+  return arr.astype(dtype, copy=True)
+[PASS] Gaia DR4 3529448096281322368 (M0.5V): n_tr=66, P=678.68 d, e=0.414, rchi2=0.816, dBIC=419.5, M2_dark=2.517 Msun
+/home/seth/Astronomy/gaia-dr4-blitz/.venv/lib/python3.12/site-packages/pandas/core/dtypes/astype.py:133: UserWarning: Warning: converting a masked element to nan.
+  return arr.astype(dtype, copy=True)
+/home/seth/Astronomy/gaia-dr4-blitz/.venv/lib/python3.12/site-packages/pandas/core/dtypes/astype.py:133: UserWarning: Warning: converting a masked element to nan.
+  return arr.astype(dtype, copy=True)
+/home/seth/Astronomy/gaia-dr4-blitz/.venv/lib/python3.12/site-packages/pandas/core/dtypes/astype.py:133: UserWarning: Warning: converting a masked element to nan.
+  return arr.astype(dtype, copy=True)
+/home/seth/Astronomy/gaia-dr4-blitz/.venv/lib/python3.12/site-packages/pandas/core/dtypes/astype.py:133: UserWarning: Warning: converting a masked element to nan.
+  return arr.astype(dtype, copy=True)
+[PASS] Gaia DR4 1339962382546739072 (K4V): n_tr=84, P=780.60 d, e=0.618, rchi2=0.761, dBIC=583.0, M2_dark=2.372 Msun
+/home/seth/Astronomy/gaia-dr4-blitz/.venv/lib/python3.12/site-packages/pandas/core/dtypes/astype.py:133: UserWarning: Warning: converting a masked element to nan.
+  return arr.astype(dtype, copy=True)
+/home/seth/Astronomy/gaia-dr4-blitz/.venv/lib/python3.12/site-packages/pandas/core/dtypes/astype.py:133: UserWarning: Warning: converting a masked element to nan.
+  return arr.astype(dtype, copy=True)
+/home/seth/Astronomy/gaia-dr4-blitz/.venv/lib/python3.12/site-packages/pandas/core/dtypes/astype.py:133: UserWarning: Warning: converting a masked element to nan.
+  return arr.astype(dtype, copy=True)
+/home/seth/Astronomy/gaia-dr4-blitz/.venv/lib/python3.12/site-packages/pandas/core/dtypes/astype.py:133: UserWarning: Warning: converting a masked element to nan.
+  return arr.astype(dtype, copy=True)
+[PASS] WDJ060042-293041 (Positive Control): n_tr=103, P=921.38 d, e=0.054, rchi2=0.797, dBIC=37970.6, M2_dark=1.335 Msun
+ALL WAVE 1B OFFLINE COLD-START REPLAY CHECKS PASSED.

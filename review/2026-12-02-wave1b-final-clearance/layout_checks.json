@@ -1,0 +1,13 @@
+{
+  "pdflatex_passes": 2,
+  "overfull_vbox_hbox_or_undefined_references": [],
+  "delivered_pdf_pages": 6,
+  "rebuilt_pages_raster_identical_at_95dpi": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ]
+}

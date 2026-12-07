@@ -1,0 +1,1 @@
+Status: candidate analysis (all remnant IDs sidelined pending multi-phase RV/radio follow-up). No archival counterparts in 9 queried HEASARC tables (not a flux limit). Paper, raw Gaia XMLs & offline replay zip: https://github.com/lollipoll/gaia-dr4-blitz/releases/tag/v-wave1b-compact-remnants-20261202

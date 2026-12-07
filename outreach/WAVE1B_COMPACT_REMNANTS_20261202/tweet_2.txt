@@ -1,0 +1,1 @@
+All 3 orbits are solid (717, 679 & 781-day periods across 2.4-2.7 cycles, surviving scan-angle harmonic & leave-one-out checks). Assuming a single visible star and a dark companion, the inferred companion masses are 1.55, 2.52 & 2.37 solar masses.

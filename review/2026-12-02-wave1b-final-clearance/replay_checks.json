@@ -1,0 +1,25 @@
+[
+  {
+    "mode": "full",
+    "exit": 0,
+    "identical_regenerated_figures": {
+      "wave1b_adversarial_audit.png": "3b6d2830493dac46729f0db4bc0a67c27842930e5b96fd260cb7fe03ecfdd357",
+      "wave1b_main_3systems.png": "fb62fbb7b2776866727461f1be0c914196f9209db9f3b0de55ab31e565325137",
+      "wave1b_wd_sed_and_dilution.png": "858607cf0751cee81f51e30844b651daf361ac217e7c7a8fc38880e7c09265c8"
+    }
+  },
+  {
+    "mode": "bootstrap",
+    "exit": 1,
+    "expected_failure": "AssertionError: Bootstrap m2_p50 mismatch for 3985781052856829440: 1.597 vs 99.0"
+  },
+  {
+    "mode": "loto",
+    "exit": 1,
+    "expected_failure": "AssertionError: LOTO m2_max mismatch for 3985781052856829440: 1.662 vs 99.0"
+  },
+  {
+    "mode": "default",
+    "exit": 0
+  }
+]

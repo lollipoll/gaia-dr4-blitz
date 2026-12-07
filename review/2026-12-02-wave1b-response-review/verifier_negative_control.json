@@ -1,0 +1,18 @@
+{
+  "changes_in_disposable_copy_only": {
+    "flagship_median": [
+      1.597,
+      99.0
+    ],
+    "flagship_loto_max": [
+      1.662,
+      99.0
+    ]
+  },
+  "rehash_input": true,
+  "exit": 0,
+  "summary": [
+    "[PASS] Full mode: verified 300-draw bootstraps, LOTO sweeps, and regenerated Figures 1-3 in /home/seth/Astronomy/gaia-dr4-blitz/review/2026-12-02-wave1b-response-review/tmpd0zibhqj/replay_figures.",
+    "ALL WAVE 1B OFFLINE COLD-START REPLAY CHECKS PASSED."
+  ]
+}

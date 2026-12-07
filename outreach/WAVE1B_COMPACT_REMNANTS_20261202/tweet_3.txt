@@ -1,0 +1,1 @@
+Candidate 1 (SDSS J103912+173913, 482 ly) is a cool white dwarf with 2 archival SDSS nights (2007 & 2025; similar phase) & an 11-band SED. Honest caveat: a massive 1.30-solar-mass cool white dwarf still fits (dchi2=+2.64), so its partner stays open.

@@ -1,0 +1,126 @@
+{
+  "delivery": {
+    "paper.pdf": {
+      "bytes": 2584313,
+      "sha256": "deaac42d903b51823bf9ed350b29d259312c93f4d2edf952632a286c5e638d5a"
+    },
+    "reproducibility_bundle.zip": {
+      "bytes": 9268084,
+      "sha256": "a727aaed3f84f9c1e976aa9bf39beced25083a085fdb08396eeeb38043b85df7"
+    },
+    "main_figure.png": {
+      "bytes": 1453744,
+      "sha256": "fb62fbb7b2776866727461f1be0c914196f9209db9f3b0de55ab31e565325137"
+    },
+    "fig2_wd_sed_and_dilution.png": {
+      "bytes": 445224,
+      "sha256": "858607cf0751cee81f51e30844b651daf361ac217e7c7a8fc38880e7c09265c8"
+    },
+    "fig3_adversarial_audit.png": {
+      "bytes": 551397,
+      "sha256": "3b6d2830493dac46729f0db4bc0a67c27842930e5b96fd260cb7fe03ecfdd357"
+    },
+    "social_hero_card.png": {
+      "bytes": 616216,
+      "sha256": "50fa4622adf56f916f6c3f3cc78320bd455992aad9b4c6340909d2945fb689bb"
+    }
+  },
+  "zip_members": 65,
+  "manifested_files": 64,
+  "independently_cached_receipts": {
+    "kepler_cfa.tsv": "5bb45e1c69ed1638d26c010117efeeaa14bc09effacf1479307db5abefe90dfb",
+    "gf_cfa.tsv": "b3405d1ac6ce487a25f49976d97bca5a363f281acd08d3bedf0137ce02f2320a",
+    "sdss_dr17_photo.csv": "1ce6d58926b3ced4dd163d5befd7eebef10b4894f6428a8788bcfa1931ea400b",
+    "ps1_dr2_flagship.csv": "fde5e6e3ecd927a237a741c4e1cab0607459e0f55689b28eb640bbba42389336",
+    "ps1_dr2_m_dwarf.csv": "f168c4d6d9464ac7782a453ce56843c73e0a670a7b35bd73b2e20f759cd71223",
+    "ps1_dr2_k_dwarf.csv": "ceb8991994c38ceb4fd9b2083c28daaf4a87ea87fa440c95e901c4780f8047db",
+    "catwise2020.csv": "6c54344def46115df90d39e6b06976b25ea418b60a5c633781667fded9c07ae8"
+  },
+  "crossings_checked_against_independent_fit": {
+    "3985781052856829440": {
+      "plx_crossings_mas": [
+        6.1219,
+        7.4065
+      ],
+      "mass_span_msun": [
+        1.295,
+        1.941
+      ],
+      "figure_3_labels": [
+        "1.29",
+        "1.94"
+      ],
+      "period_day": 717.172,
+      "conditional_mass_msun": 1.552
+    },
+    "3529448096281322368": {
+      "plx_crossings_mas": [
+        0.9592,
+        1.4857
+      ],
+      "mass_span_msun": [
+        1.966,
+        4.159
+      ],
+      "figure_3_labels": [
+        "1.97",
+        "4.16"
+      ],
+      "period_day": 678.678,
+      "conditional_mass_msun": 2.517
+    },
+    "1339962382546739072": {
+      "plx_crossings_mas": [
+        0.7225,
+        0.9325
+      ],
+      "mass_span_msun": [
+        1.781,
+        3.359
+      ],
+      "figure_3_labels": [
+        "1.78",
+        "3.36"
+      ],
+      "period_day": 780.6,
+      "conditional_mass_msun": 2.372
+    }
+  },
+  "kepler": {
+    "plate_mjd_fiber": "2593-54175-0120",
+    "spect_type": "DA",
+    "teff_3d_k": 5430,
+    "teff_err_k": 112,
+    "logg_3d": 7.156,
+    "logg_err": 0.335,
+    "mass_3d_msun": 0.25664,
+    "mass_3d_err_msun": 0.06049,
+    "m2_dark_at_minus_central_plus": [
+      1.279,
+      1.359,
+      1.434
+    ]
+  },
+  "gentile_fusillo": {
+    "gaia_edr3_source_id": 3985781052856829440,
+    "plate": 2593,
+    "mjd": 54175,
+    "fiber": 120,
+    "spec_class": "DA",
+    "edr3_plx_mas": 4.8743,
+    "edr3_plx_err_mas": 0.7586,
+    "maincat_mass_h_blank": true,
+    "sdssspec_mass_h_msun": 0.201226,
+    "sdssspec_mass_h_err_msun": 0.096713,
+    "m2_dark_in_dr4_fm_at_minus_central_plus": [
+      1.145,
+      1.286,
+      1.411
+    ]
+  },
+  "cool_DA_delta_chi2": [
+    2.643,
+    2.536,
+    0.262
+  ]
+}

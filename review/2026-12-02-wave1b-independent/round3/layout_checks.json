@@ -1,0 +1,15 @@
+{
+  "pdflatex_passes": 2,
+  "pages": 7,
+  "render_dpi": 110,
+  "pixels_match": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "final_log_warnings_checked": []
+}

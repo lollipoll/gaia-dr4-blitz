@@ -1,0 +1,14 @@
+{
+  "science": {
+    "targets": 6,
+    "heavy_summaries": 4,
+    "all_fields_equal_except": [
+      "utc"
+    ]
+  },
+  "missing_loto": {
+    "alteration": "Set flagship loto to null and refresh result-file SHA-256 in manifest",
+    "returncode": 0,
+    "full_replay_reported_success": true
+  }
+}

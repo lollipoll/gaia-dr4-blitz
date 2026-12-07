@@ -1,0 +1,14 @@
+{
+  "equal_after_excluding": [
+    "utc"
+  ],
+  "compared_sections": [
+    "disposition",
+    "dr4_nss_provenance_and_ps1_neighbors",
+    "selection_and_receipts",
+    "targets",
+    "wd_flagship_photometry_and_spectrum"
+  ],
+  "targets": 6,
+  "common_canonical_sha256": "7ed1771847f024dd26d0f93ae40398c4e2b5852d0423c8ee65e30462e8e810d9"
+}

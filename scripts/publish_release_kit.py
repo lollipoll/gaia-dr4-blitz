@@ -126,29 +126,29 @@ def build_social_hero_card(spec: dict[str, Any], main_fig_path: Path, out_png: P
     subhead_wrapped = textwrap.fill(spec["social_subhead"], width=46)
     ax_txt.text(
         0.0, 0.87, headline_wrapped,
-        fontsize=24, fontweight="bold", color="#f8fafc", va="top", linespacing=1.22,
+        fontsize=24, fontweight="bold", color="#f8fafc", va="top", linespacing=1.20,
     )
     ax_txt.text(
-        0.0, 0.65, subhead_wrapped,
-        fontsize=13.5, color="#cbd5e1", va="top", linespacing=1.35,
+        0.0, 0.67, subhead_wrapped,
+        fontsize=13.0, color="#cbd5e1", va="top", linespacing=1.32,
     )
 
     stats = spec.get("social_stats", [])[:3]
-    y_pos = 0.45
+    y_pos = 0.50
     for label, val in stats:
         rect = patches.FancyBboxPatch(
-            (0.0, y_pos - 0.105), 0.96, 0.11,
-            boxstyle="round,pad=0.014", facecolor="#151e35", edgecolor="#334155", linewidth=1.2,
+            (0.0, y_pos - 0.098), 0.96, 0.102,
+            boxstyle="round,pad=0.012", facecolor="#151e35", edgecolor="#334155", linewidth=1.2,
         )
         ax_txt.add_patch(rect)
-        ax_txt.text(0.035, y_pos - 0.015, label.upper(), fontsize=10, fontweight="bold", color="#94a3b8", va="top")
-        ax_txt.text(0.035, y_pos - 0.055, val, fontsize=15.5, fontweight="bold", color="#38bdf8", va="top")
-        y_pos -= 0.155
+        ax_txt.text(0.035, y_pos - 0.012, label.upper(), fontsize=9.8, fontweight="bold", color="#94a3b8", va="top")
+        ax_txt.text(0.035, y_pos - 0.050, val, fontsize=14.8, fontweight="bold", color="#38bdf8", va="top")
+        y_pos -= 0.145
 
     ax_txt.text(
-        0.0, 0.01,
+        0.0, 0.005,
         f"Data: {spec.get('data_credit', 'ESA Gaia DR4 / Public Archives')}  |  Models: {spec.get('models_used', 'Gemini 4 Neon & Astra 6.2')}",
-        fontsize=9.5, color="#64748b", va="bottom",
+        fontsize=8.6, color="#64748b", va="bottom",
     )
 
     ax_img = fig.add_axes([0.47, 0.08, 0.50, 0.84], facecolor="#ffffff")
@@ -216,15 +216,28 @@ def write_latex_and_compile_pdf(spec: dict[str, Any], main_fig_path: Path, out_d
     if main_fig_path.resolve() != (out_dir / fig_local_name).resolve():
         shutil.copy2(main_fig_path, out_dir / fig_local_name)
 
-    table_block = _build_latex_table(spec)
-    skeptic_items = "\n".join(
-        f"\\item \\textbf{{{latex_escape(k)}:}} {latex_escape(v)}" for k, v in spec.get("skeptic_checks", {}).items()
-    )
-    author = latex_escape(spec.get("author", "Seth"))
-    models = latex_escape(spec.get("models_used", "Gemini 4 Neon & Astra 6.2"))
-    date_str = datetime.now(timezone.utc).strftime("%B %d, %Y")
+    for ef in spec.get("extra_pdf_figures") or []:
+        src = Path(ef["src"])
+        dst = out_dir / ef["filename"]
+        if src.exists() and src.resolve() != dst.resolve():
+            shutil.copy2(src, dst)
 
-    tex = rf"""\documentclass[10pt,twocolumn]{{article}}
+    tex_path = out_dir / "paper.tex"
+    rnaas_path = out_dir / "rnaas_draft.tex"
+
+    if spec.get("paper_tex_override") and spec.get("rnaas_tex_override"):
+        tex_path.write_text(str(spec["paper_tex_override"]), encoding="utf-8")
+        rnaas_path.write_text(str(spec["rnaas_tex_override"]), encoding="utf-8")
+    else:
+        table_block = _build_latex_table(spec)
+        skeptic_items = "\n".join(
+            f"\\item \\textbf{{{latex_escape(k)}:}} {latex_escape(v)}" for k, v in spec.get("skeptic_checks", {}).items()
+        )
+        author = latex_escape(spec.get("author", "Seth"))
+        models = latex_escape(spec.get("models_used", "Gemini 4 Neon & Astra 6.2"))
+        date_str = datetime.now(timezone.utc).strftime("%B %d, %Y")
+
+        tex = rf"""\documentclass[10pt,twocolumn]{{article}}
 \usepackage[T1]{{fontenc}}
 \usepackage{{lmodern}}
 \usepackage[utf8]{{inputenc}}
@@ -281,11 +294,10 @@ This work was produced through an iterative human--AI research workflow utilizin
 
 \end{{document}}
 """
-    tex_path = out_dir / "paper.tex"
-    tex_path.write_text(tex, encoding="utf-8")
+        tex_path.write_text(tex, encoding="utf-8")
 
-    # Concise <=1,500-word Research Note of the AAS (RNAAS) template
-    rnaas_tex = rf"""% Research Notes of the AAS (RNAAS) Concise Draft (<= 1,500 words, 1 figure/table)
+        # Concise <=1,500-word Research Note of the AAS (RNAAS) template
+        rnaas_tex = rf"""% Research Notes of the AAS (RNAAS) Concise Draft (<= 1,500 words, 1 figure/table)
 \documentclass[twocolumn]{{article}}
 \usepackage[T1]{{fontenc}}
 \usepackage{{lmodern}}
@@ -312,8 +324,7 @@ This work was produced through an iterative human--AI research workflow utilizin
 {latex_escape(spec['conclusion'])}
 \end{{document}}
 """
-    rnaas_path = out_dir / "rnaas_draft.tex"
-    rnaas_path.write_text(rnaas_tex, encoding="utf-8")
+        rnaas_path.write_text(rnaas_tex, encoding="utf-8")
 
     pdf_path: Path | None = None
     if shutil.which("pdflatex"):
@@ -425,7 +436,7 @@ def write_twitter_and_upload_checklist(spec: dict[str, Any], out_dir: Path) -> t
         f"# {spec['paper_title']}",
         "",
         f"- **Release ID:** `{spec['release_id']}`",
-        f"- **Claim Status:** `{spec.get('claim_mode', 'discovery').upper()}` (`{spec.get('badge', '')}`)",
+        f"- **Claim Status:** `{spec.get('claim_status_label', spec.get('claim_mode', 'discovery').upper())}` (`{spec.get('badge', '')}`)",
         f"- **Author / AI-Assisted Analysis:** {spec.get('author', 'Seth')} using {spec.get('models_used', 'Gemini 4 Neon/Antigravity')}",
         f"- **Data Credit:** {spec.get('data_credit', 'ESA Gaia DR4 / Public Archives')}",
         f"- **Compiled (UTC):** {datetime.now(timezone.utc).isoformat()}",
@@ -454,16 +465,26 @@ def write_twitter_and_upload_checklist(spec: dict[str, Any], out_dir: Path) -> t
         for k, v in spec["skeptic_checks"].items():
             gh_lines.append(f"- **{k}:** {v}")
         gh_lines.append("")
-    gh_lines.extend(
+    replay_note = spec.get(
+        "github_replay_note",
+        "2. Unzip and run `python replay.py` (network is explicitly disabled; verifies all orbits against cached Gaia DR4 VOTable XMLs and `SHA256_MANIFEST.json`).",
+    )
+    asset_lines = spec.get(
+        "github_assets_lines",
         [
-            "## Reproduce Every Number Offline (~15 seconds)",
-            "1. Download `reproducibility_bundle.zip` from the release assets below.",
-            "2. Unzip and run `python replay.py` (network is explicitly disabled; verifies all orbits against cached Gaia DR4 VOTable XMLs and `SHA256_MANIFEST.json`).",
-            "",
-            "## Attached Assets",
             "- `paper.pdf` — Research note with full parameter tables & diagnostic figures",
             "- `reproducibility_bundle.zip` — Raw validated DR4 epoch XMLs, `record.json` ledgers, code, pinned `requirements.txt`, `SHA256_MANIFEST.json`, and offline `replay.py`",
             "- `social_hero_card.png` & `main_figure.png` — Orbit residuals & sky-plane diagnostics",
+        ],
+    )
+    gh_lines.extend(
+        [
+            spec.get("github_replay_heading", "## Reproduce Every Number Offline (~20 seconds)"),
+            "1. Download `reproducibility_bundle.zip` from the release assets below.",
+            replay_note,
+            "",
+            "## Attached Assets",
+            *asset_lines,
         ]
     )
     gh_notes_path = out_dir / "GITHUB_RELEASE_NOTES.md"
@@ -473,6 +494,8 @@ def write_twitter_and_upload_checklist(spec: dict[str, Any], out_dir: Path) -> t
     if wilma_dests:
         wilma_paths_str = ", ".join(f"`{p}`" for p in wilma_dests)
         wilma_line = f"- **Attach Wilma Photo(s) / Combined Hero Card to Tweet 1:** {wilma_paths_str} (EXIF-stripped) or combined card `{out_dir / 'social_hero_card.png'}`\n"
+    elif spec.get("omit_wilma_prompt"):
+        wilma_line = f"- **Attach Social Hero Card to Tweet 1:** `{out_dir / 'social_hero_card.png'}`\n"
     else:
         wilma_line = "- **Attach Wilma Photo to Tweet 1:** *(Drop unused Wilma photos into `publishing/wilma_photos/` to auto-attach for confirmed discoveries!)*\n"
     long_line = f"- **Or Copy Single Combined Post (X Premium):** `clip.exe < {long_post_path}`\n" if long_post_path else ""
@@ -638,6 +661,7 @@ def create_reproducibility_zip(
     expected_labels: list[str] | None = None,
     strict: bool = False,
     custom_replay_source: str | None = None,
+    include_standard_code: bool = True,
 ) -> Path:
     zpath = out_dir / "reproducibility_bundle.zip"
     manifest: dict[str, str] = {}
@@ -649,6 +673,12 @@ def create_reproducibility_zip(
                 zf.write(p, arcname=fn)
                 manifest[fn] = hashlib.sha256(p.read_bytes()).hexdigest()
                 used_arcnames.add(fn)
+        # Also include any extra PDF figures sitting at out_dir root so `pdflatex paper.tex` builds from a fresh unzip
+        for p in sorted(out_dir.glob("fig*.png")):
+            if p.name not in used_arcnames:
+                zf.write(p, arcname=p.name)
+                manifest[p.name] = hashlib.sha256(p.read_bytes()).hexdigest()
+                used_arcnames.add(p.name)
 
         for item in extra_files:
             if isinstance(item, dict) and "bytes" in item:
@@ -688,13 +718,14 @@ def create_reproducibility_zip(
             used_arcnames.add("EXPECTED_OBJECTS.json")
 
         if include_code:
-            for code_name in ["astrometric_orbit_engine.py", "joint_astro_rv_fitter.py", "wave1_skeptic.py", "gaia_id_utils.py"]:
-                cp = ROOT / "scripts" / code_name
-                if cp.exists():
+            if include_standard_code:
+                for code_name in ["astrometric_orbit_engine.py", "joint_astro_rv_fitter.py", "wave1_skeptic.py", "gaia_id_utils.py"]:
+                    cp = ROOT / "scripts" / code_name
                     arc = f"code/{code_name}"
-                    zf.write(cp, arcname=arc)
-                    manifest[arc] = hashlib.sha256(cp.read_bytes()).hexdigest()
-                    used_arcnames.add(arc)
+                    if cp.exists() and arc not in used_arcnames:
+                        zf.write(cp, arcname=arc)
+                        manifest[arc] = hashlib.sha256(cp.read_bytes()).hexdigest()
+                        used_arcnames.add(arc)
             replay_src = (custom_replay_source if custom_replay_source is not None else _build_replay_script_source()).encode("utf-8")
             zf.writestr("replay.py", replay_src)
             manifest["replay.py"] = hashlib.sha256(replay_src).hexdigest()
@@ -706,7 +737,7 @@ def create_reproducibility_zip(
     return zpath
 
 
-def verify_reproducibility_zip_replay(zpath: Path, timeout_s: int = 300) -> str:
+def verify_reproducibility_zip_replay(zpath: Path, timeout_s: int = 480) -> str:
     """Extract the finished ZIP to a temp directory and execute `replay.py` with the project venv."""
     import tempfile
 
@@ -727,7 +758,13 @@ def verify_reproducibility_zip_replay(zpath: Path, timeout_s: int = 300) -> str:
         )
         if proc.returncode != 0:
             raise RuntimeError(f"Cold-start replay verification FAILED for {zpath} (rc={proc.returncode}):\n{proc.stdout}")
-        return proc.stdout.strip()
+        out_txt = proc.stdout.strip()
+        if not out_txt or "[PASS]" not in out_txt:
+            raise RuntimeError(
+                f"Cold-start replay verification produced no [PASS] assertions for {zpath} "
+                f"(stdout length={len(out_txt)}). Check that replay.py invokes main()."
+            )
+        return out_txt
 
 
 def _sanitize_spec_for_disk(spec: dict[str, Any]) -> dict[str, Any]:
@@ -751,8 +788,10 @@ def _sanitize_spec_for_disk(spec: dict[str, Any]) -> dict[str, Any]:
                 (item.get("filename") or Path(str(item["src"])).name) if isinstance(item, dict) else Path(str(item)).name
                 for item in v
             ]
-        elif k == "custom_replay_script":
-            clean[k] = "<custom_replay.py>"
+        elif k in ("custom_replay_script", "paper_tex_override", "rnaas_tex_override"):
+            clean[k] = f"<{k}>"
+        elif k == "extra_pdf_figures" and isinstance(v, list):
+            clean[k] = [item.get("filename", "") for item in v if isinstance(item, dict)]
         elif isinstance(v, str) and root_str in v:
             clean[k] = v.replace(root_str + "/", "")
         else:
@@ -800,6 +839,7 @@ def compile_release(spec: dict[str, Any]) -> dict[str, Any]:
         expected_labels=spec.get("expected_labels"),
         strict=bool(spec.get("strict_bundle", False)),
         custom_replay_source=custom_replay_src,
+        include_standard_code=bool(spec.get("include_standard_code", True)),
     )
 
     replay_output: str | None = None

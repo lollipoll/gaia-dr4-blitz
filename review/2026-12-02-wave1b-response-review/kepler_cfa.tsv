@@ -1,0 +1,146 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-02T23:53:19 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-02T23:53:19	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2fMNRAS%2f486%2f2169&-c=159.8037955+%2b17.6537110&-c.rs=5&-out.max=3&-out.all=1	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+#INFO	-c=159.803796+17.653711,rs=5.	
+#Constraint -out.all=1
+
+#RESOURCE=yCat_74862169
+#Name: J/MNRAS/486/2169
+#Title: White dwarf and subdwarf stars in SDSS DR14 (Kepler+, 2019)
+#INFO	ivoid=ivo://cds.vizier/j/mnras/486/2169	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/mnras/486/2169	    IVOID of underlying data collection
+#INFO	creator=Kepler S.O.	    First author or institution
+#INFO	cites=bibcode:2019MNRAS.486.2169K	    Article or Data origin sources
+#INFO	journal=MNRA	    Journal name
+#INFO	original_date=2019	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/MNRAS/486/2169	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.74862169	    Dataset identifier that can be used for citation
+#INFO	publication_date=2024-08-19	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_MNRAS_486_2169_table2:
+#Name: J/MNRAS/486/2169/table2
+#Title: Spectral classification
+#Column	_r	(F4.2)	Distance from center (159.80380+17.65371)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	recno	(I8)	Record number assigned by the VizieR team. Should Not be used for identification.	[ucd=meta.record]
+#Column	P-M-F	(A16)	Plate-MJD-Fiber	[ucd=meta.id]
+#Column	SDSSJ	(A19)	SDSS J name (HHMMSS.ss+DDMMSS.ss)	[ucd=meta.id;meta.main]
+#Column	SNg	(I3)	? Signal-to-noise ration in g band	[ucd=stat.snr;instr.bandpass]
+#Column	umag	(F6.3)	? SDSS u magnitude	[ucd=phot.mag;em.opt.U]
+#Column	e_umag	(F6.3)	? SDSS u magnitude error	[ucd=stat.error;phot.mag]
+#Column	gmag	(F6.3)	? SDSS g magnitude	[ucd=phot.mag;em.opt.B]
+#Column	e_gmag	(F6.3)	? SDSS g magnitude error	[ucd=stat.error;phot.mag]
+#Column	rmag	(F6.3)	? SDSS r magnitude	[ucd=phot.mag;em.opt.R]
+#Column	e_rmag	(F6.3)	? SDSS r magnitude error	[ucd=stat.error;phot.mag]
+#Column	imag	(F6.3)	? SDSS i magnitude	[ucd=phot.mag;em.opt.I]
+#Column	e_imag	(F6.3)	? SDSS i magnitude error	[ucd=stat.error;phot.mag]
+#Column	zmag	(F6.3)	? SDSS z magnitude	[ucd=phot.mag;em.opt.I]
+#Column	e_zmag	(F6.3)	? SDSS z magnitude error	[ucd=stat.error;phot.mag]
+#Column	E(B-V)	(F6.3)	? Reddening E(B-V)	[ucd=phot.color.excess]
+#Column	PM	(F6.1)	? Total proper motion	[ucd=pos.pm]
+#Column	GLON	(F5.1)	[0/360]? Galactic longitude	[ucd=pos.galactic.lon]
+#Column	GLAT	(F5.1)	? Galactic latitude	[ucd=pos.galactic.lat]
+#Column	Type	(a29)	Type	[ucd=src.class]
+#Column	Sp	(A2)	Interactive spectrum from SDSS-DR12	[ucd=meta.ref.url]
+#Column	_RA	(F9.5)	Right ascension (derived from SDSSJ) for Eq=J2000	[ucd=pos.eq.ra;meta.main]
+#Column	_DE	(F9.5)	Declination (derived from SDSSJ) for Eq=J2000	[ucd=pos.eq.dec;meta.main]
+_r	recno	P-M-F	SDSSJ	SNg	umag	e_umag	gmag	e_gmag	rmag	e_rmag	imag	e_imag	zmag	e_zmag	E(B-V)	PM	GLON	GLAT	Type	Sp	_RA	_DE
+arcsec	 	 	 	 	mag	mag	mag	mag	mag	mag	mag	mag	mag	mag	mag	mas/yr	deg	deg	 	 	deg	deg
+----	--------	----------------	-------------------	---	------	------	------	------	------	------	------	------	------	------	------	------	-----	-----	-----------------------------	--	---------	---------
+0.14	   14730	2593-54175-0120 	103912.92+173913.36	  6	20.158	 0.041	19.452	 0.029	19.095	 0.019	18.998	 0.019	18.919	 0.035	 0.020	  67.0	223.2	 58.1	DA                           	Sp	159.80383	+17.65369
+
+#Table	J_MNRAS_486_2169_table3:
+#Name: J/MNRAS/486/2169/table3
+#Title: Parameters from spectral fitting to atmospheric models for DAs
+#Column	_r	(F4.2)	Distance from center (159.80380+17.65371)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	recno	(I8)	Record number assigned by the VizieR team. Should Not be used for identification.	[ucd=meta.record]
+#Column	P-M-F	(A16)	Plate-MJD-Fiber	[ucd=meta.id]
+#Column	SDSSJ	(A19)	SDSS J name (HHMMSS.ss+DDMMSS.ss)	[ucd=meta.id;meta.main]
+#Column	SNg	(I3)	Signal-to-noise ration in g band	[ucd=stat.snr;instr.bandpass]
+#Column	umag	(F6.3)	? SDSS u magnitude	[ucd=phot.mag;em.opt.U]
+#Column	e_umag	(F6.3)	? SDSS u magnitude error	[ucd=stat.error;phot.mag]
+#Column	gmag	(F6.3)	? SDSS g magnitude	[ucd=phot.mag;em.opt.B]
+#Column	e_gmag	(F6.3)	? SDSS g magnitude error	[ucd=stat.error;phot.mag]
+#Column	rmag	(F6.3)	? SDSS r magnitude	[ucd=phot.mag;em.opt.R]
+#Column	e_rmag	(F6.3)	? SDSS r magnitude error	[ucd=stat.error;phot.mag]
+#Column	imag	(F6.3)	? SDSS i magnitude	[ucd=phot.mag;em.opt.I]
+#Column	e_imag	(F6.3)	? SDSS i magnitude error	[ucd=stat.error;phot.mag]
+#Column	zmag	(F6.3)	? SDSS z magnitude	[ucd=phot.mag;em.opt.I]
+#Column	e_zmag	(F6.3)	? SDSS z magnitude error	[ucd=stat.error;phot.mag]
+#Column	E(B-V)	(F6.3)	? Reddening E(B-V)	[ucd=phot.color.excess]
+#Column	PM	(F6.1)	? Total proper motion	[ucd=pos.pm]
+#Column	GLON	(F5.1)	[0/360]? Galactic longitude	[ucd=pos.galactic.lon]
+#Column	GLAT	(F5.1)	? Galactic latitude	[ucd=pos.galactic.lat]
+#Column	Type	(a9)	Type	[ucd=src.class]
+#Column	Teff	(I6)	Effective temperature	[ucd=phys.temperature.effective]
+#Column	e_Teff	(I5)	Effective temperature error	[ucd=stat.error;phys.temperature.effective]
+#Column	logg	(F6.3)	Surface gravity	[ucd=phys.gravity]
+#Column	e_logg	(F6.3)	Surface gravity error	[ucd=stat.error]
+#Column	RV	(I4)	? Radial velocity	[ucd=phys.veloc;pos.heliocentric]
+#Column	e_RV	(I4)	? Radial velocity error	[ucd=stat.error]
+#Column	S/N	(I3)	? signal-to-noise ratio	[ucd=stat.snr]
+#Column	d	(I5)	? Distance	[ucd=pos.distance]
+#Column	z	(I5)	? Height above the plane	[ucd=pos.cartesian.z]
+#Column	Mass	(F6.3)	? Mass (with ML2/alpha=0.7 model)	[ucd=phys.mass;meta.modelled]
+#Column	e_Mass	(F6.3)	? Mass error	[ucd=stat.error;phys.mass]
+#Column	Teff3D	(I6)	Temperature corrected with 3D calculation	[ucd=phys.temperature.effective]
+#Column	logg3D	(F6.3)	Surface gravity corrected with 3D calculation	[ucd=phys.gravity]
+#Column	DTeff	(I4)	Difference in effective temperature (Teff3D-Teff)	[ucd=phys.temperature.effective]
+#Column	Dlogg	(F6.3)	Difference in surface gravity (logg-logg3D)	[ucd=phys.gravity;arith.diff]
+#Column	Mass3D	(F8.5)	Mass corrected with 3D calculation	[ucd=phys.mass]
+#Column	e_Mass3D	(F8.5)	Mass corrected with 3D calculation error	[ucd=stat.error]
+#Column	Sp	(A2)	Interactive spectrum from SDSS-DR12	[ucd=meta.ref.url]
+#Column	SimbadName	(f)	Simbad column added by the CDS	[ucd=meta.id]
+#Column	_RA	(F9.5)	Right ascension (derived from SDSSJ) for Eq=J2000	[ucd=pos.eq.ra;meta.main]
+#Column	_DE	(F9.5)	Declination (derived from SDSSJ) for Eq=J2000	[ucd=pos.eq.dec;meta.main]
+_r	recno	P-M-F	SDSSJ	SNg	umag	e_umag	gmag	e_gmag	rmag	e_rmag	imag	e_imag	zmag	e_zmag	E(B-V)	PM	GLON	GLAT	Type	Teff	e_Teff	logg	e_logg	RV	e_RV	S/N	d	z	Mass	e_Mass	Teff3D	logg3D	DTeff	Dlogg	Mass3D	e_Mass3D	Sp	SimbadName	_RA	_DE
+arcsec	 	 	 	 	mag	mag	mag	mag	mag	mag	mag	mag	mag	mag	mag	mas/yr	deg	deg	 	K	K	[cm/s2]	[cm/s2]	km/s	km/s	 	pc	pc	Msun	Msun	K	[cm/s2]	 	[cm/s2]	Msun	Msun	 	 	deg	deg
+----	--------	----------------	-------------------	---	------	------	------	------	------	------	------	------	------	------	------	------	-----	-----	---------	------	-----	------	------	----	----	---	-----	-----	------	------	------	------	----	------	--------	--------	--	------------------------	---------	---------
+0.14	    5921	2593-54175-0120 	103912.92+173913.36	  6	20.158	 0.041	19.452	 0.029	19.095	 0.019	18.998	 0.019	18.919	 0.035	 0.020	  67.0	223.2	 58.1	DA       	  5431	  112	 7.156	 0.335	 -22	  26	  7	  131	  111	 0.257	 0.083	  5430	 7.156	  -1	 0.000	 0.25664	 0.06049	Sp	SDSS J103912.92+173913.3	159.80383	+17.65369
+
+#Table	J_MNRAS_486_2169_table5:
+#Name: J/MNRAS/486/2169/table5
+#Title: Table of hot subdwarfs
+#Column	_r	(F4.2)	Distance from center (159.80380+17.65371)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	recno	(I8)	Record number assigned by the VizieR team. Should Not be used for identification.	[ucd=meta.record]
+#Column	P-M-F	(A16)	Plate-MJD-Fiber	[ucd=meta.id]
+#Column	SDSSJ	(A19)	SDSS J name (HHMMSS.ss+DDMMSS.ss)	[ucd=meta.id;meta.main]
+#Column	Type	(a8)	Type	[ucd=src.class]
+#Column	Teff	(I5)	Effective temperature	[ucd=phys.temperature.effective]
+#Column	e_Tefffit	(I4)	Effective temperature error from fit	[ucd=stat.error]
+#Column	e_Tefftot	(I4)	Effective temperature total error	[ucd=stat.error]
+#Column	logg	(F5.2)	Surface gravity	[ucd=phys.gravity]
+#Column	e_loggfit	(F5.2)	Surface gravity error from fit	[ucd=stat.error]
+#Column	e_loggtot	(F5.2)	Surface gravity total error	[ucd=stat.error]
+#Column	logn(He)/n(H)	(F5.2)	Abundance ratio logn(He)/n(H)	[ucd=phys.abund]
+#Column	e_logn(He)/n(H)fit	(F5.2)	? Abundance ratio logn(He)/n(H) error from fit	[ucd=stat.error]
+#Column	e_logn(He)/n(H)tot	(F5.2)	? Abundance ratio logn(He)/n(H) total error	[ucd=stat.error]
+#Column	New	(A3)	[New]	[ucd=meta.note]
+#Column	SNg	(I2)	Signal-to-noise ration in g band	[ucd=stat.snr;instr.bandpass]
+#Column	umag	(F6.3)	SDSS u magnitude	[ucd=phot.mag;em.opt.U]
+#Column	e_umag	(F6.3)	SDSS u magnitude error	[ucd=stat.error;phot.mag]
+#Column	gmag	(F6.3)	SDSS g magnitude	[ucd=phot.mag;em.opt.B]
+#Column	e_gmag	(F6.3)	SDSS g magnitude error	[ucd=stat.error;phot.mag]
+#Column	rmag	(F6.3)	SDSS r magnitude	[ucd=phot.mag;em.opt.R]
+#Column	e_rmag	(F6.3)	SDSS r magnitude error	[ucd=stat.error;phot.mag]
+#Column	imag	(F6.3)	SDSS i magnitude	[ucd=phot.mag;em.opt.I]
+#Column	e_imag	(F6.3)	SDSS i magnitude error	[ucd=stat.error;phot.mag]
+#Column	zmag	(F6.3)	SDSS z magnitude	[ucd=phot.mag;em.opt.I]
+#Column	e_zmag	(F6.3)	SDSS z magnitude error	[ucd=stat.error;phot.mag]
+#Column	E(B-V)	(F6.3)	Reddening E(B-V)	[ucd=phot.color.excess]
+#Column	PM	(F4.1)	Total proper motion	[ucd=pos.pm]
+#Column	GLON	(F5.1)	Galactic longitude	[ucd=pos.galactic.lon]
+#Column	GLAT	(F5.1)	Galactic latitude	[ucd=pos.galactic.lat]
+#Column	Sp	(A2)	Interactive spectrum from SDSS-DR12	[ucd=meta.ref.url]
+#Column	SimbadName	(f)	Simbad column added by the CDS	[ucd=meta.id]
+#Column	_RA	(F9.5)	Right ascension (derived from SDSSJ) for Eq=J2000	[ucd=pos.eq.ra;meta.main]
+#Column	_DE	(F9.5)	Declination (derived from SDSSJ) for Eq=J2000	[ucd=pos.eq.dec;meta.main]

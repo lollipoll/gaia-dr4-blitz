@@ -1,0 +1,24 @@
+{
+  "zip_sha256": "e17dccaf7abf0d9031efddd1866342fb17cb480e34e99245ca12e12de1b33024",
+  "documented": {
+    "returncode": 0,
+    "output_length": 0,
+    "replay_pass_lines": 0
+  },
+  "explicit": {
+    "returncode": 1,
+    "output_length": 3270,
+    "replay_pass_lines": 2
+  },
+  "explicit_with_offline_import": {
+    "returncode": 0,
+    "output_length": 3907,
+    "replay_pass_lines": 6
+  },
+  "full_suite_with_offline_import": {
+    "returncode": 0,
+    "output_length": 6139,
+    "replay_pass_lines": 0
+  },
+  "suite_matches_shipped_result_rows": true
+}

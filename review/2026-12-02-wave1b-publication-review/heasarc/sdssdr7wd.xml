@@ -1,0 +1,153 @@
+<?xml version="1.0"?>
+<VOTABLE xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.4">
+ <RESOURCE type="results">
+  <INFO name="QUERY_STATUS" value="OK">No errors detected in query preprocessing</INFO>
+  <TABLE>
+   <DESCRIPTION>Query result for:&#xA;SELECT TOP 30 * FROM sdssdr7wd WHERE 1=CONTAINS(POINT(&apos;ICRS&apos;,ra,dec),CIRCLE(&apos;ICRS&apos;,159.8037955,17.6537110,0.00138889))</DESCRIPTION>
+   <FIELD datatype="char" arraysize="*" name="__row"/>
+   <FIELD datatype="char" arraysize="*" ucd="meta.id;meta.main" name="name">
+    <DESCRIPTION>SDSS Object Designation</DESCRIPTION>
+   </FIELD>
+   <FIELD datatype="short" ucd="meta.id;obs.field" name="plate_number" width="4">
+    <DESCRIPTION>SDSS Plate Number</DESCRIPTION>
+    <VALUES null="-32768"/>
+   </FIELD>
+   <FIELD unit="d" datatype="int" ucd="time.start;obs" name="spectrum_date">
+    <DESCRIPTION>SDSS Spectrum Date</DESCRIPTION>
+    <VALUES null="-2147483648"/>
+   </FIELD>
+   <FIELD datatype="short" ucd="meta.id;instr.param" name="fiber_number" width="3">
+    <DESCRIPTION>SDSS Fiber Identifier</DESCRIPTION>
+    <VALUES null="-32768"/>
+   </FIELD>
+   <FIELD unit="deg" datatype="double" ucd="pos.eq.ra;meta.main" precision="F8" name="ra">
+    <DESCRIPTION>Right Ascension</DESCRIPTION>
+   </FIELD>
+   <FIELD unit="deg" datatype="double" ucd="pos.eq.dec;meta.main" precision="F8" name="dec">
+    <DESCRIPTION>Declination</DESCRIPTION>
+   </FIELD>
+   <FIELD unit="deg" datatype="double" ucd="pos.galactic.lon" precision="F8" name="lii">
+    <DESCRIPTION>Galactic Longitude</DESCRIPTION>
+   </FIELD>
+   <FIELD unit="deg" datatype="double" ucd="pos.galactic.lat" precision="F8" name="bii">
+    <DESCRIPTION>Galactic Latitude</DESCRIPTION>
+   </FIELD>
+   <FIELD datatype="double" ucd="stat.snr;em.opt.B" precision="F6" name="gmag_snr" width="9">
+    <DESCRIPTION>SDSS g Band Signal-to-Noise Ratio</DESCRIPTION>
+   </FIELD>
+   <FIELD unit="mag" datatype="double" ucd="phot.mag;em.opt.U" precision="F2" name="umag" width="5">
+    <DESCRIPTION>SDSS u Band PSF Magnitude</DESCRIPTION>
+   </FIELD>
+   <FIELD unit="mag" datatype="double" ucd="stat.error;phot.mag;em.opt.U" precision="F2" name="umag_error" width="4">
+    <DESCRIPTION>Uncertainty in SDSS u Band PSF Magnitude</DESCRIPTION>
+   </FIELD>
+   <FIELD datatype="char" arraysize="*" ucd="meta.code;phot.mag;em.opt.U" name="umag_flag">
+    <DESCRIPTION>Flag for SDSS u Band PSF Magnitude</DESCRIPTION>
+   </FIELD>
+   <FIELD unit="mag" datatype="double" ucd="phot.mag;em.opt.B" precision="F2" name="gmag" width="5">
+    <DESCRIPTION>SDSS g Band PSF Magnitude</DESCRIPTION>
+   </FIELD>
+   <FIELD unit="mag" datatype="double" ucd="stat.error;phot.mag;em.opt.B" precision="F2" name="gmag_error" width="5">
+    <DESCRIPTION>Uncertainty in SDSS g Band PSF Magnitude</DESCRIPTION>
+   </FIELD>
+   <FIELD datatype="char" arraysize="*" ucd="meta.code;phot.mag;em.opt.B" name="gmag_flag">
+    <DESCRIPTION>Flag for SDSS g Band PSF Magnitude</DESCRIPTION>
+   </FIELD>
+   <FIELD unit="mag" datatype="double" ucd="phot.mag;em.opt.R" precision="F2" name="rmag" width="5">
+    <DESCRIPTION>SDSS r Band PSF Magnitude</DESCRIPTION>
+   </FIELD>
+   <FIELD unit="mag" datatype="double" ucd="stat.error;phot.mag;em.opt.R" precision="F2" name="rmag_error" width="4">
+    <DESCRIPTION>Uncertainty in SDSS r Band PSF Magnitude</DESCRIPTION>
+   </FIELD>
+   <FIELD datatype="char" arraysize="*" ucd="meta.code;phot.mag;em.opt.R" name="rmag_flag">
+    <DESCRIPTION>Flag for SDSS r Band PSF Magnitude</DESCRIPTION>
+   </FIELD>
+   <FIELD unit="mag" datatype="double" ucd="phot.mag;em.opt.I" precision="F2" name="imag" width="5">
+    <DESCRIPTION>SDSS i Band PSF Magnitude</DESCRIPTION>
+   </FIELD>
+   <FIELD unit="mag" datatype="double" ucd="stat.error;phot.mag;em.opt.I" precision="F2" name="imag_error" width="6">
+    <DESCRIPTION>Uncertainty in SDSS i Band PSF Magnitude</DESCRIPTION>
+   </FIELD>
+   <FIELD datatype="char" arraysize="*" ucd="meta.code;phot.mag;em.opt.I" name="imag_flag">
+    <DESCRIPTION>Flag for SDSS i Band PSF Magnitude</DESCRIPTION>
+   </FIELD>
+   <FIELD unit="mag" datatype="double" ucd="phot.mag;em.opt" precision="F2" name="zmag" width="5">
+    <DESCRIPTION>SDSS z Band PSF Magnitude</DESCRIPTION>
+   </FIELD>
+   <FIELD unit="mag" datatype="double" ucd="stat.error;phot.mag;em.opt" precision="F2" name="zmag_error" width="5">
+    <DESCRIPTION>Uncertainty in SDSS z Band PSF Magnitude</DESCRIPTION>
+   </FIELD>
+   <FIELD datatype="char" arraysize="*" ucd="meta.code;phot.mag;em.opt" name="zmag_flag">
+    <DESCRIPTION>Flag for SDSS z Band PSF Magnitude</DESCRIPTION>
+   </FIELD>
+   <FIELD unit="mas/yr" datatype="double" ucd="pos.pm" precision="F5" name="pm_tot">
+    <DESCRIPTION>SDSS Proper Motion</DESCRIPTION>
+   </FIELD>
+   <FIELD unit="deg" datatype="double" ucd="pos.posAng;pos.pm" precision="F6" name="pm_pa" width="10">
+    <DESCRIPTION>SDSS Proper Motion Angle; N Through E</DESCRIPTION>
+   </FIELD>
+   <FIELD datatype="char" arraysize="*" ucd="meta.code" name="pm_match_flag">
+    <DESCRIPTION>SDSS Proper Motion Match</DESCRIPTION>
+   </FIELD>
+   <FIELD unit="mag" datatype="double" ucd="phys.absorption;em.opt.B" precision="F6" name="gmag_extinction" width="8">
+    <DESCRIPTION>SDSS g Band Extinction</DESCRIPTION>
+   </FIELD>
+   <FIELD unit="d" datatype="double" ucd="time.start;obs" precision="F7" name="imaging_date">
+    <DESCRIPTION>SDSS Imaging Date</DESCRIPTION>
+   </FIELD>
+   <FIELD datatype="char" arraysize="*" ucd="src.spType" name="autofit_spect_type">
+    <DESCRIPTION>Autofit Type Identification</DESCRIPTION>
+   </FIELD>
+   <FIELD unit="K" datatype="int" ucd="phys.temperature.effective" name="autofit_eff_temp" width="6">
+    <DESCRIPTION>Autofit Effective Temperature</DESCRIPTION>
+    <VALUES null="-2147483648"/>
+   </FIELD>
+   <FIELD unit="K" datatype="int" ucd="stat.error;phys.temperature.effective" name="autofit_eff_temp_error" width="5">
+    <DESCRIPTION>Uncertainty in Autofit Effective Temperature</DESCRIPTION>
+    <VALUES null="-2147483648"/>
+   </FIELD>
+   <FIELD unit="log(cm/s^2)" datatype="double" ucd="phys.gravity" precision="F2" name="autofit_log_g" width="5">
+    <DESCRIPTION>Autofit Logarithm Surface Gravity</DESCRIPTION>
+   </FIELD>
+   <FIELD unit="log(cm/s^2)" datatype="double" ucd="stat.error;phys.gravity" precision="F3" name="autofit_log_g_error" width="6">
+    <DESCRIPTION>Uncertainty in Autofit Logarithm Surface Gravity</DESCRIPTION>
+   </FIELD>
+   <FIELD datatype="double" ucd="stat.fit.chi2" precision="F3" name="autofit_red_chisquared" width="6">
+    <DESCRIPTION>Autofit Reduced Chi^2 Fit Measurement</DESCRIPTION>
+   </FIELD>
+   <FIELD datatype="char" arraysize="*" ucd="meta.code" name="unique_flag">
+    <DESCRIPTION>Unique Number</DESCRIPTION>
+   </FIELD>
+   <FIELD unit="Solar_Mass" datatype="double" ucd="phys.mass" precision="F3" name="mass" width="5">
+    <DESCRIPTION>Calculated Mass</DESCRIPTION>
+   </FIELD>
+   <FIELD unit="Solar_Mass" datatype="double" ucd="stat.error;phys.mass" precision="F3" name="mass_error" width="5">
+    <DESCRIPTION>Uncertainty in Mass</DESCRIPTION>
+   </FIELD>
+   <FIELD datatype="char" arraysize="*" ucd="src.spType" name="spect_type">
+    <DESCRIPTION>Human Identification Assigned to Spectrum</DESCRIPTION>
+   </FIELD>
+   <FIELD datatype="short" ucd="src.class" name="class">
+    <DESCRIPTION>Browse Object Classification</DESCRIPTION>
+    <VALUES null="-32768"/>
+   </FIELD>
+   <FIELD datatype="double" name="__x_ra_dec"/>
+   <FIELD datatype="double" name="__y_ra_dec"/>
+   <FIELD datatype="double" name="__z_ra_dec"/>
+   <DATA>
+    <BINARY>
+     <STREAM encoding="base64">
+AAAABDg2NzIAAAAYU0RTUyBKMTAzOTEyLjkyKzE3MzkxMy40CiEAANOfAHhAY/m4
+5Lh73UAxp1mJ3xFzQGvm0Kj1AUlATQ5yAPlPN0AbfKQq7ROUQDQj1wo9cKQ/
+qZmZmZmZmgAAAAEwQDNwo9cKPXE/nrhR64UeuAAAAAEwQDMXCj1wo9c/lHrh
+R64UewAAAAEwQDL9cKPXCj0/lHrhR64UewAAAAEwQDLmZmZmZmY/pHrhR64U
+ewAAAAEwQFH2t9QXQ+lAUcJJvo/zKAAAAAExP7ZTyauwHJNA6h+GW+RVWwAA
+AApVTkE4LjBfOC40AAAYtAAAABxAIMeuFHrhSD/RN0vGp++eP+2JN0vGp/AA
+AAAEdW5pcT/qj1wo9cKPP8WBBiTdLxsAAAACREEQBD/VDfchv+Cev+yeQXSX
+zI8/02iqcr8KSw==
+     </STREAM>
+    </BINARY>
+   </DATA>
+  </TABLE>
+ </RESOURCE>
+</VOTABLE>

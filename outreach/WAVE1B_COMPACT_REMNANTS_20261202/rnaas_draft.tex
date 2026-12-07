@@ -1,0 +1,14 @@
+\documentclass[modern]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs}
+\title{Independent Gaia DR4 Epoch-Astrometry Refits of Three Catalogued Compact-Remnant Candidates}
+\author{Seth (with AI analysis via Gemini 4 Neon / Antigravity)}
+\date{December 2, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Independent transit-binned weighted least-squares fits to raw Gaia DR4 epoch astrometry recover three catalogued DR4 NSS \texttt{Orbital} binaries outside DPAC's \texttt{BhTwoBodyOrbit} and \texttt{RvCombinedOrbitalSolutions} tables: \texttt{SDSS J103912.92+173913.4} (\texttt{3985781052856829440}; $P=717.2\,$d, $e=0.058$), \texttt{Gaia DR4 3529448096281322368} ($P=678.7\,$d, $e=0.414$), and \texttt{Gaia DR4 1339962382546739072} ($P=780.6\,$d, $e=0.618$). Assuming a single visible primary of the adopted mass and negligible companion light ($f=0$), their conditional dark companion masses are $1.55$, $2.52$, and $2.37\,M_\odot$. A massive cool white dwarf ($1.30\,M_\odot$, $4{,}000\,$K DA; joint orbit+Montr\'eal SED $\Delta\chi^2=+2.64$) remains viable in the first system, and neutron-star-mass companions ($2.00\text{--}2.35\,M_\odot$, $\Delta\chi^2\le0.74$) remain viable in both dwarf systems; faint inner degenerate pairs also survive. The companion types remain open pending follow-up.
+\end{abstract}
+\section{Orbital Refits \& Companion Alternatives}
+Selecting AGIS-used along-scan CCDs and binning by transit yields $66\text{--}84$ epochs ($2.42\text{--}2.68$ cycles), $\chi^2_\nu=0.76\text{--}0.93$, $\Delta\mathrm{BIC}=+420\text{ to }+2{,}290$ versus 5-parameter single-star models, and $\Delta\mathrm{BIC}=+336\text{ to }+1{,}630$ versus single-star plus 3rd/5th scan-angle harmonics (simultaneous scan-angle fits yield $M_{2,{\rm dark}}=1.52, 2.57, 2.35\,M_\odot$). Equal-mass main-sequence inner pairs (calibrated to Mamajek 2022-04-16) would outshine the primaries by $\sim26\times\text{--}1{,}300\times$ (illustrative conditional $G$-band ratios). Archival SDSS DR17 (2007) and SDSS-V DR20 (2025) spectroscopy of \texttt{SDSS J103912+173913} (previously flagged \texttt{binary\_flag=2} from Gaia RUWE in Crumpler et al.\ 2025) confirms H$\alpha$ absorption on both nights at similar orbital phase ($\Delta\mathrm{RV}=-1.6\pm50.1\,$km\,s$^{-1}$ CORV--CORV vs.\ $2.3\,$km\,s$^{-1}$ predicted). Fixed-mass profiles with primary-mass priors permit $1.30\text{--}1.38\,M_\odot$ ($\Delta\chi^2=2.48, 1.06$) in \texttt{SDSS J103912+173913} and $2.00\text{--}2.35\,M_\odot$ ($\Delta\chi^2\le0.74$) in the M- and K-dwarf binaries. All five proposed remnant identifications (including two dossier runners-up) are assigned \texttt{SIDELINED\_NEEDS\_FOLLOWUP}. Multi-phase ground-based radial velocities ($K_1\approx23.5\text{--}30.3\,$km\,s$^{-1}$) and deep radio pulsar searches can test the orbital dynamics and companion nature.
+\end{document}

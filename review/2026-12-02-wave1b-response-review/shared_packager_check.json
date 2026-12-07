@@ -1,0 +1,20 @@
+{
+  "exit": 1,
+  "engine_in_bundle": false,
+  "explicit_members": [
+    "data/HD_17591_B/record.json",
+    "data/HD_17591_B/dr4_epoch_467468196170006144.xml",
+    "data/HD_189987_AB/record.json",
+    "data/HD_189987_AB/dr4_epoch_4219998165113880192.xml",
+    "data/HD_189987_AB/HD189987_harps.csv",
+    "data/batch2_rv_hgca_crossmatch.json",
+    "data/hd17591_hd189987_full_verification.json",
+    "data/deep_physics_hd17591_hd189987.json",
+    "data/batch2_forensic_report.json",
+    "figures/HD_17591_sky60.jpg",
+    "figures/HD_189987_sky60.jpg",
+    "code/verify_hd17591_hd189987_full.py",
+    "code/forensic_deep_physics_hd17591_hd189987.py"
+  ],
+  "stderr": "Traceback (most recent call last):\n  File \"/home/seth/Astronomy/gaia-dr4-blitz/review/2026-12-02-wave1b-response-review/tmp3r8smngn/replay.py\", line 24, in <module>\n    import astrometric_orbit_engine as eng\nModuleNotFoundError: No module named 'astrometric_orbit_engine'\n"
+}

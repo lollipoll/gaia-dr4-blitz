@@ -1,0 +1,67 @@
+Status messages could not be retrieved
+/home/seth/Astronomy/gaia-dr4-blitz/.venv/lib/python3.12/site-packages/pandas/core/dtypes/astype.py:133: UserWarning: Warning: converting a masked element to nan.
+  return arr.astype(dtype, copy=True)
+/home/seth/Astronomy/gaia-dr4-blitz/.venv/lib/python3.12/site-packages/pandas/core/dtypes/astype.py:133: UserWarning: Warning: converting a masked element to nan.
+  return arr.astype(dtype, copy=True)
+/home/seth/Astronomy/gaia-dr4-blitz/.venv/lib/python3.12/site-packages/pandas/core/dtypes/astype.py:133: UserWarning: Warning: converting a masked element to nan.
+  return arr.astype(dtype, copy=True)
+/home/seth/Astronomy/gaia-dr4-blitz/.venv/lib/python3.12/site-packages/pandas/core/dtypes/astype.py:133: UserWarning: Warning: converting a masked element to nan.
+  return arr.astype(dtype, copy=True)
+
+=== ADVERSARIAL KILL-TEST: 3985781052856829440 (SDSS J103912.92+173913.4 (He-WD 0.42)) ===
+  Transit-binned (n=75): single χ²=2379.5, jerk χ²=1931.5, 365d χ²=2031.0, KEP χ²=58.8 (rχ²=0.934, jit=0.0 mas)
+  ΔBIC(vs single)=2290.5, ΔBIC(vs jerk)=1859.8, Δχ²(vs best alias P=50d)=262.9
+  Orbit: P=717.17d, e=0.058, plx=6.772 (single=5.245), a0=10.481 mas, inc=89.7°, fM=0.962 -> M2=1.552
+  LOTO (all 75 transits): M2=[1.475, 1.662], P=[715.34, 718.62], min Δχ²=2005.6
+  300-Boot (transit-binned + M1 err): p05=1.299, p16=1.409, p50=1.597, p84=1.833 | P>=1.38=86.3%, P>=2.00=7.3%, P>=2.35=1.0%
+  Parallax Profile Δχ²<=4 (2σ): M2 in [1.342, 1.836] Msun
+/home/seth/Astronomy/gaia-dr4-blitz/.venv/lib/python3.12/site-packages/pandas/core/dtypes/astype.py:133: UserWarning: Warning: converting a masked element to nan.
+  return arr.astype(dtype, copy=True)
+/home/seth/Astronomy/gaia-dr4-blitz/.venv/lib/python3.12/site-packages/pandas/core/dtypes/astype.py:133: UserWarning: Warning: converting a masked element to nan.
+  return arr.astype(dtype, copy=True)
+/home/seth/Astronomy/gaia-dr4-blitz/.venv/lib/python3.12/site-packages/pandas/core/dtypes/astype.py:133: UserWarning: Warning: converting a masked element to nan.
+  return arr.astype(dtype, copy=True)
+/home/seth/Astronomy/gaia-dr4-blitz/.venv/lib/python3.12/site-packages/pandas/core/dtypes/astype.py:133: UserWarning: Warning: converting a masked element to nan.
+  return arr.astype(dtype, copy=True)
+
+=== ADVERSARIAL KILL-TEST: 3529448096281322368 (Gaia DR4 3529448096281322368 (M0.5V)) ===
+  Transit-binned (n=66): single χ²=492.9, jerk χ²=378.2, 365d χ²=434.5, KEP χ²=44.1 (rχ²=0.816, jit=0.0 mas)
+  ΔBIC(vs single)=419.5, ΔBIC(vs jerk)=321.5, Δχ²(vs best alias P=108d)=134.3
+  Orbit: P=678.68d, e=0.414, plx=1.215 (single=1.550), a0=2.232 mas, inc=48.3°, fM=1.796 -> M2=2.517
+  LOTO (all 66 transits): M2=[2.134, 2.837], P=[676.25, 682.73], min Δχ²=384.9
+  300-Boot (transit-binned + M1 err): p05=1.675, p16=2.003, p50=2.754, p84=3.84 | P>=1.38=98.7%, P>=2.00=84.0%, P>=2.35=72.0%
+  Parallax Profile Δχ²<=4 (2σ): M2 in [1.966, 3.652] Msun
+/home/seth/Astronomy/gaia-dr4-blitz/.venv/lib/python3.12/site-packages/pandas/core/dtypes/astype.py:133: UserWarning: Warning: converting a masked element to nan.
+  return arr.astype(dtype, copy=True)
+/home/seth/Astronomy/gaia-dr4-blitz/.venv/lib/python3.12/site-packages/pandas/core/dtypes/astype.py:133: UserWarning: Warning: converting a masked element to nan.
+  return arr.astype(dtype, copy=True)
+/home/seth/Astronomy/gaia-dr4-blitz/.venv/lib/python3.12/site-packages/pandas/core/dtypes/astype.py:133: UserWarning: Warning: converting a masked element to nan.
+  return arr.astype(dtype, copy=True)
+/home/seth/Astronomy/gaia-dr4-blitz/.venv/lib/python3.12/site-packages/pandas/core/dtypes/astype.py:133: UserWarning: Warning: converting a masked element to nan.
+  return arr.astype(dtype, copy=True)
+
+=== ADVERSARIAL KILL-TEST: 1339962382546739072 (Gaia DR4 1339962382546739072 (K4V)) ===
+  Transit-binned (n=84): single χ²=668.8, jerk χ²=555.6, 365d χ²=646.4, KEP χ²=54.8 (rχ²=0.761, jit=0.0 mas)
+  ΔBIC(vs single)=583.0, ΔBIC(vs jerk)=487.5, Δχ²(vs best alias P=86d)=223.2
+  Orbit: P=780.60d, e=0.618, plx=0.824 (single=0.850), a0=1.522 mas, inc=112.3°, fM=1.378 -> M2=2.372
+  LOTO (all 84 transits): M2=[2.246, 2.913], P=[772.73, 783.6], min Δχ²=561.3
+  300-Boot (transit-binned + M1 err): p05=1.925, p16=2.128, p50=2.522, p84=3.347 | P>=1.38=100.0%, P>=2.00=91.7%, P>=2.35=64.0%
+  Parallax Profile Δχ²<=4 (2σ): M2 in [1.815, 3.331] Msun
+/home/seth/Astronomy/gaia-dr4-blitz/.venv/lib/python3.12/site-packages/pandas/core/dtypes/astype.py:133: UserWarning: Warning: converting a masked element to nan.
+  return arr.astype(dtype, copy=True)
+/home/seth/Astronomy/gaia-dr4-blitz/.venv/lib/python3.12/site-packages/pandas/core/dtypes/astype.py:133: UserWarning: Warning: converting a masked element to nan.
+  return arr.astype(dtype, copy=True)
+/home/seth/Astronomy/gaia-dr4-blitz/.venv/lib/python3.12/site-packages/pandas/core/dtypes/astype.py:133: UserWarning: Warning: converting a masked element to nan.
+  return arr.astype(dtype, copy=True)
+/home/seth/Astronomy/gaia-dr4-blitz/.venv/lib/python3.12/site-packages/pandas/core/dtypes/astype.py:133: UserWarning: Warning: converting a masked element to nan.
+  return arr.astype(dtype, copy=True)
+
+=== ADVERSARIAL KILL-TEST: 2909342818326298112 (WDJ060042-293041 (Control WD+NS)) ===
+  Transit-binned (n=103): single χ²=38075.6, jerk χ²=33668.8, 365d χ²=36720.0, KEP χ²=72.5 (rχ²=0.797, jit=0.0 mas)
+  ΔBIC(vs single)=37970.6, ΔBIC(vs jerk)=33582.4, Δχ²(vs best alias P=86d)=16111.9
+  Orbit: P=921.38d, e=0.054, plx=11.929 (single=12.685), a0=19.005 mas, inc=65.6°, fM=0.636 -> M2=1.335
+  LOTO (all 103 transits): M2=[1.33, 1.342], P=[920.92, 922.02], min Δχ²=35233.5
+  300-Boot (transit-binned + M1 err): p05=1.246, p16=1.285, p50=1.341, p84=1.394 | P>=1.38=23.0%, P>=2.00=0.0%, P>=2.35=0.0%
+  Parallax Profile Δχ²<=4 (2σ): M2 in [1.335, 1.335] Msun
+
+Saved adversarial kill-test JSON -> /home/seth/Astronomy/gaia-dr4-blitz/review/2026-12-02-wave1b-publication-review/tmproo5m9uq/wave1b_adversarial_killtests.json and PNG -> /home/seth/Astronomy/gaia-dr4-blitz/review/2026-12-02-wave1b-publication-review/tmproo5m9uq/wave1b_adversarial_killtests.png

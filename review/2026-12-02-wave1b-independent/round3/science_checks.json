@@ -1,0 +1,243 @@
+{
+  "artifact": {
+    "paper.pdf": {
+      "sha256": "336d4c5e8e891f8dde8516870b95235906ae942aff7c0623823c56276f5745f7",
+      "byte_size": 2660067
+    },
+    "reproducibility_bundle.zip": {
+      "sha256": "b78cb6ba2de3047c2dce06cd074e41dee69262a74557ddfd5aed7984823c8b10",
+      "byte_size": 9734818
+    },
+    "main_figure.png": {
+      "sha256": "fb62fbb7b2776866727461f1be0c914196f9209db9f3b0de55ab31e565325137",
+      "byte_size": 1453744
+    },
+    "fig2_wd_sed_and_dilution.png": {
+      "sha256": "c8ecd58ec72e6039707c52667a2afe46e7d052816bcc2d8fb7bb8fc50b973e17",
+      "byte_size": 546494
+    },
+    "fig3_adversarial_audit.png": {
+      "sha256": "32bf155b492cb528eae4cd5d3ea78ba1b78be5d152c0229bd11065e3944c45da",
+      "byte_size": 551224
+    },
+    "social_hero_card.png": {
+      "sha256": "0e2eec10f9f70ebdc6687e23e4741b89ebb758b65653679a6ebdd10f77fe3369",
+      "byte_size": 616697
+    }
+  },
+  "new_source_receipts": [
+    "MWM_WD_eSDSS_DA_df.csv",
+    "esa_nss_orbits.csv",
+    "mamajek.txt",
+    "sdssv_boss.json",
+    "sdssv_corv.json",
+    "sdssv_pipelines.json",
+    "sdssv_snowwhite.json",
+    "sdssv_wd.fits",
+    "sparcl_api_k.json",
+    "sparcl_api_m.json",
+    "sparcl_api_wd.json",
+    "valis_k.json",
+    "valis_m.json"
+  ],
+  "spectra": [
+    {
+      "mjd": 54175,
+      "exposures": 3,
+      "exptime_s": 2403.0,
+      "sn_median_all": 7.60844612121582
+    },
+    {
+      "mjd": 60678,
+      "exposures": 3,
+      "exptime_s": 2700.25,
+      "sn_median_all": 10.221098899841309
+    }
+  ],
+  "rv": {
+    "days": 6503.17778403217,
+    "predicted_abs_delta": 2.3260698711135603,
+    "measured_delta": 9.647327,
+    "err_delta": 37.704255252257354,
+    "corv_to_corv_delta": -1.6142431369627985,
+    "corv_to_corv_error": 50.117207053536376,
+    "utc_visits": [
+      "2007-03-16T06:27:00.300",
+      "2025-01-03T10:42:48.130"
+    ]
+  },
+  "flag": {
+    "ruwe": 2.868345,
+    "binary_flag": 2.0,
+    "eta": 0.0,
+    "gaia_g_ext_med": 0.0406790970719251
+  },
+  "independent_sed_dchi2": {
+    "none": 2.5360179642616174,
+    "sdssv_snowwhite_logg_only": 0.9208157792132141,
+    "sdssv_snowwhite_diagonal_teff_logg": 4.477295621354699,
+    "sdssv_corv_logg_only": 0.4811765355445061,
+    "sdssv_corv_diagonal_teff_logg": 0.3749362330867143
+  },
+  "release_sed_corv_diagonal": 0.375,
+  "fits": [
+    {
+      "source_id": "3985781052856829440",
+      "refit_period": 717.172,
+      "catalogue_period": 719.4540195705924,
+      "catalogue_period_err": 6.929211616516113,
+      "independent_period": 717.1715252601182,
+      "folds_favoring_orbit": 5
+    },
+    {
+      "source_id": "3529448096281322368",
+      "refit_period": 678.678,
+      "catalogue_period": 677.7391441209595,
+      "catalogue_period_err": 5.75073766708374,
+      "independent_period": 678.6782488750384,
+      "folds_favoring_orbit": 5
+    },
+    {
+      "source_id": "1339962382546739072",
+      "refit_period": 780.6,
+      "catalogue_period": 786.9427277655941,
+      "catalogue_period_err": 7.409521579742432,
+      "independent_period": 780.6003426574342,
+      "folds_favoring_orbit": 5
+    },
+    {
+      "source_id": "3431656505612377856",
+      "refit_period": 949.243,
+      "catalogue_period": 951.4072955643402,
+      "catalogue_period_err": 8.638276100158691
+    },
+    {
+      "source_id": "2820326936759269760",
+      "refit_period": 1044.736,
+      "catalogue_period": 1047.564024257755,
+      "catalogue_period_err": 8.986743927001953
+    },
+    {
+      "source_id": "2909342818326298112",
+      "refit_period": 921.376,
+      "catalogue_period": 920.7717819893141,
+      "catalogue_period_err": 1.2585599422454834,
+      "independent_period": 921.3755318477047,
+      "folds_favoring_orbit": 5
+    }
+  ],
+  "equal_mass_pair_fluxes": {
+    "3985781052856829440": {
+      "component_msun": 0.7761560392742723,
+      "primary_app_g": 19.119,
+      "component_abs_g": 6.225370140789803,
+      "direct_sequence_ratio": 864.4230111567749,
+      "release_ratio": 1318.0,
+      "zero_extinction_ratio": 1318.0331075362328,
+      "legacy_extinction": 0.0406790970719251,
+      "legacy_extinction_ratio": 1269.564238481694,
+      "comparison_extinction": 0.458,
+      "release_extinction": 0.0
+    },
+    "3529448096281322368": {
+      "component_msun": 1.2582939973753295,
+      "primary_app_g": 18.114,
+      "component_abs_g": 3.528897509842514,
+      "direct_sequence_ratio": 164.96531502687932,
+      "release_ratio": 165.0,
+      "comparison_extinction": 0.217,
+      "release_extinction": 0.217
+    },
+    "1339962382546739072": {
+      "component_msun": 1.1862030723430712,
+      "primary_app_g": 17.261,
+      "component_abs_g": 3.8503754212554298,
+      "direct_sequence_ratio": 26.19015997308768,
+      "release_ratio": 26.2,
+      "comparison_extinction": 0.198,
+      "release_extinction": 0.198
+    }
+  },
+  "searches": {
+    "wd": {
+      "sparcl_records": 1,
+      "search": [
+        [
+          "ra",
+          159.801539,
+          159.806539
+        ],
+        [
+          "dec",
+          17.651766000000002,
+          17.655766
+        ],
+        [
+          "data_release",
+          "SDSS-DR17",
+          "DESI-DR1",
+          "BOSS-DR17",
+          "DESI-EDR"
+        ]
+      ]
+    },
+    "m": {
+      "sparcl_records": 0,
+      "search": [
+        [
+          "ra",
+          191.928946,
+          191.933946
+        ],
+        [
+          "dec",
+          -12.126912,
+          -12.122912
+        ],
+        [
+          "data_release",
+          "SDSS-DR17",
+          "DESI-DR1",
+          "BOSS-DR17",
+          "DESI-EDR"
+        ]
+      ],
+      "valis_rows": 0,
+      "box_halfwidths_on_sky_arcsec": [
+        8.799228026417188,
+        7.2000000000024045
+      ]
+    },
+    "k": {
+      "sparcl_records": 0,
+      "search": [
+        [
+          "ra",
+          259.507739,
+          259.512739
+        ],
+        [
+          "dec",
+          36.519124,
+          36.523124
+        ],
+        [
+          "data_release",
+          "SDSS-DR17",
+          "DESI-DR1",
+          "BOSS-DR17",
+          "DESI-EDR"
+        ]
+      ],
+      "valis_rows": 0,
+      "box_halfwidths_on_sky_arcsec": [
+        7.23273754256981,
+        7.200000000008799
+      ]
+    }
+  },
+  "source_abstract_credits_crumpler": false,
+  "meta_abstract_credits_crumpler": true,
+  "fixed_k_at_two": 0.66498,
+  "flagship_cycles": 2.61475
+}
