@@ -1,0 +1,11 @@
+Scientific correction / audit update on our first three Day-1 Gaia DR4 candidates (HD 45665 b "Frosty Wilma", HD 17591 b "Queen Wilma", and HD 189987 Ab "Wilma's Shadow"):
+
+We put all three published releases through an independent adversarial audit. Every star shows real, repeatable curvature in its Gaia DR4 sky positions, and earlier Hipparcos–Gaia catalogs (Brandt+21; Kervella+22) had already detected proper-motion anomalies for all three hosts. Here are the updated classifications:
+
+- HD 45665 b ("Frosty Wilma"): Retained as a Tier-2 giant-planet candidate (~5.5-year orbit, ~3.8x Jupiter's mass), correcting our earlier 4.0x Jupiter upper bound (4.5–5.0x Jupiter orbits still fit closely) and clarifying that Hipparcos adds a 25-year baseline rather than an independent 5.6-year orbit measurement.
+- HD 17591 b ("Queen Wilma"): Retained as a Tier-2 giant-planet candidate (~13.6-year orbit, ~2.3x Jupiter's mass), noting that Gaia only observed 5 years of that orbit so the true mass and period uncertainties are wider than our Day-1 bootstrap.
+- HD 189987 Ab ("Wilma's Shadow"): Reclassified to a companion candidate of unresolved mass (sidelined pending follow-up). Both a giant planet (~5–6x Jupiter) and a nearly face-on 15–20x Jupiter brown dwarf fit the Gaia + HARPS measurements almost equally well.
+
+We've appended the full independent audit and erratum notes to both GitHub Releases:
+- Frosty Wilma: https://github.com/lollipoll/gaia-dr4-blitz/releases/tag/v-hd-45665-b-20261202
+- Queen Wilma & Wilma's Shadow: https://github.com/lollipoll/gaia-dr4-blitz/releases/tag/v-queen-wilma-and-shadow-20261202

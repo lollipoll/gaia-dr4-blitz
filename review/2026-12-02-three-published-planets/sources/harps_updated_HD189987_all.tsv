@@ -1,0 +1,106 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-02T20:01:51 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-02T20:01:51	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FA%2BA%2F683%2FA125%2Ftable4&Target=HD189987&-out=%2A%2A&-out.max=500	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+
+#RESOURCE=yCat_36830125
+#Name: J/A+A/683/A125
+#Title: HARPS radial velocity database (Perdelwitz+, 2024)
+#INFO	ivoid=ivo://cds.vizier/j/a+a/683/a125	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/a+a/683/a125	    IVOID of underlying data collection
+#INFO	creator=Perdelwitz V.	    First author or institution
+#INFO	cites=bibcode:2024A&A...683A.125P	    Article or Data origin sources
+#INFO	journal=A&A	    Journal name
+#INFO	original_date=2024	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/683/A125	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.36830125	    Dataset identifier that can be used for citation
+#INFO	publication_date=2026-04-20	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_A_A_683_A125_table4:
+#Name: J/A+A/683/A125/table4
+#Title: Individual radial velocity measurements and auxiliary data for all targets (corrected version, 20-Apr-2026)
+#Column	recno	(I8)	Record number assigned by the VizieR team. Should Not be used for identification.	[ucd=meta.record]
+#Column	Target	(a14)	Target name (target)	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(F10.6)	? Righ ascension (J2000) (ra)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F10.6)	? Declination (dec)	[ucd=pos.eq.dec;meta.main]
+#Column	BJD	(F15.7)	Barycentric Lunian date (BJD)	[ucd=time.epoch]
+#Column	DRVmlcnzp	(D12.5)	? Differential RV from SERVAL corrected for BERV, SA, drift, NZP, NZPdrift, -pre and -post calculated separately) (RV_mlc_nzp)	[ucd=phys.veloc;arith.diff]
+#Column	e_DRVmlcnzp	(F10.6)	? Differential radial velocity error (e_RV_mlc_nzp)	[ucd=stat.error]
+#Column	RVdrsnzp	(D21.14)	? Radial velocity from DRS corrected for BERV, SA, drift, NZP, NZPdrift, corrected, -pre and -post calculated separately) (RV_drs_nzp)	[ucd=phys.veloc;pos.heliocentric]
+#Column	e_RVdrsnzp	(F9.6)	? Radial velocity error error (e_RV_drs_nzp)	[ucd=stat.error]
+#Column	DRVmlc	(F12.2)	Differential RV from SERVAL corrected for BERV, SA, drift, (non-NZP corrected), -pre and -post calculated separately (RV_mlc)	[ucd=phys.veloc;arith.diff]
+#Column	e_DRVmlc	(F9.1)	? Differential SERVAL radial velocity error (e_RV_mlc)	[ucd=stat.error]
+#Column	RVdrs	(F12.2)	? RV from DRS corrected for BERV, SA, drift, (non-NZP corrected), -pre and -post calculated separately) (RV_drs)	[ucd=phys.veloc;pos.heliocentric]
+#Column	e_RVdrs	(F9.1)	? DRS radial velocity error error (e_RV_drs)	[ucd=stat.error]
+#Column	DRVmlcj	(F12.2)	Differential RV from SERVAL corrected for BERV, SA, drift, (non-NZP corrected, joint RV calculation with -pre and -post fibre upgrade data) (RV_mlc_j)	[ucd=phys.veloc;arith.diff]
+#Column	e_DRVmlcj	(F9.1)	? Differential radial velocity error (e_RV_mlc_j)	[ucd=stat.error]
+#Column	CRX	(F12.2)	Chromatic index from SERVAL (CRX)	[ucd=spect.index]
+#Column	e_CRX	(F9.1)	Chromatic index error (e_CRX)	[ucd=stat.error]
+#Column	dLW	(F12.2)	Differential line width from SERVAL (dLW)	[ucd=spect.line.width]
+#Column	e_dLW	(F9.1)	Differential line width error (e_dLW)	[ucd=stat.error]
+#Column	Halpha	(F8.5)	Halpha index from SERVAL (Halpha)	[ucd=spect.index]
+#Column	e_Halpha	(F7.4)	Halpha index error (e_Halpha)	[ucd=stat.error;spect.line]
+#Column	NaD1	(F8.5)	NaD1 index (NaD1)	[ucd=spect.index]
+#Column	e_NaD1	(F7.4)	[] NaD1 index error (e_NaD1)	[ucd=stat.error]
+#Column	NaD2	(F8.5)	NaD2 index (NaD2)	[ucd=spect.index]
+#Column	e_NaD2	(F7.4)	[] NaD2 index error (e_NaD2)	[ucd=stat.error]
+#Column	Flag	(F5.1)	[0/128] SERVAL flag bitwise flag (f_RV) (1)	[ucd=meta.code.error]
+#Column	FWHMDRS	(F14.5)	? Full width half maximum from DRS (FWHM_DRS)	[ucd=spect.line.width]
+#Column	Contrast	(F14.5)	? Constrast from DRS (CONTRAST_DRS)	[ucd=phot.flux;arith.ratio]
+#Column	BIS	(F12.2)	? Bisector span measurement from DRS (BIS)	[ucd=phys.veloc]
+#Column	RVguess	(F10.3)	? User guess for absolute RV from DRS (RVGUESS)	[ucd=phys.veloc]
+#Column	SNRDRS	(F5.1)	Signal-to-noise ratio in order 55 from DRS (SNR_DRS)	[ucd=stat.snr]
+#Column	BJDDRS	(F13.5)	Barycentric Julian date from DRS (BJD_DRS)	[ucd=time.epoch]
+#Column	BERV	(F9.5)	Barycentric Earth radial velocity (BERV)	[ucd=spect.dopplerVeloc;pos.eop;pos.earth]
+#Column	BERVDRS	(F9.5)	Barycentric Earth radial velocity from DRS (BERV_DRS)	[ucd=phys.veloc;pos.barycenter]
+#Column	DRIFT	(F7.3)	? Drift measure (DRIFT)	[ucd=stat.fit.param]
+#Column	e_DRIFT	(F4.1)	? Drift measure error (e_DRIFT)	[ucd=stat.error]
+#Column	SA	(D12.5)	? Contribution from secular acceleration (SA)	[ucd=stat.fit.param]
+#Column	NZPmlc	(D12.5)	? NZP for BJD (NZP_mlc)	[ucd=stat.fit.param]
+#Column	dNZPmlc	(F9.6)	? Contribution from intra-night systematics (dNZP_mlc)	[ucd=stat.fit.param]
+#Column	NZPdrs	(D12.5)	? NZP for DRS (NZP_drs)	[ucd=stat.fit.param]
+#Column	dNZPdrs	(F9.6)	? Contribution from intra-night systematics (dNZP_drs)	[ucd=stat.fit.param]
+#Column	TMmean	(F5.2)	Flux weighted mean point (TMMEAN)	[ucd=stat.fit.param]
+#Column	ExpTime	(F9.4)	Exposure time (EXPTIME)	[ucd=time.duration;obs.exposure]
+#Column	MLCRX	(F11.2)	ML Chromatic index (Slope over logarithmic wavelength) (MLCRX)	[ucd=spect.index]
+#Column	e_MLCRX	(F10.2)	? ML Chromatic index error (E_MLCRX)	[ucd=stat.error]
+#Column	TimeId	(A19)	Identifier for file (TIMEID)	[ucd=time.epoch]
+#Column	Mask	(A3)	DRS MASK for CCF (MASK)	[ucd=stat.fit.param]
+#Column	ProgID	(A14)	Program ID (PROGID)	[ucd=meta.id;obs]
+#Column	ProgPI	(a16)	Program PI name (PROGPI)	[ucd=obs.observer]
+#Column	OBHAB	(A17)	HARPS template (OBHAB)	[ucd=meta.code]
+#Column	THARFP	(a24)	THAR False alarm (THAR_FP)	[ucd=stat.fit.param]
+#Column	DPRTYPE	(a23)	DPR type (DPR_TYPE)	[ucd=stat.fit.param]
+#Column	RHKp	(D25.18)	? Relative chromospheric emission in the CaII H&K lines (RHKp)	[ucd=phot.flux;arith.ratio]
+#Column	e_RHKp	(D25.18)	[]? Relative chromospheric emission in the CaII H&K lines error (dRHKp)	[ucd=stat.error]
+#Column	vsinflag	(I1)	[0/2]? vsini flag (sourceflag) (G1)	[ucd=meta.code]
+#Column	metflag	(I1)	[0/1]? Metallicity flag (vsinflag) (G2)	[ucd=meta.code]
+recno	Target	RAJ2000	DEJ2000	BJD	DRVmlcnzp	e_DRVmlcnzp	RVdrsnzp	e_RVdrsnzp	DRVmlc	e_DRVmlc	RVdrs	e_RVdrs	DRVmlcj	e_DRVmlcj	CRX	e_CRX	dLW	e_dLW	Halpha	e_Halpha	NaD1	e_NaD1	NaD2	e_NaD2	Flag	FWHMDRS	Contrast	BIS	RVguess	SNRDRS	BJDDRS	BERV	BERVDRS	DRIFT	e_DRIFT	SA	NZPmlc	dNZPmlc	NZPdrs	dNZPdrs	TMmean	ExpTime	MLCRX	e_MLCRX	TimeId	Mask	ProgID	ProgPI	OBHAB	THARFP	DPRTYPE	RHKp	e_RHKp	vsinflag	metflag
+ 	 	deg	deg	d	m/s	m/s	m/s	m/s	m/s	m/s	m/s	m/s	m/s	m/s	m/s	m/s	m/s.km/s	m/s.km/s	 	 	 	 	 	 	 	km/s	 	km/s	km/s	 	d	km/s	km/s	m/s	m/s	m/s	m/s	m/s	 	 	 	s	m/s	m/s	s	 	 	 	 	 	 	 	 	 	
+--------	--------------	----------	----------	---------------	------------	----------	---------------------	---------	------------	---------	------------	---------	------------	---------	------------	---------	------------	---------	--------	-------	--------	-------	--------	-------	-----	--------------	--------------	------------	----------	-----	-------------	---------	---------	-------	----	------------	------------	---------	------------	---------	-----	---------	-----------	----------	-------------------	---	--------------	----------------	-----------------	------------------------	-----------------------	-------------------------	-------------------------	-	-
+  164427	HD189987      	300.776260	 -6.287640	2453517.8654997	 5.63116e-01	  1.342773	 4.46652858300000e+03	 1.526197	       -0.46	      1.2	     4464.76	      1.4	       -0.46	      1.2	        3.87	      9.8	        1.29	      1.1	 0.57677	 0.0018	 0.16900	 0.0019	 0.21430	 0.0022	  0.0	      14.92800	       0.99102	      117.91	     0.000	 48.2	2453517.86550	 23.63968	 23.63989	  0.000	    	 0.00000e+00	-1.17348e+00	 0.662647	-1.76982e+00	 0.608595	 0.45	 428.4005	       3.96	      9.77	2005-05-27T08:38:28	K5 	072.C-0488(E) 	Mayor           	HARPS_ech_obs_all	HARPS_ech_obs_objA      	STAR_DARK_K5           	 2.128189786018477915e-05	 8.880641255106084085e-07	1	0
+  164428	HD189987      	300.776260	 -6.287640	2453870.8883796	 4.03150e-02	  1.385470	-1.10137048997000e+05	 1.567878	       -0.27	      1.1	  -110137.50	      1.2	       -0.27	      1.1	      -17.06	     10.6	        1.45	      1.1	 0.57111	 0.0017	 0.17080	 0.0018	 0.21333	 0.0021	  0.0	       6.06720	      49.72237	        0.00	  -110.200	 50.7	2453870.88848	 26.49908	 26.49895	  0.000	    	 1.64210e-02	-4.64291e-01	 0.856703	-4.65429e-01	 0.981151	 0.46	 300.7009	     -17.32	     10.66	2006-05-15T09:13:49	K5 	072.C-0488(E) 	Mayor           	HARPS_ech_obs_all	HARPS_ech_obs_objA      	STAR_DARK_K5           	 2.318561045547698279e-05	 8.496467413165199316e-07	1	0
+  164429	HD189987      	300.776260	 -6.287640	2455017.8184155	-9.70113e+00	  1.305709	-1.10146431773000e+05	 1.450431	       -9.68	      1.0	  -110146.42	      1.1	       -9.68	      1.0	       10.32	      7.6	        2.11	      0.9	 0.57529	 0.0016	 0.16898	 0.0016	 0.21770	 0.0019	  0.0	       6.05116	      49.84210	        0.00	  -110.200	 56.0	2455017.81841	  8.75128	  8.75164	  0.000	    	 6.97710e-02	-1.33050e-01	 0.856675	-5.36240e-02	 0.981121	 0.47	 360.7996	      10.32	      7.63	2009-07-05T07:27:56	K5 	183.C-0972(A) 	Udry            	HARPS_ech_obs_all	HARPS_ech_obs_objA      	STAR_DARK_K5           	 1.634462788199750156e-05	 9.073928262106594318e-07	1	0
+  164430	HD189987      	300.776260	 -6.287640	2455315.8553256	 1.64302e+00	  1.555786	-1.10136083661000e+05	 1.402238	        2.29	      1.3	  -110135.54	      1.0	        2.29	      1.3	       11.32	     11.2	      -15.62	      3.3	 0.57815	 0.0015	 0.18770	 0.0015	 0.22223	 0.0018	  0.0	       6.06920	      49.39408	        0.01	  -110.200	 58.7	2455315.85531	 28.71898	 28.71905	  0.000	    	 8.36340e-02	 4.94749e-01	 0.856688	 4.60137e-01	 0.981135	 0.50	 602.3064	      11.39	     11.19	2010-04-29T08:25:40	K5 	085.C-0019(A) 	LoCurto         	HARPS_ech_obs_all	HARPS_ech_obs_objA      	STAR_DARK_K5           	 2.141159430393397526e-05	 5.196122592384556243e-07	1	0
+  164431	HD189987      	300.776260	 -6.287640	2455322.9327961	 4.44180e+00	  1.290759	-1.10130638355000e+05	 1.447921	        5.27	      1.2	  -110129.88	      1.3	        5.27	      1.2	       -3.33	     10.2	        1.80	      1.2	 0.57562	 0.0019	 0.16717	 0.0018	 0.21350	 0.0022	  0.0	       6.04464	      49.90639	        0.00	  -110.200	 49.0	2455322.93279	 27.85796	 27.85805	  0.000	    	 8.39630e-02	 6.79148e-01	 0.517472	 6.69634e-01	 0.532932	 0.48	 300.7001	      -3.09	     10.29	2010-05-06T10:18:52	K5 	085.C-0019(A) 	LoCurto         	HARPS_ech_obs_all	HARPS_ech_obs_objA      	STAR_DARK_K5           	 1.630544970291493520e-05	 7.209778013396555583e-07	1	0
+  164432	HD189987      	300.776260	 -6.287640	2455328.8785123	-2.85814e+00	  2.113782	-1.10138466503000e+05	 2.766341	       -1.67	      2.0	  -110137.56	      2.7	       -1.67	      2.0	       -0.39	     18.8	        2.88	      1.9	 0.57287	 0.0029	 0.17496	 0.0033	 0.21591	 0.0039	  0.0	       6.05560	      49.87924	        0.01	  -110.200	 31.7	2455328.87851	 27.11927	 27.11942	  0.000	    	 8.42400e-02	 1.03683e+00	 0.603890	 8.22904e-01	 0.637405	 0.52	 300.6997	      -0.18	     18.78	2010-05-12T08:59:43	K5 	085.C-0019(A) 	LoCurto         	HARPS_ech_obs_all	HARPS_ech_obs_objA      	STAR_DARK_K5           	                         	                         	 	
+  164433	HD189987      	300.776260	 -6.287640	2455329.8213368	 3.94913e+00	  1.586946	-1.10131823911000e+05	 1.849144	        4.87	      1.3	  -110131.10	      1.6	        4.87	      1.3	      -23.46	     10.6	        0.89	      1.2	 0.57028	 0.0020	 0.17071	 0.0020	 0.21146	 0.0024	  0.0	       6.04432	      49.94398	        0.00	  -110.200	 45.2	2455329.82133	 27.09270	 27.09284	  0.000	    	 8.42840e-02	 7.68216e-01	 0.856676	 6.35046e-01	 0.981122	 0.54	 751.6992	     -23.34	     10.69	2010-05-13T07:33:06	K5 	085.C-0019(A) 	LoCurto         	HARPS_ech_obs_all	HARPS_ech_obs_objA      	STAR_DARK_K5           	 1.005158731327123739e-05	 1.348503795160007475e-06	1	0
+  164434	HD189987      	300.776260	 -6.287640	2455335.8970207	 4.36699e+00	  1.282839	-1.10131944328000e+05	 1.342097	        4.77	      1.0	  -110131.00	      1.0	        4.77	      1.0	      -11.52	      7.6	        1.81	      0.8	 0.57434	 0.0015	 0.16835	 0.0015	 0.21335	 0.0018	  0.0	       6.04407	      49.91705	        0.01	  -110.200	 58.7	2455335.89702	 25.66744	 25.66760	  0.000	    	 8.45660e-02	 2.54661e-01	 0.856707	 8.59677e-01	 0.886870	 0.49	 751.7075	     -11.73	      7.63	2010-05-19T09:21:57	K5 	085.C-0019(A) 	LoCurto         	HARPS_ech_obs_all	HARPS_ech_obs_objA      	STAR_DARK_K5           	 1.464602366543715521e-05	 1.169940608982141626e-06	1	0
+  164435	HD189987      	300.776260	 -6.287640	2455359.9333440	 5.60897e+00	  1.696417	-1.10132625637000e+05	 2.060861	        4.38	      1.5	  -110133.59	      1.9	        4.38	      1.5	        7.53	     11.2	        2.47	      1.4	 0.57077	 0.0022	 0.16416	 0.0023	 0.21335	 0.0028	  0.0	       6.05897	      49.90196	        0.01	  -110.200	 40.5	2455359.93333	 18.31934	 18.31963	  0.000	    	 8.56840e-02	-1.38463e+00	 0.707436	-1.04807e+00	 0.803988	 0.50	 300.7079	       7.30	     11.18	2010-06-12T10:15:18	K5 	085.C-0019(A) 	LoCurto         	HARPS_ech_obs_all	HARPS_ech_obs_objA      	STAR_DARK_K5           	 5.334816596350746816e-06	 1.710558967258701330e-06	1	0
+  164436	HD189987      	300.776260	 -6.287640	2455375.7977264	-1.93081e+00	  2.006917	-1.10136555734000e+05	 2.674459	       -2.17	      1.9	  -110137.09	      2.5	       -2.17	      1.9	        5.92	     17.8	        8.90	      1.7	 0.57944	 0.0027	 0.16907	 0.0030	 0.21565	 0.0036	  0.0	       6.05485	      49.65848	        0.01	  -110.200	 33.6	2455375.79772	 12.11159	 12.11195	  0.000	    	 8.64220e-02	-3.90421e-01	 0.685391	-6.24507e-01	 0.981115	 0.50	 300.7016	       6.28	     17.75	2010-06-28T06:58:49	K5 	085.C-0019(A) 	LoCurto         	HARPS_ech_obs_all	HARPS_ech_obs_objA      	STAR_DARK_K5           	 1.241034970769416679e-05	 1.040850344066402655e-06	1	0
+  164437	HD189987      	300.776260	 -6.287640	2455388.6706215	-3.09163e+00	  1.251018	-1.10137400238000e+05	 1.345697	       -3.45	      1.0	  -110137.02	      1.1	       -3.45	      1.0	      -11.06	      8.3	       -1.29	      1.0	 0.57017	 0.0015	 0.17051	 0.0015	 0.21618	 0.0018	  0.0	       6.03600	      49.92371	        0.00	  -110.200	 57.4	2455388.67062	  6.50343	  6.50382	  0.000	    	 8.70210e-02	-5.07105e-01	 0.743601	 2.89227e-01	 0.794322	 0.49	 300.7005	     -10.93	      8.31	2010-07-11T03:55:16	K5 	085.C-0019(A) 	LoCurto         	HARPS_ech_obs_all	HARPS_ech_obs_objA      	STAR_DARK_K5           	                         	                         	 	
+  164438	HD189987      	300.776260	 -6.287640	2455399.7396593	 2.03718e+00	  1.458189	-1.10132832946000e+05	 1.653293	        2.37	      1.2	  -110132.89	      1.3	        2.37	      1.2	        0.45	     11.2	        2.54	      1.2	 0.57690	 0.0017	 0.16904	 0.0017	 0.21813	 0.0021	  0.0	       6.04723	      49.86021	        0.00	  -110.200	 51.2	2455399.73965	  0.96781	  0.96820	  0.000	    	 8.75360e-02	 1.85325e-01	 0.856659	-1.44787e-01	 0.981104	 0.51	 300.7004	       0.47	     11.17	2010-07-22T05:34:23	K5 	085.C-0019(A) 	LoCurto         	HARPS_ech_obs_all	HARPS_ech_obs_objA      	STAR_DARK_K5           	 1.298880573592659581e-05	 1.368148770357740729e-06	1	0
+  164439	HD189987      	300.776260	 -6.287640	2455408.7588642	-2.21510e-01	  1.151646	-1.10135025293000e+05	 1.260858	       -0.09	      0.8	  -110135.12	      0.8	       -0.09	      0.8	        6.17	      5.4	        0.37	      0.7	 0.57582	 0.0012	 0.16762	 0.0012	 0.21612	 0.0014	  0.0	       6.05034	      49.82002	        0.00	  -110.200	 71.5	2455408.75886	 -3.46064	 -3.46024	  0.000	    	 8.79550e-02	-2.01780e-02	 0.856662	-1.80611e-01	 0.981107	 0.51	 900.0006	       6.24	      5.48	2010-07-31T05:57:00	K5 	085.C-0019(A) 	LoCurto         	HARPS_ech_obs_all	HARPS_ech_obs_objA      	STAR_DARK_K5           	 1.085304796416725431e-05	 1.070607208337652386e-06	1	0
+  164440	HD189987      	300.776260	 -6.287640	2455427.7138596	 1.01640e-01	  1.754410	-1.10136092243000e+05	 2.158139	        0.20	      1.5	  -110135.56	      1.9	        0.20	      1.5	        1.31	     12.5	        2.44	      1.3	 0.57179	 0.0023	 0.17169	 0.0024	 0.22552	 0.0029	  0.0	       6.03187	      49.93908	        0.01	  -110.200	 39.9	2455427.71385	-12.30880	-12.30843	  0.000	    	 8.88370e-02	-5.08770e-02	 0.856658	 4.46168e-01	 0.981102	 0.49	 300.0003	       1.32	     12.54	2010-08-19T04:58:06	K5 	085.C-0019(A) 	LoCurto         	HARPS_ech_obs_all	HARPS_ech_obs_objA      	STAR_DARK_K5           	 1.477329342737475496e-05	 1.543626823245872200e-06	1	0
+  164441	HD189987      	300.776260	 -6.287640	2455443.6713537	-1.98985e+00	  1.503679	-1.10135897174000e+05	 1.838847	       -2.90	      1.3	  -110136.69	      1.6	       -2.90	      1.3	      -12.40	     14.0	        2.04	      1.4	 0.56725	 0.0019	 0.16931	 0.0020	 0.21517	 0.0024	  0.0	       6.05090	      49.90170	        0.01	  -110.200	 46.0	2455443.67135	-18.86963	-18.86933	  0.000	    	 8.95790e-02	-1.06081e+00	 0.686408	-8.84925e-01	 0.954068	 0.48	 300.7005	     -12.46	     14.03	2010-09-04T03:58:07	K5 	085.C-0019(A) 	LoCurto         	HARPS_ech_obs_all	HARPS_ech_obs_objA      	STAR_DARK_K5           	 1.621917244350946008e-04	 2.055160471833144490e-03	1	0
+  164442	HD189987      	300.776260	 -6.287640	2455460.6615887	-7.70907e+00	  2.765158	-1.10144493744000e+05	 3.595238	       -7.85	      2.6	  -110144.78	      3.5	       -7.85	      2.6	       28.57	     23.6	       36.06	      3.1	 0.57552	 0.0035	 0.20169	 0.0044	 0.25086	 0.0053	  0.0	       6.03754	      47.69937	        0.02	  -110.200	 26.5	2455460.66159	-24.50035	-24.50013	  0.000	    	 9.03700e-02	-2.89810e-01	 0.856659	-3.74252e-01	 0.981104	 0.49	 900.0005	      28.66	     23.53	2010-09-21T03:40:52	K5 	085.C-0019(A) 	LoCurto         	HARPS_ech_obs_all	HARPS_ech_obs_objA      	STAR_DARK_K5           	 2.787063988498552608e-05	 1.338790541733008644e-06	1	0
+

@@ -1,0 +1,1174 @@
+{
+  "parameters": [
+    {
+      "variableName": "rv_id",
+      "variableNumber": 1,
+      "label": "RV ID",
+      "group": "Identifier",
+      "description": "Unique identifier for RV measurement",
+      "unit": "",
+      "stringValues": [
+        "external7045",
+        "external7046",
+        "external7047"
+      ]
+    },
+    {
+      "variableName": "rjd",
+      "variableNumber": 2,
+      "label": "RJD",
+      "group": "Time",
+      "description": "Barycentric reduced Julian date of the observation",
+      "unit": "RJD",
+      "doubleValues": [
+        54461.41624,
+        54463.35875,
+        54464.3168
+      ]
+    },
+    {
+      "variableName": "texp",
+      "variableNumber": 3,
+      "label": "Texp",
+      "group": "Time",
+      "description": "Exposure Time",
+      "unit": "S",
+      "doubleValues": [
+        "NaN",
+        "NaN",
+        "NaN"
+      ]
+    },
+    {
+      "variableName": "cal_berv",
+      "variableNumber": 4,
+      "label": "Berv",
+      "group": "Kinematics",
+      "description": "Barycentric Earth Radial Velocity",
+      "unit": "KMPS",
+      "doubleValues": [
+        "NaN",
+        "NaN",
+        "NaN"
+      ]
+    },
+    {
+      "variableName": "cal_drift_noise",
+      "variableNumber": 5,
+      "label": "Cal drift noise",
+      "group": "Kinematics",
+      "description": "Spectrograph Drift Calibration Noise",
+      "unit": "MPS",
+      "doubleValues": [
+        "NaN",
+        "NaN",
+        "NaN"
+      ]
+    },
+    {
+      "variableName": "cal_drift_rv",
+      "variableNumber": 6,
+      "label": "Drift Used",
+      "group": "Kinematics",
+      "description": "Drift Used",
+      "unit": "MPS",
+      "doubleValues": [
+        "NaN",
+        "NaN",
+        "NaN"
+      ]
+    },
+    {
+      "variableName": "cal_therror",
+      "variableNumber": 7,
+      "label": "Cal TH Error",
+      "group": "Kinematics",
+      "description": "Spectrograph Wavelength Calibration Error",
+      "unit": "MPS",
+      "doubleValues": [
+        "NaN",
+        "NaN",
+        "NaN"
+      ]
+    },
+    {
+      "variableName": "cal_thfile",
+      "variableNumber": 8,
+      "label": "TH File",
+      "group": "Calibration",
+      "description": "Filename of the ThAr calibration file used",
+      "unit": "",
+      "stringValues": [
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "variableName": "ccf_asym",
+      "variableNumber": 9,
+      "label": "CCF Asymetry",
+      "group": "CCF",
+      "description": "Asymetry of the CCF",
+      "unit": "",
+      "doubleValues": [
+        "NaN",
+        "NaN",
+        "NaN"
+      ]
+    },
+    {
+      "variableName": "ccf_bispan",
+      "variableNumber": 10,
+      "label": "CCF Bissector Span",
+      "group": "CCF",
+      "description": "Bisector Span of the CCF",
+      "unit": "MPS",
+      "doubleValues": [
+        23.03,
+        23.51,
+        22.9
+      ]
+    },
+    {
+      "variableName": "ccf_bispan_err",
+      "variableNumber": 11,
+      "label": "CCF Bissector Span Error",
+      "group": "CCF",
+      "description": "Uncertainty on the Bisector Span",
+      "unit": "MPS",
+      "doubleValues": [
+        "NaN",
+        "NaN",
+        "NaN"
+      ]
+    },
+    {
+      "variableName": "ccf_contrast",
+      "variableNumber": 12,
+      "label": "CCF Contrast",
+      "group": "CCF",
+      "description": "Contrast of the CCF",
+      "unit": "",
+      "doubleValues": [
+        "NaN",
+        "NaN",
+        "NaN"
+      ]
+    },
+    {
+      "variableName": "ccf_contrast_err",
+      "variableNumber": 13,
+      "label": "CCF Contrast Error",
+      "group": "CCF",
+      "description": "Uncertainty on the CCF Contrast",
+      "unit": "",
+      "doubleValues": [
+        "NaN",
+        "NaN",
+        "NaN"
+      ]
+    },
+    {
+      "variableName": "ccf_ew",
+      "variableNumber": 14,
+      "label": "CCF Equivalent Width",
+      "group": "",
+      "description": "Equivalent Width of the CCF (calculated from FHWM * Contrast)",
+      "unit": "",
+      "doubleValues": [
+        "NaN",
+        "NaN",
+        "NaN"
+      ]
+    },
+    {
+      "variableName": "ccf_mask",
+      "variableNumber": 15,
+      "label": "CCF Mask",
+      "group": "CCF",
+      "description": "Mask used for CCF computation",
+      "unit": "",
+      "stringValues": [
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "variableName": "ccf_fwhm",
+      "variableNumber": 16,
+      "label": "CCF FWHM",
+      "group": "CCF",
+      "description": "Full Width at Half Maximum of the CCF",
+      "unit": "MPS",
+      "doubleValues": [
+        11.69,
+        11.68,
+        11.7
+      ]
+    },
+    {
+      "variableName": "ccf_fwhm_err",
+      "variableNumber": 17,
+      "label": "CCF FWHM Error",
+      "group": "CCF",
+      "description": "Uncertainty on the CCF FWHM",
+      "unit": "MPS",
+      "doubleValues": [
+        "NaN",
+        "NaN",
+        "NaN"
+      ]
+    },
+    {
+      "variableName": "ccf_noise",
+      "variableNumber": 18,
+      "label": "CCF Noise",
+      "group": "CCF",
+      "description": "Noise in the CCF",
+      "unit": "",
+      "doubleValues": [
+        "NaN",
+        "NaN",
+        "NaN"
+      ]
+    },
+    {
+      "variableName": "rv",
+      "variableNumber": 19,
+      "label": "RV",
+      "group": "Kinematics",
+      "description": "Radial Velocity",
+      "unit": "MPS",
+      "doubleValues": [
+        -10063.5,
+        -10034.6,
+        -10075.2
+      ]
+    },
+    {
+      "variableName": "rv_err",
+      "variableNumber": 20,
+      "label": "RV Error",
+      "group": "Kinematics",
+      "description": "Uncertainty on the Radial Velocity",
+      "unit": "MPS",
+      "doubleValues": [
+        6.491,
+        3.327,
+        7.101
+      ]
+    },
+    {
+      "variableName": "ins_mode",
+      "variableNumber": 21,
+      "label": "Instrument Mode",
+      "group": "Other",
+      "description": "Mode of the instrument during observation",
+      "unit": "",
+      "stringValues": [
+        "HR",
+        "HR",
+        "HR"
+      ]
+    },
+    {
+      "variableName": "drs_qc",
+      "variableNumber": 22,
+      "label": "DRS Quality Check",
+      "group": "Flags",
+      "description": "Whether the DRS quality check was passed",
+      "unit": "",
+      "boolValues": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "variableName": "cal_thar_lamp_offset_ar",
+      "variableNumber": 23,
+      "label": "ThAr Lamp Offset AR",
+      "group": "Calibration",
+      "description": "ThAr Lamp Offset",
+      "unit": "MPS",
+      "doubleValues": [
+        "NaN",
+        "NaN",
+        "NaN"
+      ]
+    },
+    {
+      "variableName": "cal_thar_lamp_offset_ar1",
+      "variableNumber": 24,
+      "label": "ThAr Lamp Offset AR1",
+      "group": "Calibration",
+      "description": "ThAr Lamp Offset 1",
+      "unit": "MPS",
+      "doubleValues": [
+        "NaN",
+        "NaN",
+        "NaN"
+      ]
+    },
+    {
+      "variableName": "cal_thar_lamp_offset_ar2",
+      "variableNumber": 25,
+      "label": "ThAr Lamp Offset AR2",
+      "group": "Calibration",
+      "description": "ThAr Lamp Offset 2",
+      "unit": "MPS",
+      "doubleValues": [
+        "NaN",
+        "NaN",
+        "NaN"
+      ]
+    },
+    {
+      "variableName": "spectro_sn10",
+      "variableNumber": 26,
+      "label": "S/N 10",
+      "group": "Quality",
+      "description": "Signal to Noise ratio at order 10",
+      "unit": "",
+      "doubleValues": [
+        "NaN",
+        "NaN",
+        "NaN"
+      ]
+    },
+    {
+      "variableName": "spectro_sn20",
+      "variableNumber": 27,
+      "label": "S/N 20",
+      "group": "Quality",
+      "description": "Signal to Noise ratio at order 20",
+      "unit": "",
+      "doubleValues": [
+        "NaN",
+        "NaN",
+        "NaN"
+      ]
+    },
+    {
+      "variableName": "spectro_sn30",
+      "variableNumber": 28,
+      "label": "S/N 30",
+      "group": "Quality",
+      "description": "Signal to Noise ratio at order 30",
+      "unit": "",
+      "doubleValues": [
+        "NaN",
+        "NaN",
+        "NaN"
+      ]
+    },
+    {
+      "variableName": "spectro_sn40",
+      "variableNumber": 29,
+      "label": "S/N 40",
+      "group": "Quality",
+      "description": "Signal to Noise ratio at order 40",
+      "unit": "",
+      "doubleValues": [
+        "NaN",
+        "NaN",
+        "NaN"
+      ]
+    },
+    {
+      "variableName": "spectro_sn50",
+      "variableNumber": 30,
+      "label": "S/N 50",
+      "group": "Quality",
+      "description": "Signal to Noise ratio at order 50",
+      "unit": "",
+      "doubleValues": [
+        "NaN",
+        "NaN",
+        "NaN"
+      ]
+    },
+    {
+      "variableName": "spectro_sn60",
+      "variableNumber": 31,
+      "label": "S/N 60",
+      "group": "Quality",
+      "description": "Signal to Noise ratio at order 60",
+      "unit": "",
+      "doubleValues": [
+        "NaN",
+        "NaN",
+        "NaN"
+      ]
+    },
+    {
+      "variableName": "spectro_halpha",
+      "variableNumber": 32,
+      "label": "Halpha Index",
+      "group": "Activity (Halpha)",
+      "description": "Halpha activity index",
+      "unit": "",
+      "doubleValues": [
+        "NaN",
+        "NaN",
+        "NaN"
+      ]
+    },
+    {
+      "variableName": "spectro_halpha_err",
+      "variableNumber": 33,
+      "label": "Halpha Index Error",
+      "group": "Activity (Halpha)",
+      "description": "Uncertainty on Halpha activity index",
+      "unit": "",
+      "doubleValues": [
+        "NaN",
+        "NaN",
+        "NaN"
+      ]
+    },
+    {
+      "variableName": "spectro_halpha_flx_h",
+      "variableNumber": 34,
+      "label": "Halpha Flux H",
+      "group": "Activity (Halpha)",
+      "description": "Halpha flux in the H window",
+      "unit": "",
+      "doubleValues": [
+        "NaN",
+        "NaN",
+        "NaN"
+      ]
+    },
+    {
+      "variableName": "spectro_halpha_flx_h_err",
+      "variableNumber": 35,
+      "label": "Halpha Flux H Error",
+      "group": "Activity (Halpha)",
+      "description": "Uncertainty on Halpha flux in the H window",
+      "unit": "",
+      "doubleValues": [
+        "NaN",
+        "NaN",
+        "NaN"
+      ]
+    },
+    {
+      "variableName": "spectro_halpha_flx_r1",
+      "variableNumber": 36,
+      "label": "Halpha Flux R1",
+      "group": "Activity (Halpha)",
+      "description": "Halpha flux in the R1 window",
+      "unit": "",
+      "doubleValues": [
+        "NaN",
+        "NaN",
+        "NaN"
+      ]
+    },
+    {
+      "variableName": "spectro_halpha_flx_r1_err",
+      "variableNumber": 37,
+      "label": "Halpha Flux R1 Error",
+      "group": "Activity (Halpha)",
+      "description": "Uncertainty on Halpha flux in the R1 window",
+      "unit": "",
+      "doubleValues": [
+        "NaN",
+        "NaN",
+        "NaN"
+      ]
+    },
+    {
+      "variableName": "spectro_halpha_flx_r2",
+      "variableNumber": 38,
+      "label": "Halpha Flux R2",
+      "group": "Activity (Halpha)",
+      "description": "Halpha flux in the R2 window",
+      "unit": "",
+      "doubleValues": [
+        "NaN",
+        "NaN",
+        "NaN"
+      ]
+    },
+    {
+      "variableName": "spectro_halpha_flx_r2_err",
+      "variableNumber": 39,
+      "label": "Halpha Flux R2 Error",
+      "group": "Activity (Halpha)",
+      "description": "Uncertainty on Halpha flux in the R2 window",
+      "unit": "",
+      "doubleValues": [
+        "NaN",
+        "NaN",
+        "NaN"
+      ]
+    },
+    {
+      "variableName": "spectro_na",
+      "variableNumber": 40,
+      "label": "Na Index",
+      "group": "Activity (Sodium)",
+      "description": "Sodium activity index",
+      "unit": "",
+      "doubleValues": [
+        "NaN",
+        "NaN",
+        "NaN"
+      ]
+    },
+    {
+      "variableName": "spectro_na_err",
+      "variableNumber": 41,
+      "label": "Na Index Error",
+      "group": "Activity (Sodium)",
+      "description": "Uncertainty on Sodium activity index",
+      "unit": "",
+      "doubleValues": [
+        "NaN",
+        "NaN",
+        "NaN"
+      ]
+    },
+    {
+      "variableName": "spectro_na_flx_d1",
+      "variableNumber": 42,
+      "label": "Na Flux D1",
+      "group": "Activity (Sodium)",
+      "description": "Sodium flux in the D1 window",
+      "unit": "",
+      "doubleValues": [
+        "NaN",
+        "NaN",
+        "NaN"
+      ]
+    },
+    {
+      "variableName": "spectro_na_flx_d1_err",
+      "variableNumber": 43,
+      "label": "Na Flux D1 Error",
+      "group": "Activity (Sodium)",
+      "description": "Uncertainty on Sodium flux in the D1 window",
+      "unit": "",
+      "doubleValues": [
+        "NaN",
+        "NaN",
+        "NaN"
+      ]
+    },
+    {
+      "variableName": "spectro_na_flx_d2",
+      "variableNumber": 44,
+      "label": "Na Flux D2",
+      "group": "Activity (Sodium)",
+      "description": "Sodium flux in the D2 window",
+      "unit": "",
+      "doubleValues": [
+        "NaN",
+        "NaN",
+        "NaN"
+      ]
+    },
+    {
+      "variableName": "spectro_na_flx_d2_err",
+      "variableNumber": 45,
+      "label": "Na Flux D2 Error",
+      "group": "Activity (Sodium)",
+      "description": "Uncertainty on Sodium flux in the D2 window",
+      "unit": "",
+      "doubleValues": [
+        "NaN",
+        "NaN",
+        "NaN"
+      ]
+    },
+    {
+      "variableName": "spectro_na_flx_r1",
+      "variableNumber": 46,
+      "label": "Na Flux R1",
+      "group": "Activity (Sodium)",
+      "description": "Sodium flux in the R1 window",
+      "unit": "",
+      "doubleValues": [
+        "NaN",
+        "NaN",
+        "NaN"
+      ]
+    },
+    {
+      "variableName": "spectro_na_flx_r1_err",
+      "variableNumber": 47,
+      "label": "Na Flux R1 Error",
+      "group": "Activity (Sodium)",
+      "description": "Uncertainty on Sodium flux in the R1 window",
+      "unit": "",
+      "doubleValues": [
+        "NaN",
+        "NaN",
+        "NaN"
+      ]
+    },
+    {
+      "variableName": "spectro_na_flx_r2",
+      "variableNumber": 48,
+      "label": "Na Flux R2",
+      "group": "Activity (Sodium)",
+      "description": "Sodium flux in the R2 window",
+      "unit": "",
+      "doubleValues": [
+        "NaN",
+        "NaN",
+        "NaN"
+      ]
+    },
+    {
+      "variableName": "spectro_na_flx_r2_err",
+      "variableNumber": 49,
+      "label": "Na Flux R2 Error",
+      "group": "Activity (Sodium)",
+      "description": "Uncertainty on Sodium flux in the R2 window",
+      "unit": "",
+      "doubleValues": [
+        "NaN",
+        "NaN",
+        "NaN"
+      ]
+    },
+    {
+      "variableName": "spectro_ca",
+      "variableNumber": 50,
+      "label": "Ca Index",
+      "group": "Activity (Calcium)",
+      "description": "Calcium activity index",
+      "unit": "",
+      "doubleValues": [
+        "NaN",
+        "NaN",
+        "NaN"
+      ]
+    },
+    {
+      "variableName": "spectro_ca_err",
+      "variableNumber": 51,
+      "label": "Ca Index Error",
+      "group": "Activity (Calcium)",
+      "description": "Uncertainty on Calcium activity index",
+      "unit": "",
+      "doubleValues": [
+        "NaN",
+        "NaN",
+        "NaN"
+      ]
+    },
+    {
+      "variableName": "spectro_ca_flx_k",
+      "variableNumber": 52,
+      "label": "Ca Flux K",
+      "group": "Activity (Calcium)",
+      "description": "Calcium flux in the K window",
+      "unit": "",
+      "doubleValues": [
+        "NaN",
+        "NaN",
+        "NaN"
+      ]
+    },
+    {
+      "variableName": "spectro_ca_flx_k_err",
+      "variableNumber": 53,
+      "label": "Ca Flux K Error",
+      "group": "Activity (Calcium)",
+      "description": "Uncertainty on Calcium flux in the K window",
+      "unit": "",
+      "doubleValues": [
+        "NaN",
+        "NaN",
+        "NaN"
+      ]
+    },
+    {
+      "variableName": "spectro_ca_flx_h",
+      "variableNumber": 54,
+      "label": "Ca Flux H",
+      "group": "Activity (Calcium)",
+      "description": "Calcium flux in the H window",
+      "unit": "",
+      "doubleValues": [
+        "NaN",
+        "NaN",
+        "NaN"
+      ]
+    },
+    {
+      "variableName": "spectro_ca_flx_h_err",
+      "variableNumber": 55,
+      "label": "Ca Flux H Error",
+      "group": "Activity (Calcium)",
+      "description": "Uncertainty on Calcium flux in the H window",
+      "unit": "",
+      "doubleValues": [
+        "NaN",
+        "NaN",
+        "NaN"
+      ]
+    },
+    {
+      "variableName": "spectro_ca_flx_r1",
+      "variableNumber": 56,
+      "label": "Ca Flux R1",
+      "group": "Activity (Calcium)",
+      "description": "Calcium flux in the R1 window",
+      "unit": "",
+      "doubleValues": [
+        "NaN",
+        "NaN",
+        "NaN"
+      ]
+    },
+    {
+      "variableName": "spectro_ca_flx_r1_err",
+      "variableNumber": 57,
+      "label": "Ca Flux R1 Error",
+      "group": "Activity (Calcium)",
+      "description": "Uncertainty on Calcium flux in the R1 window",
+      "unit": "",
+      "doubleValues": [
+        "NaN",
+        "NaN",
+        "NaN"
+      ]
+    },
+    {
+      "variableName": "spectro_ca_flx_r2",
+      "variableNumber": 58,
+      "label": "Ca Flux R2",
+      "group": "Activity (Calcium)",
+      "description": "Calcium flux in the R2 window",
+      "unit": "",
+      "doubleValues": [
+        "NaN",
+        "NaN",
+        "NaN"
+      ]
+    },
+    {
+      "variableName": "spectro_ca_flx_r2_err",
+      "variableNumber": 59,
+      "label": "Ca Flux R2 Error",
+      "group": "Activity (Calcium)",
+      "description": "Uncertainty on Calcium flux in the R2 window",
+      "unit": "",
+      "doubleValues": [
+        "NaN",
+        "NaN",
+        "NaN"
+      ]
+    },
+    {
+      "variableName": "spectro_smw",
+      "variableNumber": 60,
+      "label": "Mount Wilson S Index",
+      "group": "Activity (S and R'/HK)",
+      "description": "Mount Wilson S activity index",
+      "unit": "",
+      "doubleValues": [
+        "NaN",
+        "NaN",
+        "NaN"
+      ]
+    },
+    {
+      "variableName": "spectro_smw_err",
+      "variableNumber": 61,
+      "label": "Mount Wilson S Index Error",
+      "group": "Activity (S and R'/HK)",
+      "description": "Uncertainty on Mount Wilson S activity index",
+      "unit": "",
+      "doubleValues": [
+        "NaN",
+        "NaN",
+        "NaN"
+      ]
+    },
+    {
+      "variableName": "spectro_rhk",
+      "variableNumber": 62,
+      "label": "Log(R'/HK) Index",
+      "group": "Activity (S and R'/HK)",
+      "description": "Log(R'HK) activity index",
+      "unit": "",
+      "doubleValues": [
+        0.0625,
+        -0.0027,
+        0.0433
+      ]
+    },
+    {
+      "variableName": "spectro_rhk_err",
+      "variableNumber": 63,
+      "label": "Log(R'/HK) Index Error",
+      "group": "Activity (S and R'/HK)",
+      "description": "Uncertainty on Log(R'/HK) activity index",
+      "unit": "",
+      "doubleValues": [
+        "NaN",
+        "NaN",
+        "NaN"
+      ]
+    },
+    {
+      "variableName": "spectrum_id",
+      "variableNumber": 64,
+      "label": "Spectrum ID",
+      "group": "Raw Frame Info",
+      "description": "Unique identifier for each raw frame",
+      "unit": "",
+      "stringValues": [
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "variableName": "instrument_group",
+      "variableNumber": 65,
+      "label": "Instrument Group",
+      "group": "Raw Frame Info",
+      "description": "Intrument group of the instrument used for the observation (e.g. ESPRESSO for ESPRESSO18)",
+      "unit": "",
+      "stringValues": [
+        "SOPHIE",
+        "SOPHIE",
+        "SOPHIE"
+      ]
+    },
+    {
+      "variableName": "instrument_id",
+      "variableNumber": 66,
+      "label": "Instrument ID",
+      "group": "Raw Frame Info",
+      "description": "Unique identifier for the instrument used for the observation",
+      "unit": "",
+      "intValues": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "variableName": "instrument_name",
+      "variableNumber": 67,
+      "label": "Instrument Name",
+      "group": "Raw Frame Info",
+      "description": "Instrument used for the observation",
+      "unit": "",
+      "stringValues": [
+        "SOPHIE",
+        "SOPHIE",
+        "SOPHIE"
+      ]
+    },
+    {
+      "variableName": "target_id",
+      "variableNumber": 68,
+      "label": "Target ID",
+      "group": "Raw Frame Info",
+      "description": "Unique identifier for target",
+      "unit": "",
+      "intValues": [
+        10132,
+        10132,
+        10132
+      ]
+    },
+    {
+      "variableName": "target_catname",
+      "variableNumber": 69,
+      "label": "Target Name",
+      "group": "Raw Frame Info",
+      "description": "Name of the observed target",
+      "unit": "",
+      "stringValues": [
+        "HD 17591",
+        "HD 17591",
+        "HD 17591"
+      ]
+    },
+    {
+      "variableName": "ra_deg",
+      "variableNumber": 70,
+      "label": "RA (Deg)",
+      "group": "Raw Frame Info",
+      "description": "Right Ascension in decimal degrees",
+      "unit": "DEG",
+      "doubleValues": [
+        "NaN",
+        "NaN",
+        "NaN"
+      ]
+    },
+    {
+      "variableName": "dec_deg",
+      "variableNumber": 71,
+      "label": "Dec (Deg)",
+      "group": "Raw Frame Info",
+      "description": "Declination in signed decimal degrees",
+      "unit": "SDEG",
+      "doubleValues": [
+        "NaN",
+        "NaN",
+        "NaN"
+      ]
+    },
+    {
+      "variableName": "pos",
+      "variableNumber": 72,
+      "label": "Coordinates",
+      "group": "Raw Frame Info",
+      "description": "Coordinates",
+      "unit": "DEG_SDEG",
+      "stringValues": [
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "variableName": "date_night",
+      "variableNumber": 73,
+      "label": "Date Night",
+      "group": "Raw Frame Info",
+      "description": "Date of the observing night (YYYY-MM-DD)",
+      "unit": "",
+      "stringValues": [
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "variableName": "dpr_catg",
+      "variableNumber": 74,
+      "label": "DPR Category",
+      "group": "Raw Frame Info",
+      "description": "DPR Category",
+      "unit": "",
+      "stringValues": [
+        "SCIENCE",
+        "SCIENCE",
+        "SCIENCE"
+      ]
+    },
+    {
+      "variableName": "dpr_type",
+      "variableNumber": 75,
+      "label": "DPR Type",
+      "group": "Raw Frame Info",
+      "description": "DPR Type",
+      "unit": "",
+      "stringValues": [
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "variableName": "program_id",
+      "variableNumber": 76,
+      "label": "Program ID",
+      "group": "Raw Frame Info",
+      "description": "Unique identifier for the observing program",
+      "unit": "",
+      "intValues": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "variableName": "program_code",
+      "variableNumber": 77,
+      "label": "Program Name (raw)",
+      "group": "Raw Frame Info",
+      "description": "Name of the observing program from FITS header",
+      "unit": "",
+      "stringValues": [
+        "PUB",
+        "PUB",
+        "PUB"
+      ]
+    },
+    {
+      "variableName": "pub_reference",
+      "variableNumber": 78,
+      "label": "Reference",
+      "group": "",
+      "description": "Publication Reference",
+      "unit": "",
+      "stringValues": [
+        "SOPHIE DRS 3.1 (HR)",
+        "SOPHIE DRS 3.1 (HR)",
+        "SOPHIE DRS 3.1 (HR)"
+      ]
+    },
+    {
+      "variableName": "pub_bibcode",
+      "variableNumber": 79,
+      "label": "Bibcode",
+      "group": "",
+      "description": "Publication Bibcode",
+      "unit": "",
+      "stringValues": [
+        "HR  DRS-3.1 ",
+        "HR  DRS-3.1 ",
+        "HR  DRS-3.1 "
+      ]
+    },
+    {
+      "variableName": "file_rootname",
+      "variableNumber": 80,
+      "label": "File Rootname",
+      "group": "File",
+      "description": "Path to raw spectroscopy file relative to instrument data directory",
+      "unit": "",
+      "stringValues": [
+        "DRS_3.1_HR/HD17591.rdb",
+        "DRS_3.1_HR/HD17591.rdb",
+        "DRS_3.1_HR/HD17591.rdb"
+      ]
+    },
+    {
+      "variableName": "status_public",
+      "variableNumber": 81,
+      "label": "Is Public",
+      "group": "Raw Frame Info",
+      "description": "Whether the data is publicly available",
+      "unit": "",
+      "boolValues": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "variableName": "drs_id",
+      "variableNumber": 82,
+      "label": "DRS Id",
+      "group": "DRS and Source Product Info",
+      "description": "Internal ID of a given DRS version",
+      "unit": "",
+      "intValues": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "variableName": "rv_extraction_method",
+      "variableNumber": 83,
+      "label": "DRS RV Extraction Method",
+      "group": "DRS and Source Product Info",
+      "description": "Method used by the DRS for radial velocity extraction",
+      "unit": "",
+      "stringValues": [
+        "PUB",
+        "PUB",
+        "PUB"
+      ]
+    },
+    {
+      "variableName": "version_major",
+      "variableNumber": 84,
+      "label": "DRS Major Version",
+      "group": "DRS and Source Product Info",
+      "description": "Major version of the DRS software",
+      "unit": "",
+      "intValues": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "variableName": "version_minor",
+      "variableNumber": 85,
+      "label": "DRS Minor Version",
+      "group": "DRS and Source Product Info",
+      "description": "Minor version of the DRS software",
+      "unit": "",
+      "intValues": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "variableName": "version_patch",
+      "variableNumber": 86,
+      "label": "DRS Patch Version",
+      "group": "DRS and Source Product Info",
+      "description": "Patch version of the DRS software",
+      "unit": "",
+      "intValues": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "variableName": "source_product_id",
+      "variableNumber": 87,
+      "label": "Source Product ID",
+      "group": "DRS and Source Product Info",
+      "description": "ID of the file from which the RV was extracted",
+      "unit": "",
+      "stringValues": [
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "variableName": "source_product_file_ext",
+      "variableNumber": 88,
+      "label": "Source Product File Extension",
+      "group": "DRS and Source Product Info",
+      "description": "File extension of the file from which the RV was extracted",
+      "unit": "",
+      "stringValues": [
+        "PUB",
+        "PUB",
+        "PUB"
+      ]
+    },
+    {
+      "variableName": "source_product_file_rootname",
+      "variableNumber": 89,
+      "label": "Source Product File Rootname",
+      "group": "DRS and Source Product Info",
+      "description": "File path to the file from which the RV was extracted",
+      "unit": "",
+      "stringValues": [
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "variableName": "is_latest_drs",
+      "variableNumber": 90,
+      "label": "Is Latest DRS",
+      "group": "DRS and Source Product Info",
+      "description": "Wheather the DRS (DRS-3.3.10, DRS-3.3.1, etc.) used for this RV is the latest for this instrument (HARPS, ESPRESSO, etc.) and rv extraction method (CCF, SBART, ANTARESS, etc.)",
+      "unit": "",
+      "boolValues": [
+        true,
+        true,
+        true
+      ]
+    }
+  ]
+}

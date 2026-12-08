@@ -1,0 +1,86 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-02T20:01:52 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-02T20:01:52	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FA%2BA%2F683%2FA125%2Ftable4&Target=HD17591&-out=%2A%2A&-out.max=500	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+
+#RESOURCE=yCat_36830125
+#Name: J/A+A/683/A125
+#Title: HARPS radial velocity database (Perdelwitz+, 2024)
+#INFO	ivoid=ivo://cds.vizier/j/a+a/683/a125	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/a+a/683/a125	    IVOID of underlying data collection
+#INFO	creator=Perdelwitz V.	    First author or institution
+#INFO	cites=bibcode:2024A&A...683A.125P	    Article or Data origin sources
+#INFO	journal=A&A	    Journal name
+#INFO	original_date=2024	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/683/A125	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.36830125	    Dataset identifier that can be used for citation
+#INFO	publication_date=2026-04-20	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_A_A_683_A125_table4:
+#Name: J/A+A/683/A125/table4
+#Title: Individual radial velocity measurements and auxiliary data for all targets (corrected version, 20-Apr-2026)
+#Column	recno	(I8)	Record number assigned by the VizieR team. Should Not be used for identification.	[ucd=meta.record]
+#Column	Target	(a14)	Target name (target)	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(F10.6)	? Righ ascension (J2000) (ra)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F10.6)	? Declination (dec)	[ucd=pos.eq.dec;meta.main]
+#Column	BJD	(F15.7)	Barycentric Lunian date (BJD)	[ucd=time.epoch]
+#Column	DRVmlcnzp	(D12.5)	? Differential RV from SERVAL corrected for BERV, SA, drift, NZP, NZPdrift, -pre and -post calculated separately) (RV_mlc_nzp)	[ucd=phys.veloc;arith.diff]
+#Column	e_DRVmlcnzp	(F10.6)	? Differential radial velocity error (e_RV_mlc_nzp)	[ucd=stat.error]
+#Column	RVdrsnzp	(D21.14)	? Radial velocity from DRS corrected for BERV, SA, drift, NZP, NZPdrift, corrected, -pre and -post calculated separately) (RV_drs_nzp)	[ucd=phys.veloc;pos.heliocentric]
+#Column	e_RVdrsnzp	(F9.6)	? Radial velocity error error (e_RV_drs_nzp)	[ucd=stat.error]
+#Column	DRVmlc	(F12.2)	Differential RV from SERVAL corrected for BERV, SA, drift, (non-NZP corrected), -pre and -post calculated separately (RV_mlc)	[ucd=phys.veloc;arith.diff]
+#Column	e_DRVmlc	(F9.1)	? Differential SERVAL radial velocity error (e_RV_mlc)	[ucd=stat.error]
+#Column	RVdrs	(F12.2)	? RV from DRS corrected for BERV, SA, drift, (non-NZP corrected), -pre and -post calculated separately) (RV_drs)	[ucd=phys.veloc;pos.heliocentric]
+#Column	e_RVdrs	(F9.1)	? DRS radial velocity error error (e_RV_drs)	[ucd=stat.error]
+#Column	DRVmlcj	(F12.2)	Differential RV from SERVAL corrected for BERV, SA, drift, (non-NZP corrected, joint RV calculation with -pre and -post fibre upgrade data) (RV_mlc_j)	[ucd=phys.veloc;arith.diff]
+#Column	e_DRVmlcj	(F9.1)	? Differential radial velocity error (e_RV_mlc_j)	[ucd=stat.error]
+#Column	CRX	(F12.2)	Chromatic index from SERVAL (CRX)	[ucd=spect.index]
+#Column	e_CRX	(F9.1)	Chromatic index error (e_CRX)	[ucd=stat.error]
+#Column	dLW	(F12.2)	Differential line width from SERVAL (dLW)	[ucd=spect.line.width]
+#Column	e_dLW	(F9.1)	Differential line width error (e_dLW)	[ucd=stat.error]
+#Column	Halpha	(F8.5)	Halpha index from SERVAL (Halpha)	[ucd=spect.index]
+#Column	e_Halpha	(F7.4)	Halpha index error (e_Halpha)	[ucd=stat.error;spect.line]
+#Column	NaD1	(F8.5)	NaD1 index (NaD1)	[ucd=spect.index]
+#Column	e_NaD1	(F7.4)	[] NaD1 index error (e_NaD1)	[ucd=stat.error]
+#Column	NaD2	(F8.5)	NaD2 index (NaD2)	[ucd=spect.index]
+#Column	e_NaD2	(F7.4)	[] NaD2 index error (e_NaD2)	[ucd=stat.error]
+#Column	Flag	(F5.1)	[0/128] SERVAL flag bitwise flag (f_RV) (1)	[ucd=meta.code.error]
+#Column	FWHMDRS	(F14.5)	? Full width half maximum from DRS (FWHM_DRS)	[ucd=spect.line.width]
+#Column	Contrast	(F14.5)	? Constrast from DRS (CONTRAST_DRS)	[ucd=phot.flux;arith.ratio]
+#Column	BIS	(F12.2)	? Bisector span measurement from DRS (BIS)	[ucd=phys.veloc]
+#Column	RVguess	(F10.3)	? User guess for absolute RV from DRS (RVGUESS)	[ucd=phys.veloc]
+#Column	SNRDRS	(F5.1)	Signal-to-noise ratio in order 55 from DRS (SNR_DRS)	[ucd=stat.snr]
+#Column	BJDDRS	(F13.5)	Barycentric Julian date from DRS (BJD_DRS)	[ucd=time.epoch]
+#Column	BERV	(F9.5)	Barycentric Earth radial velocity (BERV)	[ucd=spect.dopplerVeloc;pos.eop;pos.earth]
+#Column	BERVDRS	(F9.5)	Barycentric Earth radial velocity from DRS (BERV_DRS)	[ucd=phys.veloc;pos.barycenter]
+#Column	DRIFT	(F7.3)	? Drift measure (DRIFT)	[ucd=stat.fit.param]
+#Column	e_DRIFT	(F4.1)	? Drift measure error (e_DRIFT)	[ucd=stat.error]
+#Column	SA	(D12.5)	? Contribution from secular acceleration (SA)	[ucd=stat.fit.param]
+#Column	NZPmlc	(D12.5)	? NZP for BJD (NZP_mlc)	[ucd=stat.fit.param]
+#Column	dNZPmlc	(F9.6)	? Contribution from intra-night systematics (dNZP_mlc)	[ucd=stat.fit.param]
+#Column	NZPdrs	(D12.5)	? NZP for DRS (NZP_drs)	[ucd=stat.fit.param]
+#Column	dNZPdrs	(F9.6)	? Contribution from intra-night systematics (dNZP_drs)	[ucd=stat.fit.param]
+#Column	TMmean	(F5.2)	Flux weighted mean point (TMMEAN)	[ucd=stat.fit.param]
+#Column	ExpTime	(F9.4)	Exposure time (EXPTIME)	[ucd=time.duration;obs.exposure]
+#Column	MLCRX	(F11.2)	ML Chromatic index (Slope over logarithmic wavelength) (MLCRX)	[ucd=spect.index]
+#Column	e_MLCRX	(F10.2)	? ML Chromatic index error (E_MLCRX)	[ucd=stat.error]
+#Column	TimeId	(A19)	Identifier for file (TIMEID)	[ucd=time.epoch]
+#Column	Mask	(A3)	DRS MASK for CCF (MASK)	[ucd=stat.fit.param]
+#Column	ProgID	(A14)	Program ID (PROGID)	[ucd=meta.id;obs]
+#Column	ProgPI	(a16)	Program PI name (PROGPI)	[ucd=obs.observer]
+#Column	OBHAB	(A17)	HARPS template (OBHAB)	[ucd=meta.code]
+#Column	THARFP	(a24)	THAR False alarm (THAR_FP)	[ucd=stat.fit.param]
+#Column	DPRTYPE	(a23)	DPR type (DPR_TYPE)	[ucd=stat.fit.param]
+#Column	RHKp	(D25.18)	? Relative chromospheric emission in the CaII H&K lines (RHKp)	[ucd=phot.flux;arith.ratio]
+#Column	e_RHKp	(D25.18)	[]? Relative chromospheric emission in the CaII H&K lines error (dRHKp)	[ucd=stat.error]
+#Column	vsinflag	(I1)	[0/2]? vsini flag (sourceflag) (G1)	[ucd=meta.code]
+#Column	metflag	(I1)	[0/1]? Metallicity flag (vsinflag) (G2)	[ucd=meta.code]

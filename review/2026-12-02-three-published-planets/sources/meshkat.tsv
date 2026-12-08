@@ -1,0 +1,77 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-02T20:03:34 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-02T20:03:34	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FAJ%2F154%2F245&-c=96.8361004+-33.114012&-c.rs=20&-out=%2A%2A&-out.max=60	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+#INFO	-c=096.836100-33.114012,rs=20.	
+#Constraint -out.max=60
+
+#RESOURCE=yCat_51540245
+#Name: J/AJ/154/245
+#Title: Imaging survey of Spitzer-detected debris disks (Meshkat+, 2017)
+#INFO	ivoid=ivo://cds.vizier/j/aj/154/245	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/aj/154/245	    IVOID of underlying data collection
+#INFO	creator=Meshkat T.	    First author or institution
+#INFO	cites=bibcode:2017AJ....154..245M	    Article or Data origin sources
+#INFO	journal=AJ	    Journal name
+#INFO	original_date=2017	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/AJ/154/245	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.51540245	    Dataset identifier that can be used for citation
+#INFO	publication_date=2018-10-05	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_AJ_154_245_table3:
+#Name: J/AJ/154/245/table3
+#Title: Properties of our debris disk sample
+#Column	_r	(F6.3)	Distance from center (06 27 20.664-33 06 50.44)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	recno	(I8)	Record number assigned by the VizieR team. Should Not be used for identification.	[ucd=meta.record]
+#Column	ID	(a23)	Target identifier	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(A12)	Hour of Right Ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A12)	Degree of Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	SpType	(a6)	MK spectral type	[ucd=src.spType]
+#Column	Dist	(F5.1)	[3.2/472] Distance	[ucd=pos.distance;pos.heliocentric]
+#Column	e_Dist	(F4.1)	[1/19] Uncertainty in Dist	[ucd=stat.error]
+#Column	Age	(F6.1)	[4.5/6000] Age	[ucd=time.age]
+#Column	E_Age	(F6.1)	[0.5/9400] Upper uncertainty in Age	[ucd=stat.error;stat.max]
+#Column	e_Age	(F6.1)	[0.5/4140] Lower uncertainty in Age	[ucd=stat.error;stat.min]
+#Column	r_Age	(A4)	Reference for Age (not in Table 7) (1)	[ucd=meta.ref;pos.frame]
+#Column	n_Age	(a5)	Age determination method (not in Table 7) (2)	[ucd=meta.note]
+#Column	Assoc	(A3)	Association identifier (not in Table 7) (3)	[ucd=meta.id.parent]
+#Column	Vmag	(F5.2)	[1.16/15.23] Apparent V band magnitude	[ucd=phot.mag;em.opt.V]
+#Column	e_Vmag	(F5.2)	[0/0.2] Uncertainty in Vmag	[ucd=stat.error;phot.mag;em.opt.V]
+#Column	Hmag	(F6.3)	[1.16/11.96] Apparent H band magnitude	[ucd=phot.mag;em.IR.H]
+#Column	e_Hmag	(F5.2)	[0.01/8.89] Uncertainty in Hmag	[ucd=stat.error;phot.mag;em.IR.H]
+#Column	Survey	(a12)	Survey identifier (1)	[ucd=meta.id]
+#Column	Simbad	(a6)	Simbad column added by the CDS	[ucd=meta.ref.url]
+_r	recno	ID	RAJ2000	DEJ2000	SpType	Dist	e_Dist	Age	E_Age	e_Age	r_Age	n_Age	Assoc	Vmag	e_Vmag	Hmag	e_Hmag	Survey	Simbad
+arcsec	 	 	"h:m:s"	"d:m:s"	 	pc	pc	Myr	Myr	Myr	 	 	 	mag	mag	mag	mag	 	
+------	--------	-----------------------	------------	------------	------	-----	----	------	------	------	----	-----	---	-----	-----	------	-----	------------	------
+ 0.017	      48	HIP30729               	06 27 20.664	-33 06 50.46	G5V   	 44.6	 1.0	4460.0	3000.0	3290.0	C11 	2,7  	-  	 8.39	 0.01	 8.390	 0.01	TW - VLT    	Simbad
+
+#Table	J_AJ_154_245_table7:
+#Name: J/AJ/154/245/table7
+#Title: Properties of the disk-free control sample
+#Column	_r	(F6.3)	Distance from center (06 27 20.664-33 06 50.44)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	recno	(I8)	Record number assigned by the VizieR team. Should Not be used for identification.	[ucd=meta.record]
+#Column	ID	(a23)	Target identifier	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(A12)	Hour of Right Ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A12)	Degree of Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	SpType	(a6)	MK spectral type	[ucd=src.spType]
+#Column	Dist	(F5.1)	[3.2/472] Distance	[ucd=pos.distance;pos.heliocentric]
+#Column	e_Dist	(F4.1)	[1/19] Uncertainty in Dist	[ucd=stat.error]
+#Column	Age	(F6.1)	[4.5/6000] Age	[ucd=time.age]
+#Column	E_Age	(F6.1)	[0.5/9400] Upper uncertainty in Age	[ucd=stat.error;stat.max]
+#Column	e_Age	(F6.1)	[0.5/4140] Lower uncertainty in Age	[ucd=stat.error;stat.min]
+#Column	Vmag	(F5.2)	[1.16/15.23] Apparent V band magnitude	[ucd=phot.mag;em.opt.V]
+#Column	e_Vmag	(F5.2)	[0/0.2] Uncertainty in Vmag	[ucd=stat.error;phot.mag;em.opt.V]
+#Column	Hmag	(F6.3)	[1.16/11.96] Apparent H band magnitude	[ucd=phot.mag;em.IR.H]
+#Column	e_Hmag	(F5.2)	[0.01/8.89] Uncertainty in Hmag	[ucd=stat.error;phot.mag;em.IR.H]
+#Column	Survey	(a12)	Survey identifier (1)	[ucd=meta.id]
+#Column	SimbadName	(f)	Simbad column added by the CDS	[ucd=meta.id]

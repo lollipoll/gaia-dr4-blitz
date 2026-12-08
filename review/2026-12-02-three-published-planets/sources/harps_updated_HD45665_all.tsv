@@ -1,0 +1,98 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-02T20:01:51 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-02T20:01:51	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FA%2BA%2F683%2FA125%2Ftable4&Target=HD45665&-out=%2A%2A&-out.max=500	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+
+#RESOURCE=yCat_36830125
+#Name: J/A+A/683/A125
+#Title: HARPS radial velocity database (Perdelwitz+, 2024)
+#INFO	ivoid=ivo://cds.vizier/j/a+a/683/a125	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/a+a/683/a125	    IVOID of underlying data collection
+#INFO	creator=Perdelwitz V.	    First author or institution
+#INFO	cites=bibcode:2024A&A...683A.125P	    Article or Data origin sources
+#INFO	journal=A&A	    Journal name
+#INFO	original_date=2024	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/683/A125	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.36830125	    Dataset identifier that can be used for citation
+#INFO	publication_date=2026-04-20	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_A_A_683_A125_table4:
+#Name: J/A+A/683/A125/table4
+#Title: Individual radial velocity measurements and auxiliary data for all targets (corrected version, 20-Apr-2026)
+#Column	recno	(I8)	Record number assigned by the VizieR team. Should Not be used for identification.	[ucd=meta.record]
+#Column	Target	(a14)	Target name (target)	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(F10.6)	? Righ ascension (J2000) (ra)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F10.6)	? Declination (dec)	[ucd=pos.eq.dec;meta.main]
+#Column	BJD	(F15.7)	Barycentric Lunian date (BJD)	[ucd=time.epoch]
+#Column	DRVmlcnzp	(D12.5)	? Differential RV from SERVAL corrected for BERV, SA, drift, NZP, NZPdrift, -pre and -post calculated separately) (RV_mlc_nzp)	[ucd=phys.veloc;arith.diff]
+#Column	e_DRVmlcnzp	(F10.6)	? Differential radial velocity error (e_RV_mlc_nzp)	[ucd=stat.error]
+#Column	RVdrsnzp	(D21.14)	? Radial velocity from DRS corrected for BERV, SA, drift, NZP, NZPdrift, corrected, -pre and -post calculated separately) (RV_drs_nzp)	[ucd=phys.veloc;pos.heliocentric]
+#Column	e_RVdrsnzp	(F9.6)	? Radial velocity error error (e_RV_drs_nzp)	[ucd=stat.error]
+#Column	DRVmlc	(F12.2)	Differential RV from SERVAL corrected for BERV, SA, drift, (non-NZP corrected), -pre and -post calculated separately (RV_mlc)	[ucd=phys.veloc;arith.diff]
+#Column	e_DRVmlc	(F9.1)	? Differential SERVAL radial velocity error (e_RV_mlc)	[ucd=stat.error]
+#Column	RVdrs	(F12.2)	? RV from DRS corrected for BERV, SA, drift, (non-NZP corrected), -pre and -post calculated separately) (RV_drs)	[ucd=phys.veloc;pos.heliocentric]
+#Column	e_RVdrs	(F9.1)	? DRS radial velocity error error (e_RV_drs)	[ucd=stat.error]
+#Column	DRVmlcj	(F12.2)	Differential RV from SERVAL corrected for BERV, SA, drift, (non-NZP corrected, joint RV calculation with -pre and -post fibre upgrade data) (RV_mlc_j)	[ucd=phys.veloc;arith.diff]
+#Column	e_DRVmlcj	(F9.1)	? Differential radial velocity error (e_RV_mlc_j)	[ucd=stat.error]
+#Column	CRX	(F12.2)	Chromatic index from SERVAL (CRX)	[ucd=spect.index]
+#Column	e_CRX	(F9.1)	Chromatic index error (e_CRX)	[ucd=stat.error]
+#Column	dLW	(F12.2)	Differential line width from SERVAL (dLW)	[ucd=spect.line.width]
+#Column	e_dLW	(F9.1)	Differential line width error (e_dLW)	[ucd=stat.error]
+#Column	Halpha	(F8.5)	Halpha index from SERVAL (Halpha)	[ucd=spect.index]
+#Column	e_Halpha	(F7.4)	Halpha index error (e_Halpha)	[ucd=stat.error;spect.line]
+#Column	NaD1	(F8.5)	NaD1 index (NaD1)	[ucd=spect.index]
+#Column	e_NaD1	(F7.4)	[] NaD1 index error (e_NaD1)	[ucd=stat.error]
+#Column	NaD2	(F8.5)	NaD2 index (NaD2)	[ucd=spect.index]
+#Column	e_NaD2	(F7.4)	[] NaD2 index error (e_NaD2)	[ucd=stat.error]
+#Column	Flag	(F5.1)	[0/128] SERVAL flag bitwise flag (f_RV) (1)	[ucd=meta.code.error]
+#Column	FWHMDRS	(F14.5)	? Full width half maximum from DRS (FWHM_DRS)	[ucd=spect.line.width]
+#Column	Contrast	(F14.5)	? Constrast from DRS (CONTRAST_DRS)	[ucd=phot.flux;arith.ratio]
+#Column	BIS	(F12.2)	? Bisector span measurement from DRS (BIS)	[ucd=phys.veloc]
+#Column	RVguess	(F10.3)	? User guess for absolute RV from DRS (RVGUESS)	[ucd=phys.veloc]
+#Column	SNRDRS	(F5.1)	Signal-to-noise ratio in order 55 from DRS (SNR_DRS)	[ucd=stat.snr]
+#Column	BJDDRS	(F13.5)	Barycentric Julian date from DRS (BJD_DRS)	[ucd=time.epoch]
+#Column	BERV	(F9.5)	Barycentric Earth radial velocity (BERV)	[ucd=spect.dopplerVeloc;pos.eop;pos.earth]
+#Column	BERVDRS	(F9.5)	Barycentric Earth radial velocity from DRS (BERV_DRS)	[ucd=phys.veloc;pos.barycenter]
+#Column	DRIFT	(F7.3)	? Drift measure (DRIFT)	[ucd=stat.fit.param]
+#Column	e_DRIFT	(F4.1)	? Drift measure error (e_DRIFT)	[ucd=stat.error]
+#Column	SA	(D12.5)	? Contribution from secular acceleration (SA)	[ucd=stat.fit.param]
+#Column	NZPmlc	(D12.5)	? NZP for BJD (NZP_mlc)	[ucd=stat.fit.param]
+#Column	dNZPmlc	(F9.6)	? Contribution from intra-night systematics (dNZP_mlc)	[ucd=stat.fit.param]
+#Column	NZPdrs	(D12.5)	? NZP for DRS (NZP_drs)	[ucd=stat.fit.param]
+#Column	dNZPdrs	(F9.6)	? Contribution from intra-night systematics (dNZP_drs)	[ucd=stat.fit.param]
+#Column	TMmean	(F5.2)	Flux weighted mean point (TMMEAN)	[ucd=stat.fit.param]
+#Column	ExpTime	(F9.4)	Exposure time (EXPTIME)	[ucd=time.duration;obs.exposure]
+#Column	MLCRX	(F11.2)	ML Chromatic index (Slope over logarithmic wavelength) (MLCRX)	[ucd=spect.index]
+#Column	e_MLCRX	(F10.2)	? ML Chromatic index error (E_MLCRX)	[ucd=stat.error]
+#Column	TimeId	(A19)	Identifier for file (TIMEID)	[ucd=time.epoch]
+#Column	Mask	(A3)	DRS MASK for CCF (MASK)	[ucd=stat.fit.param]
+#Column	ProgID	(A14)	Program ID (PROGID)	[ucd=meta.id;obs]
+#Column	ProgPI	(a16)	Program PI name (PROGPI)	[ucd=obs.observer]
+#Column	OBHAB	(A17)	HARPS template (OBHAB)	[ucd=meta.code]
+#Column	THARFP	(a24)	THAR False alarm (THAR_FP)	[ucd=stat.fit.param]
+#Column	DPRTYPE	(a23)	DPR type (DPR_TYPE)	[ucd=stat.fit.param]
+#Column	RHKp	(D25.18)	? Relative chromospheric emission in the CaII H&K lines (RHKp)	[ucd=phot.flux;arith.ratio]
+#Column	e_RHKp	(D25.18)	[]? Relative chromospheric emission in the CaII H&K lines error (dRHKp)	[ucd=stat.error]
+#Column	vsinflag	(I1)	[0/2]? vsini flag (sourceflag) (G1)	[ucd=meta.code]
+#Column	metflag	(I1)	[0/1]? Metallicity flag (vsinflag) (G2)	[ucd=meta.code]
+recno	Target	RAJ2000	DEJ2000	BJD	DRVmlcnzp	e_DRVmlcnzp	RVdrsnzp	e_RVdrsnzp	DRVmlc	e_DRVmlc	RVdrs	e_RVdrs	DRVmlcj	e_DRVmlcj	CRX	e_CRX	dLW	e_dLW	Halpha	e_Halpha	NaD1	e_NaD1	NaD2	e_NaD2	Flag	FWHMDRS	Contrast	BIS	RVguess	SNRDRS	BJDDRS	BERV	BERVDRS	DRIFT	e_DRIFT	SA	NZPmlc	dNZPmlc	NZPdrs	dNZPdrs	TMmean	ExpTime	MLCRX	e_MLCRX	TimeId	Mask	ProgID	ProgPI	OBHAB	THARFP	DPRTYPE	RHKp	e_RHKp	vsinflag	metflag
+ 	 	deg	deg	d	m/s	m/s	m/s	m/s	m/s	m/s	m/s	m/s	m/s	m/s	m/s	m/s	m/s.km/s	m/s.km/s	 	 	 	 	 	 	 	km/s	 	km/s	km/s	 	d	km/s	km/s	m/s	m/s	m/s	m/s	m/s	 	 	 	s	m/s	m/s	s	 	 	 	 	 	 	 	 	 	
+--------	--------------	----------	----------	---------------	------------	----------	---------------------	---------	------------	---------	------------	---------	------------	---------	------------	---------	------------	---------	--------	-------	--------	-------	--------	-------	-----	--------------	--------------	------------	----------	-----	-------------	---------	---------	-------	----	------------	------------	---------	------------	---------	-----	---------	-----------	----------	-------------------	---	--------------	----------------	-----------------	------------------------	-----------------------	-------------------------	-------------------------	-	-
+  185214	HD45665       	 96.834220	-33.113810	2453360.7117999	-3.27050e+01	  2.242378	-3.27113248400000e+03	 2.421142	      -57.25	      2.1	    -3272.36	      2.2	      -57.39	      2.1	      -12.86	     15.8	        4.53	      1.1	 0.46789	 0.0018	 0.30187	 0.0023	 0.41632	 0.0030	  0.0	       9.65158	      36.64280	       -0.00	    -3.300	 44.5	2453360.71180	  3.08346	  3.08369	  0.000	    	 0.00000e+00	 1.36557e+00	 0.834149	-1.22881e+00	 0.981102	 0.50	 101.3959	     -12.40	     15.97	2004-12-21T04:59:42	G2 	074.C-0364(A) 	Robichon        	HARPS_ech_obs_all	HARPS_ech_obs_objA      	STAR_DARK_G5           	 4.372291373009558671e-05	 1.418466796273828910e-06	0	0
+  185215	HD45665       	 96.834220	-33.113810	2453361.7466638	-5.10272e-01	  1.893328	-3.23583800200000e+03	 2.022932	      -27.00	      1.7	    -3237.09	      1.8	      -27.44	      1.7	        5.83	     12.2	        1.99	      0.8	 0.46278	 0.0015	 0.30029	 0.0020	 0.40888	 0.0025	  0.0	       9.66819	      36.50738	       -0.01	    -3.300	 52.5	2453361.74666	  2.70482	  2.70506	  0.000	    	 1.40000e-05	-5.82207e-01	 0.856493	-1.25417e+00	 0.981105	 0.50	 101.4017	       5.77	     12.02	2004-12-22T05:49:53	G2 	074.C-0364(A) 	Robichon        	HARPS_ech_obs_all	HARPS_ech_obs_objA      	STAR_DARK_G5           	 4.490148169562671425e-05	 1.237893179553510375e-06	0	0
+  185216	HD45665       	 96.834220	-33.113810	2453362.7276412	-3.24730e+00	  2.257228	-3.23958920100000e+03	 2.421660	      -29.88	      2.1	    -3240.56	      2.2	      -30.01	      2.1	       41.26	     17.5	        2.33	      0.9	 0.46931	 0.0018	 0.30072	 0.0024	 0.41756	 0.0031	  0.0	       9.70967	      36.43837	        0.00	    -3.300	 44.3	2453362.72764	  2.45574	  2.45596	  0.000	    	 2.70000e-05	-7.19245e-01	 0.856491	-9.67505e-01	 0.981103	 0.51	 101.4020	      41.36	     18.29	2004-12-23T05:22:28	G2 	074.C-0364(A) 	Robichon        	HARPS_ech_obs_all	HARPS_ech_obs_objA      	STAR_DARK_G5           	 4.290261711233642802e-05	 1.346463984083873362e-06	0	0
+  185217	HD45665       	 96.834220	-33.113810	2453363.7526737	-4.14171e+01	  2.250210	-3.27208420900000e+03	 2.400230	      -68.27	      2.1	    -3272.91	      2.2	      -68.73	      2.1	       27.90	     15.2	       -0.30	      1.0	 0.46375	 0.0017	 0.30577	 0.0023	 0.41784	 0.0030	  0.0	       9.66325	      36.57248	        0.03	    -3.300	 45.1	2453363.75267	  2.10022	  2.10043	  0.000	    	 4.10000e-05	-9.40044e-01	 0.856494	-8.22162e-01	 0.981106	 0.51	 100.9014	      28.77	     15.75	2004-12-24T05:58:30	G2 	074.C-0364(A) 	Robichon        	HARPS_ech_obs_all	HARPS_ech_obs_objA      	STAR_DARK_G5           	 4.812027682180655957e-05	 1.399848999877243966e-06	0	0
+  185218	HD45665       	 96.834220	-33.113810	2453364.5574927	-7.18967e-01	  1.742093	-3.23577996000000e+03	 1.842209	      -27.53	      1.5	    -3236.18	      1.6	      -27.03	      1.5	       10.19	     10.5	       -1.87	      0.6	 0.46692	 0.0013	 0.30165	 0.0017	 0.41734	 0.0022	  0.0	       9.66042	      36.54541	       -0.04	    -3.300	 58.6	2453364.55749	  2.23226	  2.23248	  0.000	    	 5.20000e-05	-8.95198e-01	 0.856517	-3.99465e-01	 0.981130	 0.51	 101.3961	      10.44	     11.47	2004-12-25T01:17:26	G2 	074.C-0364(A) 	Robichon        	HARPS_ech_obs_all	HARPS_ech_obs_objA      	STAR_DARK_G5           	 4.076368698985496626e-05	 9.377588407865035775e-07	0	0
+  185219	HD45665       	 96.834220	-33.113810	2453364.8517430	-1.67463e+00	  1.951877	-3.23389397800000e+03	 2.029140	      -28.57	      1.8	    -3234.85	      1.8	      -28.20	      1.8	       -6.29	     13.4	       -0.65	      0.9	 0.46152	 0.0014	 0.29990	 0.0019	 0.41638	 0.0024	  0.0	       9.67420	      36.52786	       -0.03	    -3.300	 53.9	2453364.85174	  1.60256	  1.60277	  0.000	    	 5.60000e-05	-9.87629e-01	 0.856520	-9.52511e-01	 0.981134	 0.51	 101.4013	      -6.59	     14.74	2004-12-25T08:21:09	G2 	074.C-0364(A) 	Robichon        	HARPS_ech_obs_all	HARPS_ech_obs_objA      	STAR_DARK_G5           	 4.974831042512349848e-05	 2.199280415924594967e-06	0	0
+  185220	HD45665       	 96.834220	-33.113810	2453365.5691989	 2.36947e+01	  1.563424	-3.21679214900000e+03	 1.682226	       -3.02	      1.3	    -3217.16	      1.4	       -2.65	      1.3	      -11.30	     10.9	       -2.36	      0.6	 0.47271	 0.0012	 0.29274	 0.0015	 0.41428	 0.0020	  0.0	       9.69553	      36.54156	       -0.01	    -3.300	 64.6	2453365.56920	  1.91874	  1.91897	  0.000	    	 6.50000e-05	-8.00145e-01	 0.856512	-3.72530e-01	 0.981125	 0.51	 101.5963	     -11.65	     11.30	2004-12-26T01:34:16	G2 	074.C-0364(A) 	Robichon        	HARPS_ech_obs_all	HARPS_ech_obs_objA      	STAR_DARK_G5           	 4.433131882382959383e-05	 1.196428362293612180e-06	0	0
+  185221	HD45665       	 96.834220	-33.113810	2453365.8387950	 2.47197e+01	  1.958272	-3.20219548700000e+03	 2.040976	       -2.08	      1.8	    -3203.07	      1.8	       -2.04	      1.8	      -35.75	     14.2	       -0.52	      0.7	 0.47292	 0.0015	 0.29909	 0.0019	 0.41755	 0.0025	  0.0	       9.70050	      36.61133	       -0.02	    -3.300	 53.0	2453365.83879	  1.32932	  1.32953	  0.000	    	 6.90000e-05	-8.84830e-01	 0.856515	-8.79239e-01	 0.981128	 0.52	 100.9010	     -36.15	     15.05	2004-12-26T08:02:29	G2 	074.C-0364(A) 	Robichon        	HARPS_ech_obs_all	HARPS_ech_obs_objA      	STAR_DARK_G5           	 4.497052933849547901e-05	 1.192079420069297120e-06	0	0
+

@@ -1,0 +1,33 @@
+{
+  "dr4_official_exoplanet_candidates.parquet": {
+    "rows": 9595,
+    "target_ids": []
+  },
+  "dr4_clean_single_star_accelerators.parquet": {
+    "rows": 37,
+    "target_ids": [
+      "2892003932273326208",
+      "467468196170006144",
+      "4219998165113880192"
+    ]
+  },
+  "dr4_50pc_accel_enriched.parquet": {
+    "rows": 480,
+    "target_ids": [
+      "2892003932273326208",
+      "467468196170006144",
+      "4219998165113880192"
+    ]
+  },
+  "day1": {
+    "utc": "2026-12-02T11:54:18.858101+00:00",
+    "n_papers": 135,
+    "n_unique_source_ids": 1,
+    "source_ids": [
+      1010268155897156864
+    ],
+    "source_errors": {
+      "arxiv_atom_api": "HTTP 403 from https://export.arxiv.org/api/query?search_query=%28ti%3A%22Gaia+DR4%22+OR+abs%3A%22Gaia+DR4%22+OR+ti%3A%22Gaia+Data+Release+4%22+OR+abs%3A%22Gaia+Data+Release+4%22%29+AND+%28cat%3Aastro-ph.SR+OR+cat%3Aastro"
+    }
+  }
+}

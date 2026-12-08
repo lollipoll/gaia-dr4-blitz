@@ -1,0 +1,1 @@
+Audit update on our first 3 Gaia DR4 candidates: all 3 stars show real sky curvature. Frosty Wilma (HD 45665 b) & Queen Wilma (HD 17591 b) stay planet candidates. For Wilma's Shadow (HD 189987 Ab), a brown dwarf also fits, so we're revising it to uncertain mass.

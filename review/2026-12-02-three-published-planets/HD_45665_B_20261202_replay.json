@@ -1,0 +1,13 @@
+{
+  "tag": "v-hd-45665-b-20261202",
+  "url": "https://github.com/lollipoll/gaia-dr4-blitz/releases/tag/v-hd-45665-b-20261202",
+  "assets": {
+    "main_figure.png": "52367673ed2ab774fb6526a449ac400045390a684402f87e050ea400a69d2af2",
+    "paper.pdf": "4f5aa80e9ba0f7202a6de3c7c3126dcd05e808afe214138b6c16d2ff220357a5",
+    "reproducibility_bundle.zip": "a5e80d3d6e951b635a60facda9ab200a019e25613230e9efbd83550b8fef69f7",
+    "social_hero_card.png": "955fd8d73f99151e41c7f4c8031b9491b6e540d866a0d43a283e3faa0f23333f"
+  },
+  "returncode": 0,
+  "stdout": "[PASS] SHA-256 manifest verified (19 files).\nStatus messages could not be retrieved\n[PASS] W1_1A_PLANET_2892003932273326208_ACCEL (sid=2892003932273326208): P=1960.82 d (ref 1960.82), M2=3.60 MJ (ref 3.60)\nCold-start offline replay PASSED for 1/1 companion(s).\n",
+  "stderr": "/home/seth/Astronomy/gaia-dr4-blitz/.venv/lib/python3.12/site-packages/pandas/core/dtypes/astype.py:133: UserWarning: Warning: converting a masked element to nan.\n  return arr.astype(dtype, copy=True)\n/home/seth/Astronomy/gaia-dr4-blitz/.venv/lib/python3.12/site-packages/pandas/core/dtypes/astype.py:133: UserWarning: Warning: converting a masked element to nan.\n  return arr.astype(dtype, copy=True)\n/home/seth/Astronomy/gaia-dr4-blitz/.venv/lib/python3.12/site-packages/pandas/core/dtypes/astype.py:133: UserWarning: Warning: converting a masked element to nan.\n  return arr.astype(dtype, copy=True)\n/home/seth/Astronomy/gaia-dr4-blitz/.venv/lib/python3.12/site-packages/pandas/core/dtypes/astype.py:133: UserWarning: Warning: converting a masked element to nan.\n  return arr.astype(dtype, copy=True)\n"
+}

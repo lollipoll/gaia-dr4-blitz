@@ -1,0 +1,13 @@
+{
+  "tag": "v-queen-wilma-and-shadow-20261202",
+  "url": "https://github.com/lollipoll/gaia-dr4-blitz/releases/tag/v-queen-wilma-and-shadow-20261202",
+  "assets": {
+    "main_figure.png": "b1ae29350e4d912f6f1f59123121e536721ceac7f2e6b722c075572698a3d973",
+    "paper.pdf": "cac085216f7b563311cb893cc0d161a1f85a860c68238e4b9815e75fc221aef5",
+    "reproducibility_bundle.zip": "c35a6918271b089e4e2e1c1a7a982b9fbb366be49416d9964d778aad20bb2df3",
+    "social_hero_card.png": "eff20e09746445c63451b5628c2d086425a5ada6fd53e88e533018a3feaa9536"
+  },
+  "returncode": 0,
+  "stdout": "[PASS] SHA-256 manifest verified (25 bundled files).\nStatus messages could not be retrieved\n[PASS] HD 17591 b (sid=467468196170006144): CCD P=13.36 yr, M2=2.34 MJ, chi2=1449.15, dChi2=447.5 | TR-AVG P=13.49 yr, M2=2.31 MJ, chi2=154.87, dChi2_tr=349.8\n[PASS] HD 189987 Ab (sid=4219998165113880192): CCD P=14.88 yr, M2=5.16 MJ, chi2=494.12, dChi2=461.0 | TR-AVG P=19.99 yr, M2=5.84 MJ, chi2=60.93, dChi2_tr=276.5\nCold-start offline joint DR4+HGCA(+HARPS) replay PASSED for 2/2 companion(s).\n",
+  "stderr": "/home/seth/Astronomy/gaia-dr4-blitz/.venv/lib/python3.12/site-packages/pandas/core/dtypes/astype.py:133: UserWarning: Warning: converting a masked element to nan.\n  return arr.astype(dtype, copy=True)\n/home/seth/Astronomy/gaia-dr4-blitz/.venv/lib/python3.12/site-packages/pandas/core/dtypes/astype.py:133: UserWarning: Warning: converting a masked element to nan.\n  return arr.astype(dtype, copy=True)\n/home/seth/Astronomy/gaia-dr4-blitz/.venv/lib/python3.12/site-packages/pandas/core/dtypes/astype.py:133: UserWarning: Warning: converting a masked element to nan.\n  return arr.astype(dtype, copy=True)\n/home/seth/Astronomy/gaia-dr4-blitz/.venv/lib/python3.12/site-packages/pandas/core/dtypes/astype.py:133: UserWarning: Warning: converting a masked element to nan.\n  return arr.astype(dtype, copy=True)\n/home/seth/Astronomy/gaia-dr4-blitz/.venv/lib/python3.12/site-packages/pandas/core/dtypes/astype.py:133: UserWarning: Warning: converting a masked element to nan.\n  return arr.astype(dtype, copy=True)\n/home/seth/Astronomy/gaia-dr4-blitz/.venv/lib/python3.12/site-packages/pandas/core/dtypes/astype.py:133: UserWarning: Warning: converting a masked element to nan.\n  return arr.astype(dtype, copy=True)\n/home/seth/Astronomy/gaia-dr4-blitz/.venv/lib/python3.12/site-packages/pandas/core/dtypes/astype.py:133: UserWarning: Warning: converting a masked element to nan.\n  return arr.astype(dtype, copy=True)\n/home/seth/Astronomy/gaia-dr4-blitz/.venv/lib/python3.12/site-packages/pandas/core/dtypes/astype.py:133: UserWarning: Warning: converting a masked element to nan.\n  return arr.astype(dtype, copy=True)\n"
+}

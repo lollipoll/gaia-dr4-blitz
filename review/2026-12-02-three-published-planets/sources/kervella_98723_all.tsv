@@ -1,0 +1,124 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-02T20:01:54 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-02T20:01:54	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FA%2BA%2F657%2FA7%2Ftablea1&HIP=98723&-out=%2A%2A&-out.max=500	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+
+#RESOURCE=yCat_36570007
+#Name: J/A+A/657/A7
+#Title: Stellar and substellar companions from Gaia EDR3 (Kervella+, 2022)
+#INFO	ivoid=ivo://cds.vizier/j/a+a/657/a7	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/a+a/657/a7	    IVOID of underlying data collection
+#INFO	creator=Kervella P.	    First author or institution
+#INFO	cites=bibcode:2022A&A...657A...7K	    Article or Data origin sources
+#INFO	journal=A&A	    Journal name
+#INFO	original_date=2022	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/657/A7	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.36570007	    Dataset identifier that can be used for citation
+#INFO	publication_date=2024-07-15	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Coosys	J2000_2000.000:	eq_FK5 J2000
+#Table	J_A_A_657_A7_tablea1:
+#Name: J/A+A/657/A7/tablea1
+#Title: Proper motion anomaly of Hipparcos stars
+#Column	recno	(I8)	Record number assigned by the VizieR team. Should Not be used for identification.	[ucd=meta.record]
+#Column	HIP	(I6)	Hipparcos catalog number	[ucd=meta.id;meta.main]
+#Column	GaiaDR2	(I19)	? Gaia DR2 source number	[ucd=meta.id]
+#Column	GaiaEDR3	(I19)	? Gaia EDR3 source number	[ucd=meta.id]
+#Column	Name	(a23)	Common name	[ucd=meta.id]
+#Column	RAdeg	(F15.11)	? Right ascension (ICRS)	[ucd=pos.eq.ra]
+#Column	DEdeg	(F15.11)	? Declination (ICRS)	[ucd=pos.eq.dec]
+#Column	DMS	(I1)	[0/1]? Set to 1 for stars in the Hipparcos Double and Multiple cat. (I/239/h_dm_com)	[ucd=meta.code]
+#Column	DT	(A1)	[FIL] Type of DMS catalog solution (1)	[ucd=meta.code]
+#Column	DQ	(A1)	[ABCD] Quality of DMS catalog solution (2)	[ucd=meta.code.qual]
+#Column	W	(I1)	[0/1]? Set to 1 if in the WDS catalog (B/wds)	[ucd=meta.code]
+#Column	Vmag	(F6.3)	? V band magnitude	[ucd=phot.mag;em.opt.V]
+#Column	Hpmag	(F7.4)	? Hipparcos Hp magnitude	[ucd=phot.mag;em.opt.V]
+#Column	e_Hpmag	(F7.4)	? Standard error on Hp magnitude	[ucd=stat.error;phot.mag]
+#Column	Gmag	(F7.4)	? Gaia G band magnitude	[ucd=phot.mag;em.opt]
+#Column	e_Gmag	(F7.4)	? Standard error on Gaia G band magnitude	[ucd=stat.error;phot.mag]
+#Column	Kmag	(F6.3)	? 2MASS K band magnitude	[ucd=phot.mag;em.IR.K]
+#Column	e_Kmag	(F6.3)	? Standard error on 2MASS K band magnitude	[ucd=stat.error;phot.mag]
+#Column	E(B-V)	(F6.3)	? E(B-V) color excess	[ucd=phot.color.excess]
+#Column	r_E(B-V)	(A1)	[BS] Reference for E(B-V) color excess (3)	[ucd=meta.ref;pos.frame]
+#Column	SpType	(a22)	Spectral type from CDS Simbad	[ucd=src.spType]
+#Column	PlxH2	(F7.2)	? Hipparcos 2 (van Leeuwen 2007) parallax	[ucd=pos.parallax.trig]
+#Column	e_PlxH2	(F6.2)	? Standard error on Hip2 parallax	[ucd=stat.error]
+#Column	PlxG3	(F7.3)	? Gaia EDR3 parallax (ZP corrected)	[ucd=pos.parallax.trig]
+#Column	e_PlxG3	(F6.3)	? Standard error on Gaia EDR3 parallax	[ucd=stat.error]
+#Column	epsi	(F7.3)	? Gaia EDR3 excess noise (epsilon)	[ucd=stat.fit.param]
+#Column	RUWE	(F6.3)	? Gaia EDR3 renormalized unit weight error	[ucd=stat.error]
+#Column	RV	(F7.2)	Radial velocity	[ucd=phys.veloc;pos.heliocentric]
+#Column	e_RV	(F6.2)	Standard error on radial velocity	[ucd=stat.error]
+#Column	r_RV	(A3)	Reference of radial velocity (4)	[ucd=meta.ref;pos.frame]
+#Column	snrPMaHG1	(F6.2)	? Hipparcos-Gaia DR1 PMa S/N	[ucd=stat.snr]
+#Column	BinHG1	(I1)	[0/1]? Hipparcos-Gaia DR1 binary flag	[ucd=meta.code]
+#Column	pmRAH2G2	(F9.3)	? Hip2-Gaia DR2 proper motion in RA direction (pmRA*cosDE) at epoch 2015.5	[ucd=pos.pm;pos.eq.ra]
+#Column	e_pmRAH2G2	(F6.3)	? Standard error on HipG2 PM in RA	[ucd=stat.error;pos.pm;pos.eq.ra]
+#Column	pmDEH2G2	(F9.3)	? Hip2-Gaia DR2 proper motion in Dec direction at epoch 2015.5	[ucd=pos.pm;pos.eq.dec]
+#Column	e_pmDEH2G2	(F6.3)	? Standard error on HipG2 PM in Dec	[ucd=stat.error;pos.pm;pos.eq.dec]
+#Column	PMaRAH2G2	(F8.3)	? G2-HipG2 proper motion anomaly in RA direction at epoch 2015.5	[ucd=pos.pm;arith.diff]
+#Column	e_PMaRAH2G2	(F6.3)	? Standard error on G2-HG2 PMa in RA direction at epoch 2015.5	[ucd=stat.error]
+#Column	PMaDEH2G2	(F8.3)	? G2-HipG2 proper motion anomaly in Dec direction at epoch 2015.5	[ucd=pos.pm;arith.diff]
+#Column	e_PMaDEH2G2	(F6.3)	? Standard error on G2-HG2 PMa in Dec direction at epoch 2015.5	[ucd=stat.error]
+#Column	snrPMaH2G2	(F6.2)	? Signal-to-noise ratio of G2-HipG2 PMa	[ucd=stat.snr]
+#Column	BinH2G2	(I1)	[0/1]? G2-HipG2 binary flag (1 for snrPMaH2G2>3)	[ucd=meta.code]
+#Column	pmRAH2EG3a	(F9.3)	? Hip2-Gaia EDR3 proper motion in RA direction (pmRA*cosDE) at epoch 1991.25	[ucd=pos.pm;pos.eq.ra]
+#Column	e_pmRAH2EG3a	(F6.3)	? Standard error on HipG3 PM in RA	[ucd=stat.error;pos.pm;pos.eq.ra]
+#Column	pmDEH2EG3a	(F9.3)	? Hip2-Gaia EDR3 proper motion in Dec direction at epoch 1991.25	[ucd=pos.pm;pos.eq.dec]
+#Column	e_pmDEH2EG3a	(F6.3)	? Standard error on HipG3 PM in Dec	[ucd=stat.error;pos.pm;pos.eq.dec]
+#Column	PMaRAH2EG3a	(F8.3)	? Hip2-HipG3 proper motion anomaly in RA direction at epoch 1991.25	[ucd=pos.pm;arith.diff]
+#Column	e_PMaRAH2EG3a	(F7.3)	? Standard error on Hip-HG3 PMa in RA direction at epoch 1991.25	[ucd=stat.error]
+#Column	PMaDEH2EG3a	(F8.3)	? Hip2-HipG3 proper motion anomaly in Dec direction at epoch 1991.25	[ucd=pos.pm;arith.diff]
+#Column	e_PMaDEH2EG3a	(F7.3)	? Standard error on Hip-HG3 PMa in Dec direction at epoch 1991.25	[ucd=stat.error]
+#Column	snrPMaH2EG3a	(F6.2)	? Signal-to-noise ratio of Hip2-HipG3 PMa	[ucd=stat.snr]
+#Column	BinH2EG3a	(I1)	[0/1]? Hip2-HipG3 binary flag (1 for snrPMaH2EG3>3)	[ucd=meta.code]
+#Column	pmRAH2EG3b	(F9.3)	? Hip2-Gaia EDR3 proper motion in RA direction (pmRA*cosDE) at epoch 2016.0	[ucd=pos.pm;pos.eq.ra]
+#Column	e_pmRAH2EG3b	(F6.3)	? Standard error on HipG3 PM in RA	[ucd=stat.error;pos.pm;pos.eq.ra]
+#Column	pmDEH2EG3b	(F9.3)	? Hip2-Gaia EDR3 proper motion in Dec direction at epoch 2016.0	[ucd=pos.pm;pos.eq.dec]
+#Column	e_pmDEH2EG3b	(F6.3)	? Standard error on HipG3 PM in Dec	[ucd=stat.error;pos.pm;pos.eq.dec]
+#Column	PMaRAH2EG3b	(F7.3)	? G3-HipG3 proper motion anomaly in RA direction at epoch 2016.0	[ucd=pos.pm;arith.diff]
+#Column	e_PMaRAH2EG3b	(F6.3)	? Standard error on G3-HG3 PMa in RA	[ucd=stat.error]
+#Column	PMaDEH2EG3b	(F7.3)	? G3-HipG3 proper motion anomaly in Dec direction at epoch 2016.0	[ucd=pos.pm;arith.diff]
+#Column	e_PMaDEH2EG3b	(F6.3)	? Standard error on G3-HG3 PMa in Dec	[ucd=stat.error]
+#Column	snrPMaH2EG3b	(F7.2)	? Signal-to-noise ratio of G3-HipG3 PMa	[ucd=stat.snr]
+#Column	BinH2EG3b	(I1)	[0/1]? G3-HipG3 binary flag (1 for snrPMaH2EG3b>3)	[ucd=meta.code]
+#Column	dVt	(F9.2)	? Tangential velocity anomaly	[ucd=phys.veloc.transverse]
+#Column	e_dVt	(F9.2)	? Standard error on tangential velocity dVt	[ucd=stat.error]
+#Column	dVtPA	(F6.2)	? Position angle of velocity anomaly vector	[ucd=pos.posAng]
+#Column	e_dVtPA	(F5.2)	? Standard error on PA of dVt vector	[ucd=stat.error]
+#Column	OrbG3Dt	(F5.2)	? Radius of orbit with period corresponding to Gaia EDR3 observing window duration	[ucd=phys.size.radius]
+#Column	R1	(F8.2)	? Radius of primary star	[ucd=phys.size.radius]
+#Column	n_R1	(A1)	[I] I for infinity	[ucd=meta.note]
+#Column	e_R1	(F9.2)	? Standard error on radius of primary star	[ucd=stat.error]
+#Column	r_R1	(A4)	Reference for radius of primary (5)	[ucd=meta.ref;pos.frame]
+#Column	LDang	(F8.4)	? Limb darkened angular diameter	[ucd=phys.angSize]
+#Column	n_LDang	(A1)	[I] I for infinity	[ucd=meta.note]
+#Column	e_LDang	(F9.4)	? Standard error on LD angular diameter	[ucd=stat.error]
+#Column	M1	(F6.2)	? Mass of primary star	[ucd=phys.mass]
+#Column	e_M1	(F5.2)	? Standard error on mass of primary	[ucd=stat.error]
+#Column	r_M1	(A3)	Reference for mass of primary (6)	[ucd=meta.ref;pos.frame]
+#Column	M23au	(F12.2)	? Mass of companion assuming 3au orbit	[ucd=phys.mass]
+#Column	M25au	(F10.2)	? Mass of companion assuming 5au orbit	[ucd=phys.mass]
+#Column	E_M25au	(F10.2)	? Positive error bar on M2_5au	[ucd=stat.error;stat.max]
+#Column	e_M25au	(F9.2)	? Negative error bar on M2_5au	[ucd=stat.error]
+#Column	M210au	(F10.2)	? Mass of companion assuming 10au orbit	[ucd=phys.mass]
+#Column	M230au	(F9.2)	? Mass of companion assuming 30au orbit	[ucd=phys.mass]
+#Column	L	(I3)	Number of low velocity resolved companions	[ucd=meta.number]
+#Column	B	(I2)	Number of bound resolved companions	[ucd=meta.number]
+#Column	Simbad	(a6)	Simbad column added by the CDS	[ucd=meta.ref.url]
+#Column	_RA	(F9.5)	Right Ascension (J2000) from SIMBAD (not part of the original data)	[ucd=pos.eq.ra;meta.main]
+#Column	_DE	(F9.5)	Declination (J2000) from SIMBAD (not part of the original data)	[ucd=pos.eq.dec;meta.main]
+recno	HIP	GaiaDR2	GaiaEDR3	Name	RAdeg	DEdeg	DMS	DT	DQ	W	Vmag	Hpmag	e_Hpmag	Gmag	e_Gmag	Kmag	e_Kmag	E(B-V)	r_E(B-V)	SpType	PlxH2	e_PlxH2	PlxG3	e_PlxG3	epsi	RUWE	RV	e_RV	r_RV	snrPMaHG1	BinHG1	pmRAH2G2	e_pmRAH2G2	pmDEH2G2	e_pmDEH2G2	PMaRAH2G2	e_PMaRAH2G2	PMaDEH2G2	e_PMaDEH2G2	snrPMaH2G2	BinH2G2	pmRAH2EG3a	e_pmRAH2EG3a	pmDEH2EG3a	e_pmDEH2EG3a	PMaRAH2EG3a	e_PMaRAH2EG3a	PMaDEH2EG3a	e_PMaDEH2EG3a	snrPMaH2EG3a	BinH2EG3a	pmRAH2EG3b	e_pmRAH2EG3b	pmDEH2EG3b	e_pmDEH2EG3b	PMaRAH2EG3b	e_PMaRAH2EG3b	PMaDEH2EG3b	e_PMaDEH2EG3b	snrPMaH2EG3b	BinH2EG3b	dVt	e_dVt	dVtPA	e_dVtPA	OrbG3Dt	R1	n_R1	e_R1	r_R1	LDang	n_LDang	e_LDang	M1	e_M1	r_M1	M23au	M25au	E_M25au	e_M25au	M210au	M230au	L	B	Simbad	_RA	_DE
+ 	 	 	 	 	deg	deg	 	 	 	 	mag	mag	mag	mag	mag	mag	mag	mag	 	 	mas	mas	mas	mas	 	 	km/s	km/s	 	 	 	mas/a	mas/a	mas/a	mas/a	mas/a	mas/a	mas/a	mas/a	 	 	mas/a	mas/a	mas/a	mas/a	mas/a	mas/a	mas/a	mas/a	 	 	mas/a	mas/a	mas/a	mas/a	mas/a	mas/a	mas/a	mas/a	 	 	m/s	m/s	deg	deg	au	Rsun	 	Rsun	 	mas	 	mas	Msun	Msun	 	Mjup	Mjup	Mjup	Mjup	Mjup	Mjup	 	 	 	deg	deg
+--------	------	-------------------	-------------------	-----------------------	---------------	---------------	-	-	-	-	------	-------	-------	-------	-------	------	------	------	-	----------------------	-------	------	-------	------	-------	------	-------	------	---	------	-	---------	------	---------	------	--------	------	--------	------	------	-	---------	------	---------	------	--------	-------	--------	-------	------	-	---------	------	---------	------	-------	------	-------	------	-------	-	---------	---------	------	-----	-----	--------	-	---------	----	--------	-	---------	------	-----	---	------------	----------	----------	---------	----------	---------	---	--	------	---------	---------
+   96821	 98723	4219998165113880192	4219998165113880192	HD 189987              	300.77227011144	 -6.28853949456	0	 	 	1	 9.617	 9.7301	 0.0031	 9.2687	 0.0002	 7.071	 0.026	 0.000	 	K2/3V                 	  24.81	  1.33	 25.745	 0.018	  0.078	 1.071	-110.17	  0.30	S18	  1.11	0	   72.325	 0.039	 -116.893	 0.028	   0.283	 0.103	  -0.368	 0.071	  3.66	1	   72.314	 0.043	 -116.891	 0.030	   1.536	  1.601	   1.351	  1.320	  0.99	0	   72.324	 0.042	 -116.908	 0.033	  0.064	 0.045	 -0.413	 0.035	   7.34	1	    77.02	    10.50	171.16	 5.21	 1.86	    0.82	 	     0.04	K04 	  0.1974	 	   0.0099	  0.80	 0.04	G00	        7.36	      6.74	      2.28	     1.10	      7.16	    37.27	  1	 1	Simbad	300.77195	-06.28802
+
